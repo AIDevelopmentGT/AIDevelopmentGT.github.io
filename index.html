@@ -1,0 +1,3681 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>차트 vs 팹 — 15초 온도계</title>
+<meta name="description" content="15초 차트 승부, 팹 알람 2번, 유물 3택 1. 3라운드 로그라이크 도파민 웹게임 — @chart_vs_fab">
+<meta name="theme-color" content="#0B0E14">
+<meta property="og:title" content="차트 vs 팹 — 15초 온도계">
+<meta property="og:description" content="15초 차트 승부, 팹 알람 2번, 유물 3택 1. 오늘의 공식 런에 도전하세요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230B0E14'/%3E%3Cpath d='M4 17l5-6 4 3 6-8' fill='none' stroke='%2300E676' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0D1117; --bg2:#131722; --panel:#161B22; --panel2:#1E2430; --panel3:#131923;
+  --line:#2A3444; --line2:#3B4759; --line-strong:#526077;
+  --text:#E6EDF3; --muted:#9BA8BC; --dim:#7D8A9E;
+  --green:#22C55E; --green2:#16A34A; --green-deep:#15803D; --green-shade:#0B4A26; --green-ink:#052E16; --green-soft:#86EFAC; --green-tint:#11291B;
+  --red:#EF4444; --red2:#DC2626; --red-deep:#991B1B; --red-shade:#7F1D1D; --red-soft:#FCA5A5; --red-tint:#2E1518;
+  --gold:#EAB308; --gold2:#D97706; --gold-deep:#92600A; --gold-ink:#2A1D02; --gold-soft:#FDE68A; --gold-tint:#2A2210;
+  --sky:#38BDF8; --sky2:#0284C7; --sky-shade:#075985; --sky-soft:#7DD3FC; --sky-tint:#0E2A3A;
+  --purple:#A78BFA; --purple-deep:#7C6CF0; --purple-soft:#DDD6FE; --purple-tint:#1D1A38;
+  --orange:#D97706;
+  --radius:12px;
+  --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  --num:"SF Mono","JetBrains Mono","Cascadia Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;background:#090C11;color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+body{display:flex;justify-content:center;background:#090C11}
+button{font-family:inherit}
+[hidden]{display:none !important}
+.ic{display:inline-block;flex:0 0 auto;vertical-align:-0.18em}
+#shell{position:relative;width:100%;max-width:430px;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);overflow:hidden;isolation:isolate}
+@media (min-width:641px){ #shell{max-width:640px} }
+@media (min-width:900px){
+  #shell{max-width:1120px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+}
+
+/* ---------- top bar ---------- */
+#topbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px 8px;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+@media (min-width:900px){ #topbar{padding:12px 24px 10px} }
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand-logo{width:30px;height:30px;flex:0 0 auto;border-radius:8px;background:var(--green-tint);border:1.5px solid var(--green2);display:flex;align-items:center;justify-content:center;color:var(--green)}
+.brand-name{font-size:15px;font-weight:900;letter-spacing:-.01em;white-space:nowrap}
+.brand-sub{font-size:10.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+@media (max-width:359px){ .brand-sub{display:none} }
+.top-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.chip-btn{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 9px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);color:#DCE4F2;font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .15s, background .15s}
+.chip-btn:hover{border-color:var(--sky2);background:#243044}
+.chip-btn .ic{color:var(--sky)}
+.chip-btn.week-done{border-color:var(--gold2);color:var(--gold-soft);background:var(--gold-tint)}
+.chip-btn.week-done .ic{color:var(--gold)}
+.streak-chip{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 9px;border-radius:8px;background:var(--gold-tint);border:1px solid var(--gold2);color:var(--gold-soft);font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.streak-chip .ic{color:var(--gold)}
+.icon-btn{width:32px;height:32px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);color:#DCE4F2;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .15s, background .15s}
+.icon-btn:hover{border-color:var(--line-strong);background:#243044}
+.icon-btn.muted{color:var(--dim)}
+
+/* ---------- stage / screens ---------- */
+#stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.screen.active{display:flex;animation:screenIn .24s ease both}
+@keyframes screenIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- lobby (2-click diet: today ticker + hook + big start) ---------- */
+#screen-lobby{padding:10px 16px 14px}
+@media (min-width:900px){ #screen-lobby{padding:16px 26px 30px} }
+.lobby-wrap{display:flex;flex-direction:column;gap:10px;width:100%}
+.lobby-controls{display:flex;flex-direction:column;gap:9px;min-width:0}
+@media (min-width:900px){
+  .lobby-wrap{display:grid;grid-template-columns:1.04fr .96fr;grid-template-areas:"hero controls" "folio controls";gap:16px 24px;max-width:980px;margin:0 auto;align-items:start}
+  .lobby-wrap .hero-card{grid-area:hero}
+  .lobby-wrap .lobby-controls{grid-area:controls;gap:12px}
+  .lobby-wrap .portfolio-block{grid-area:folio}
+}
+.hero-card{position:relative;background:var(--panel);border:1px solid var(--line2);border-left:4px solid var(--green);border-radius:12px;padding:15px 16px 15px;overflow:hidden}
+.hero-kicker{font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--green);display:flex;align-items:center;gap:8px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:livePulse 1.6s ease-in-out infinite}
+@keyframes livePulse{0%,100%{opacity:1}50%{opacity:.35}}
+.theme-title{font-size:31px;font-weight:900;letter-spacing:-.025em;margin:6px 0 0;line-height:1.12;color:#F0F6FC}
+@media (min-width:900px){ .theme-title{font-size:42px} }
+.lobby-ticker{display:inline-flex;align-items:center;gap:6px;margin-top:9px;font-size:13px;font-weight:900;color:var(--gold-soft);background:var(--gold-tint);border:1px solid var(--gold2);border-radius:6px;padding:5px 9px;line-height:1.25;font-variant-numeric:tabular-nums}
+.lobby-ticker .ic{color:var(--gold)}
+.lobby-ticker .lbl{font-size:10px;letter-spacing:.08em;color:var(--gold);font-weight:900}
+.theme-hook{font-size:15px;color:#C9D4E6;line-height:1.45;margin:10px 0 0;font-weight:800;letter-spacing:-.01em}
+@media (min-width:900px){ .theme-hook{font-size:16px} }
+.portfolio-block{display:flex;flex-direction:column;gap:6px}
+.portfolio-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px}
+.portfolio-title{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--muted)}
+.portfolio-title .ic{color:var(--sky)}
+.portfolio-caption{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:800;color:var(--muted);padding:0 2px}
+.portfolio-caption b{color:#fff}
+.portfolio-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.pf-tile{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px 5px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;min-width:0;font-family:inherit;transition:transform .1s, border-color .15s;position:relative}
+.pf-tile:hover{border-color:var(--line2)}
+.pf-tile:active{transform:scale(.96)}
+.pf-day{font-size:9.5px;font-weight:900;color:#94A2B6;letter-spacing:.02em}
+.pf-icon{display:flex;align-items:center;justify-content:center;height:22px;color:var(--dim);opacity:.7}
+.pf-name{font-size:8px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;color:#94A2B6;letter-spacing:-.01em}
+.pf-tile.collected{border-color:var(--green2);background:var(--green-tint)}
+.pf-tile.collected .pf-day{color:var(--green-soft)}
+.pf-tile.collected .pf-icon{color:var(--green);opacity:1}
+.pf-tile.collected .pf-name{color:#DCE4F2}
+.pf-tile.today{border-color:var(--gold);background:var(--panel)}
+.pf-tile.today .pf-day{color:var(--gold-soft)}
+.pf-tile.today .pf-icon{color:var(--gold);opacity:1}
+.pf-tile.today .pf-name{color:var(--gold-soft)}
+.pf-tile.collected.today{border-color:var(--gold);background:var(--green-tint)}
+.pf-tile.future{opacity:.72}
+.pf-tile.missed{opacity:.6}
+.portfolio-strip.week-complete .pf-tile.collected{border-color:var(--gold2);background:var(--gold-tint)}
+.portfolio-strip.week-complete .pf-tile.collected .pf-day{color:var(--gold-soft)}
+.portfolio-strip.week-complete .pf-tile.collected .pf-icon{color:var(--gold)}
+
+.mode-pills{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0B0F15;border:1px solid var(--line);padding:4px;border-radius:10px}
+.mode-pill{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 8px;border-radius:7px;font-size:12.5px;font-weight:900;cursor:pointer;transition:background .15s,color .15s,border-color .15s;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.mode-pill:hover{color:#DCE4F2}
+.mode-pill.active{background:var(--green-tint);border-color:var(--green2);color:#fff}
+.pill-check{font-size:10px;font-weight:900;color:var(--green);letter-spacing:.02em}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 2px;margin-bottom:6px}
+.section-label{font-size:12.5px;font-weight:900;letter-spacing:.02em;color:#DCE4F2}
+.section-note{font-size:10.5px;font-weight:800;color:var(--dim)}
+.lev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lev-card{position:relative;background:var(--panel);border:1.5px solid var(--line);border-radius:11px;padding:7px 6px 6px;display:flex;flex-direction:column;align-items:center;gap:0;cursor:pointer;color:var(--text);transition:transform .12s, border-color .15s, background .15s;overflow:hidden}
+.lev-card:hover{border-color:var(--line2);transform:translateY(-1px)}
+.lev-card:active{transform:scale(.98)}
+.lev-card .lev-emoji{display:none}
+.lev-card .lev-glyph{display:flex;align-items:center;justify-content:center;height:19px;color:var(--muted);margin-bottom:1px}
+.lev-card .lev-glyph svg{width:16px;height:16px}
+.lev-card .lev-mult{font-size:21px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1}
+.lev-card .lev-name{font-size:10.5px;font-weight:900;color:var(--muted)}
+.lev-card .lev-liq{font-size:9.5px;color:var(--dim);font-weight:800;font-variant-numeric:tabular-nums}
+.lev-card .lev-badge{position:absolute;top:5px;right:5px;font-size:8.5px;font-weight:900;letter-spacing:.04em;padding:1px 5px;border-radius:4px;background:var(--panel2);border:1px solid var(--line2);color:var(--muted);display:inline-flex;align-items:center;justify-content:center}
+.lev-card .lev-key{position:absolute;top:5px;left:5px;display:none;font-size:9px;font-weight:900;padding:2px 5px;border-radius:4px;background:var(--panel2);border:1px solid var(--line2);color:var(--dim);font-family:var(--num)}
+@media (hover:hover) and (pointer:fine){ .lev-card .lev-key{display:inline-flex} }
+.lev-card.active{border-color:var(--green);background:var(--green-tint);box-shadow:0 0 0 1.5px var(--green)}
+.lev-card.active .lev-name{color:var(--green-soft)}
+.lev-card.active .lev-glyph{color:var(--green)}
+.lev-card.active .lev-mult{color:#fff}
+.lev-card.locked{opacity:.6;filter:saturate(.35)}
+.lev-card.locked .lev-glyph{color:var(--dim)}
+.lev-card.locked .lev-badge{color:var(--gold-soft);border-color:var(--gold2);background:var(--gold-tint)}
+.lev-card.shake{animation:cardShake .34s}
+@keyframes cardShake{0%,100%{transform:none}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+.hint{font-size:11px;font-weight:800;color:var(--muted);line-height:1.4;padding:0 3px;margin-top:6px}
+.hint.locked-hint{color:var(--gold-soft)}
+.howto{display:flex;flex-direction:column;gap:5px;background:var(--panel3);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.howto-item{display:flex;align-items:flex-start;gap:8px;font-size:11px;font-weight:700;color:var(--muted);line-height:1.45}
+.howto-item b{color:#DCE4F2}
+.ht-num{flex:0 0 auto;width:18px;height:18px;border-radius:4px;background:var(--green-tint);border:1px solid var(--green2);color:var(--green-soft);font-size:10px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;margin-top:1px;font-family:var(--num)}
+.cta{width:100%;height:66px;border-radius:14px;border:2px solid var(--green-deep);cursor:pointer;font-size:21px;font-weight:900;letter-spacing:-.01em;color:var(--green-ink);background:var(--green);box-shadow:0 6px 0 var(--green-shade);position:relative;transition:transform .08s ease, background .15s, box-shadow .08s ease;display:flex;align-items:center;justify-content:center;gap:9px}
+@media (min-width:900px){ .cta{height:72px;font-size:23px} }
+.cta:hover{background:#2ED168}
+.cta:active{transform:translateY(3px);box-shadow:0 3px 0 var(--green-shade)}
+.cta > *{position:relative;z-index:1}
+.cta.done{background:var(--panel2);color:#fff;border-color:var(--line-strong);box-shadow:0 6px 0 #080B10}
+
+/* ---------- game screen (mobile-first) ---------- */
+#screen-game{padding:2px 14px calc(10px + env(safe-area-inset-bottom));overflow:hidden}
+@media (min-width:900px){ #screen-game{padding:6px 22px 18px} }
+.game-grid{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px}
+.game-hud{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 0}
+.hud-left{min-width:0}
+.hud-kicker{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--green)}
+.hud-kicker .ic{color:var(--green)}
+.hud-theme{font-size:15px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;margin-top:2px}
+.hud-timer{text-align:right;flex:0 0 auto}
+.timer-digits{font-size:27px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.02em;font-family:var(--num)}
+.timer-unit{font-size:12px;color:var(--muted);font-weight:800;margin-left:2px;font-family:var(--font)}
+.timer-bar{margin-top:6px;width:112px;height:6px;border-radius:3px;background:#1E2430;overflow:hidden;margin-left:auto}
+.timer-bar i{display:block;height:100%;width:100%;border-radius:3px;background:var(--green)}
+.timer-bar i.warn{background:var(--gold)}
+.timer-bar i.danger{background:var(--red)}
+.run-strip{display:flex;gap:5px;align-items:center;overflow:hidden;min-height:22px;padding:0 1px}
+.rs-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:900;padding:3px 7px;border-radius:6px;background:var(--panel2);border:1px solid var(--line2);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rs-chip.score{color:var(--gold-soft);border-color:var(--gold2);background:var(--gold-tint)}
+.rs-chip.perk{color:var(--purple-soft);border-color:var(--purple);background:var(--purple-tint)}
+.rs-chip.shield{color:var(--sky-soft);border-color:var(--sky2);background:var(--sky-tint)}
+.rs-chip.boss{color:var(--red-soft);border-color:var(--red2);background:var(--red-tint)}
+.pnl-strip{display:flex;align-items:stretch;gap:8px}
+.pnl-badge{flex:1 1 auto;min-width:0;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:8px 13px 8px;display:flex;flex-direction:column;justify-content:center;transform-origin:left center;will-change:transform;position:relative;overflow:hidden}
+.pnl-top{font-size:10.5px;font-weight:900;letter-spacing:.03em;color:var(--muted)}
+.pnl-main{font-size:33px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1.08;color:#fff;margin-top:1px;font-family:var(--num)}
+.pnl-sub{font-size:10.5px;color:var(--muted);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pnl-badge.pos{border-color:var(--green2);background:var(--green-tint)}
+.pnl-badge.pos .pnl-main{color:var(--green)}
+.pnl-badge.neg{border-color:var(--red2);background:var(--red-tint)}
+.pnl-badge.neg .pnl-main{color:var(--red)}
+.pnl-badge.danger{animation:dangerBlink .34s steps(1,end) infinite alternate}
+@keyframes dangerBlink{from{border-color:var(--red2);background:var(--red-tint)}to{border-color:#FECACA;background:#3D181C}}
+.quote-box{flex:0 0 auto;width:108px;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:8px 11px;display:flex;flex-direction:column;justify-content:center;gap:1px}
+.quote-label{font-size:9.5px;font-weight:900;color:var(--dim);letter-spacing:.06em}
+.quote-val{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:#fff;font-family:var(--num)}
+.quote-val.up{color:var(--green)}
+.quote-val.down{color:var(--red)}
+.quote-sub{font-size:9.5px;color:var(--muted);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.thermo{background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:7px 12px 11px}
+.thermo-labels{display:flex;justify-content:space-between;font-size:10px;font-weight:900;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.t-left{color:var(--red-soft)}
+.t-right{color:var(--gold-soft)}
+.thermo-track{position:relative;height:10px;border-radius:3px;background:#1E2430;border:1px solid var(--line)}
+.thermo-danger-zone{position:absolute;left:0;top:0;bottom:0;border-radius:2px 0 0 2px;background:#4A1519;border-right:1px solid var(--red2)}
+.thermo-zero{position:absolute;top:-2px;bottom:-2px;width:2px;background:#5B6B80;transform:translateX(-1px);border-radius:1px}
+.thermo-fill{position:absolute;top:0;bottom:0;border-radius:2px;background:var(--green);transition:width .07s linear, left .07s linear}
+.thermo-fill.neg{background:var(--red)}
+.thermo-marker{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--green);transform:translate(-50%,-50%);transition:left .07s linear;z-index:2}
+.thermo-marker.neg{border-color:var(--red)}
+.thermo.danger .thermo-marker{animation:markerBlink .16s steps(1,end) infinite alternate}
+@keyframes markerBlink{from{border-color:var(--red2)}to{border-color:#FECACA}}
+.chart-wrap{position:relative;flex:1 1 auto;min-height:180px;background:#0F141C;border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+#screen-game.boss .chart-wrap{border-color:var(--red2)}
+#screen-game.boss .hud-kicker{color:var(--red-soft)}
+#screen-game.boss .hud-kicker .ic{color:var(--red)}
+#chart{position:absolute;inset:0;width:100%;height:100%;display:block}
+.alarm-history{position:absolute;top:10px;left:10px;display:flex;gap:6px;z-index:3;pointer-events:none;max-width:calc(100% - 20px);flex-wrap:wrap}
+.ah-slot{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:900;padding:4px 8px;border-radius:4px;background:#10151D;border:1px solid var(--line2);color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ah-slot .led{width:7px;height:7px;border-radius:50%;background:var(--dim);display:inline-block}
+.ah-slot.good{color:#F0FDF4;background:var(--green2);border-color:var(--green-deep)}
+.ah-slot.good .led{background:var(--green-ink)}
+.ah-slot.bad{color:#fff;background:var(--red2);border-color:var(--red-deep)}
+.ah-slot.bad .led{background:#fff}
+.ah-slot.new{animation:slotPop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes slotPop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.alarm-layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:4}
+.alarm-banner{display:flex;flex-direction:column;align-items:center;gap:8px;animation:alarmPop 1.7s cubic-bezier(.16,1,.3,1) forwards}
+.ab-pill{display:flex;align-items:center;gap:12px;padding:15px 28px;border-radius:12px;font-size:34px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;border:3px solid transparent}
+.alarm-banner.good .ab-pill{color:var(--green-ink);background:var(--green);border-color:#BBF7D0;box-shadow:0 6px 0 var(--green-shade)}
+.alarm-banner.bad .ab-pill{color:#fff;background:var(--red2);border-color:var(--red-soft);box-shadow:0 6px 0 var(--red-shade)}
+.led{display:inline-block;width:12px;height:12px;border-radius:50%}
+.led.good{background:var(--green-ink)}
+.led.bad{background:#fff}
+.ab-sub{font-size:12.5px;font-weight:900;color:#fff;background:#10151D;padding:5px 13px;border-radius:6px;border:1px solid var(--line2);display:flex;align-items:center;gap:6px}
+@keyframes alarmPop{0%{opacity:0;transform:scale(.5) translateY(8px)}12%{opacity:1;transform:scale(1.12)}22%{transform:scale(.98)}30%{transform:scale(1.03)}38%{transform:scale(1)}72%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.94) translateY(-8px)}}
+.foresight-banner{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:900;color:var(--purple-soft);background:var(--purple-tint);border:2px solid var(--purple);border-radius:8px;padding:8px 14px;white-space:nowrap;z-index:6;max-width:94%;animation:fsPop .32s cubic-bezier(.2,1.5,.4,1), fsPulse .85s ease-in-out .32s infinite alternate}
+.foresight-banner .ic{color:var(--purple)}
+.foresight-banner b.good{color:var(--green-soft)}
+.foresight-banner b.bad{color:var(--red-soft)}
+@keyframes fsPop{from{opacity:0;transform:translate(-50%,10px) scale(.9)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes fsPulse{from{border-color:var(--purple-deep)}to{border-color:#C4B5FD}}
+.flash-layer{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0}
+.flash-layer.good{animation:flashGood .55s ease-out}
+.flash-layer.bad{animation:flashBad .55s ease-out}
+@keyframes flashGood{0%{opacity:1;background:rgba(34,197,94,.22)}100%{opacity:0;background:rgba(34,197,94,0)}}
+@keyframes flashBad{0%{opacity:1;background:rgba(220,38,38,.28)}100%{opacity:0;background:rgba(220,38,38,0)}}
+.countdown{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;pointer-events:none;background:rgba(13,17,23,.62)}
+.countdown.hidden{display:none}
+.countdown-sub{font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--green);display:flex;align-items:center;gap:6px}
+.countdown-num{font-size:110px;font-weight:900;line-height:1;color:#F0F6FC;font-variant-numeric:tabular-nums;font-family:var(--num)}
+.countdown-num.anim{animation:countPop .48s cubic-bezier(.2,1.5,.4,1) forwards}
+.countdown-num.go{color:var(--green);font-size:76px;letter-spacing:-.04em}
+@keyframes countPop{0%{transform:scale(1.55);opacity:0}25%{opacity:1}78%{opacity:1}100%{transform:scale(.86);opacity:0}}
+.pause-overlay{position:absolute;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(13,17,23,.93);font-size:30px;font-weight:900;color:#fff}
+.pause-overlay span{font-size:13px;font-weight:800;color:var(--muted)}
+.chart-wrap.is-paused .pause-overlay{display:flex}
+.desk-panel{display:none}
+.action-zone{flex:0 0 auto;display:flex;flex-direction:column;gap:7px;padding-top:2px}
+.action-hint{text-align:center;font-size:12px;font-weight:900;color:var(--muted);letter-spacing:.01em;min-height:16px}
+.action-hint.good{color:var(--green-soft)}
+.action-hint.bad{color:var(--red-soft)}
+.action-hint.hold{color:var(--gold-soft)}
+.action-btn{position:relative;width:100%;height:78px;border-radius:14px;border:2px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font-size:26px;font-weight:900;letter-spacing:-.02em;user-select:none;touch-action:manipulation;transition:transform .08s ease, background .15s, box-shadow .08s ease;overflow:hidden}
+.action-btn:hover{filter:brightness(1.05)}
+.action-btn .ab-ico{display:inline-flex;align-items:center}
+.action-btn .ab-key{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:9.5px;font-weight:900;letter-spacing:.08em;padding:4px 7px;border-radius:4px;background:rgba(0,0,0,.16);color:rgba(0,0,0,.55);font-family:var(--num);display:none}
+@media (hover:hover) and (pointer:fine){ .action-btn .ab-key{display:inline-flex} }
+.action-btn.buy{color:var(--green-ink);background:var(--green);border-color:var(--green-deep);box-shadow:0 5px 0 var(--green-shade)}
+.action-btn.hold{color:var(--gold-ink);background:var(--gold);border-color:var(--gold2);box-shadow:0 5px 0 var(--gold-deep);animation:holdPulse .62s ease-in-out infinite}
+.action-btn.disabled{filter:grayscale(.7) brightness(.55);pointer-events:none}
+.action-btn:active{transform:scale(.975)}
+@keyframes holdPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.016)}}
+
+/* desktop trading-terminal layout */
+@media (min-width:900px){
+  .game-grid{display:grid;grid-template-columns:minmax(0,1fr) 352px;grid-template-rows:auto auto auto auto 1fr auto;column-gap:18px;row-gap:10px;height:100%;min-height:0}
+  .game-grid .game-hud{grid-column:2;grid-row:1;padding:2px 2px 0}
+  .game-grid .run-strip{grid-column:2;grid-row:2;flex-wrap:wrap;max-height:52px}
+  .game-grid .pnl-strip{grid-column:2;grid-row:3}
+  .game-grid .thermo{grid-column:2;grid-row:4}
+  .game-grid .desk-panel{grid-column:2;grid-row:5;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:hidden}
+  .game-grid .action-zone{grid-column:2;grid-row:6}
+  .game-grid .chart-wrap{grid-column:1;grid-row:1 / -1;min-height:0}
+  .hud-theme{font-size:19px;max-width:290px}
+  .hud-kicker{font-size:11px}
+  .timer-digits{font-size:34px}
+  .timer-bar{width:150px}
+  .pnl-badge{padding:12px 16px}
+  .pnl-main{font-size:44px}
+  .quote-box{width:128px}
+  .quote-val{font-size:23px}
+  .action-btn{height:72px;font-size:24px}
+  .action-hint{font-size:12.5px}
+  .alarm-banner .ab-pill{font-size:44px;padding:18px 36px}
+  .desk-panel .dp-card{background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:11px 13px;min-height:0}
+  .dp-title{font-size:9.5px;font-weight:900;letter-spacing:.16em;color:var(--dim);margin-bottom:8px}
+  .dp-build{display:flex;flex-direction:column;gap:6px;font-size:11.5px;font-weight:800;color:var(--muted);line-height:1.45}
+  .dp-build .dp-perk{display:flex;align-items:center;gap:6px;color:var(--purple-soft);font-weight:900}
+  .dp-build .dp-perk .ic{color:var(--purple)}
+  .dp-build .dp-perk.rarity-legendary{color:var(--gold-soft)}
+  .dp-build .dp-perk.rarity-legendary .ic{color:var(--gold)}
+  .dp-build .dp-perk.rarity-common{color:#C9D6EE}
+  .dp-build .dp-perk.rarity-common .ic{color:#9FB2D0}
+  .dp-build .dp-note{color:var(--dim);font-size:10.5px}
+  .dp-keys{display:flex;flex-direction:column;gap:7px;font-size:11px;font-weight:800;color:var(--muted)}
+  .dp-keys > div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .dp-keys span{margin-left:4px}
+  kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:4px;border:1px solid var(--line-strong);border-bottom-width:2px;background:var(--panel2);color:#DCE4F2;font-family:var(--num);font-size:9.5px;font-weight:900;letter-spacing:.03em}
+}
+
+/* ---------- cashout ---------- */
+#screen-cashout{padding:8px 16px calc(18px + env(safe-area-inset-bottom))}
+@media (min-width:900px){ #screen-cashout{padding:18px 24px 26px} }
+.cashout-wrap{flex:1;display:flex;flex-direction:column;gap:10px;justify-content:center;width:100%;max-width:560px;margin:0 auto}
+.cashout-kicker{font-size:11px;font-weight:900;letter-spacing:.18em;color:var(--green)}
+.cashout-title{font-size:26px;font-weight:900;letter-spacing:-.025em;line-height:1.15}
+.cashout-banner{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 12px;border-radius:8px;background:var(--sky-tint);border:1px solid var(--sky2);color:var(--sky-soft);font-size:12.5px;font-weight:900;text-align:center}
+.co-unlock{display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 12px;border-radius:8px;background:var(--gold-tint);border:1px solid var(--gold2);color:var(--gold-soft);font-size:12px;font-weight:900;text-align:center}
+.co-score-wrap{text-align:center;padding:8px 0 2px}
+.co-score-label{font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--muted)}
+.co-score{font-size:62px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:1.06;color:#fff;will-change:transform;font-family:var(--num)}
+.co-score.pos{color:var(--green)}
+.co-score.neg{color:var(--red)}
+.co-grade{min-height:20px;font-size:13px;font-weight:900;color:var(--muted);opacity:0;transition:opacity .25s}
+.co-grade.show{opacity:1}
+.co-breakdown{display:flex;flex-direction:column;gap:6px}
+.co-line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:8px;background:var(--panel);border:1px solid var(--line2);opacity:0;transform:translateY(8px);transition:opacity .22s ease, transform .22s ease}
+.co-line.show{opacity:1;transform:none}
+.co-line .col-label{display:flex;flex-direction:column;gap:1px;min-width:0}
+.co-line .col-main{font-size:13px;font-weight:900;color:#EAF0FA;display:inline-flex;align-items:center;gap:5px}
+.co-line .col-sub{font-size:10.5px;font-weight:700;color:var(--muted)}
+.co-line .col-value{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;font-family:var(--num)}
+.co-line.pos .col-value{color:var(--green)}
+.co-line.neg .col-value{color:var(--red)}
+.co-line.gold .col-value{color:var(--gold)}
+.co-line.purple .col-value{color:var(--purple)}
+.co-line.cyan .col-value{color:var(--sky)}
+.co-line.dim .col-value{color:var(--muted)}
+.co-line.co-final{background:var(--green-tint);border-color:var(--green2);padding:11px 12px}
+.co-line.co-final .col-value{font-size:24px;color:#fff}
+.co-regret{padding:10px 12px;border-radius:8px;background:var(--gold-tint);border:1px solid var(--gold2);font-size:12px;font-weight:800;color:var(--gold-soft);line-height:1.45;transition:opacity .3s;text-align:center;font-variant-numeric:tabular-nums}
+.co-alarm-hits{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.ah-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:900;padding:5px 9px;border-radius:6px;border:1px solid var(--line2);font-variant-numeric:tabular-nums}
+.ah-chip.hit{color:var(--green-soft);border-color:var(--green2);background:var(--green-tint)}
+.ah-chip.miss{color:var(--dim);opacity:.75}
+/* R1 종료 후: 단판 정산 vs 로그라이크 진입 — 동일 크기의 나란한 액션 버튼 */
+.co-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.co-actions.single{grid-template-columns:1fr}
+.btn-next,.btn-endrun{height:62px;border-radius:12px;cursor:pointer;transition:transform .08s, opacity .2s, background .15s, border-color .15s, box-shadow .08s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;line-height:1.2;padding:0 6px}
+.btn-next{border:2px solid var(--gold2);background:var(--gold);color:var(--gold-ink);font-size:15.5px;font-weight:900;box-shadow:0 5px 0 var(--gold-deep)}
+.btn-next:hover{background:#F5C11A}
+.btn-next:active{transform:translateY(2px);box-shadow:0 3px 0 var(--gold-deep)}
+.btn-endrun{border:2px solid var(--sky2);background:var(--panel2);color:#EAF4FF;font-size:15.5px;font-weight:900;box-shadow:0 5px 0 #070A0E}
+.btn-endrun:hover{border-color:var(--sky);background:#243044}
+.btn-endrun:active{transform:translateY(2px);box-shadow:0 3px 0 #070A0E}
+.btn-next.locked,.btn-endrun.locked{opacity:.45;pointer-events:none}
+.btn-next .ba-sub{font-size:10px;font-weight:800;color:var(--gold-ink);opacity:.78}
+.btn-endrun .ba-sub{font-size:10px;font-weight:800;color:var(--sky-soft);letter-spacing:.02em}
+.btn-endrun .ba-main{display:inline-flex;align-items:center;gap:5px}
+.btn-endrun .ba-ic{display:inline-flex;color:var(--sky)}
+@media (min-width:900px){ .btn-next,.btn-endrun{height:66px;font-size:17px} }
+@media (max-width:340px){ .co-actions{grid-template-columns:1fr} }
+
+/* ---------- draft ---------- */
+#screen-draft{padding:6px 16px calc(20px + env(safe-area-inset-bottom))}
+@media (min-width:900px){ #screen-draft{padding:20px 24px 28px} }
+.draft-wrap{display:flex;flex-direction:column;gap:10px;width:100%;max-width:880px;margin:0 auto}
+.draft-kicker{font-size:11px;font-weight:900;letter-spacing:.15em;color:var(--green);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.draft-kicker .dk-unlock{display:inline-flex;align-items:center;gap:4px;color:var(--gold-soft);letter-spacing:.02em}
+.draft-title{margin:2px 0 0;font-size:30px;font-weight:900;letter-spacing:-.03em}
+.draft-sub{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.5}
+.draft-owned{display:flex;gap:6px;flex-wrap:wrap;min-height:22px}
+.owned-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:4px 9px;border-radius:6px;background:var(--panel2);border:1px solid var(--line2);color:var(--muted)}
+.owned-chip.rare{border-color:var(--purple);color:var(--purple-soft);background:var(--purple-tint)}
+.owned-chip.legendary{border-color:var(--gold);color:var(--gold-soft);background:var(--gold-tint)}
+.draft-cards{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.perk-card{position:relative;display:flex;align-items:flex-start;gap:12px;text-align:left;padding:15px 14px 14px;border-radius:14px;border:2px solid var(--line2);background:var(--panel);color:var(--text);cursor:pointer;overflow:hidden;animation:cardIn .4s cubic-bezier(.16,1,.3,1) both;transition:transform .12s ease, border-color .15s, opacity .2s;box-shadow:0 4px 0 #070A0E}
+.perk-card:hover{transform:translateY(-2px)}
+.perk-card:active{transform:scale(.985)}
+.perk-card .pc-glow{display:none}
+.pc-key{position:absolute;top:11px;left:11px;display:none;z-index:2}
+@media (hover:hover) and (pointer:fine){ .pc-key{display:inline-flex} }
+.pc-icon{position:relative;width:52px;height:52px;flex:0 0 auto;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--rar-color, #C9D6EE);background:var(--panel2);border:1px solid var(--line2)}
+.pc-body{position:relative;display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 auto;padding-right:44px}
+.pc-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pc-name{font-size:17px;font-weight:900;letter-spacing:-.01em}
+.pc-rarity{font-size:9.5px;font-weight:900;letter-spacing:.08em;padding:2px 7px;border-radius:4px;border:1px solid var(--rar-color);color:var(--rar-color);background:var(--rar-bg)}
+.pc-desc{font-size:12px;line-height:1.5;color:#B9C4D8;font-weight:700}
+.pc-effect{font-size:12.5px;font-weight:900;color:var(--rar-color);font-variant-numeric:tabular-nums}
+.pc-pick{position:absolute;right:12px;top:12px;font-size:10.5px;font-weight:900;color:#0B0E14;background:var(--rar-color);padding:4px 8px;border-radius:4px}
+.perk-card.rarity-common{--rar-color:#9FB2D0;--rar-bg:#1E2430;border-color:#3B4759}
+.perk-card.rarity-rare{--rar-color:#C4B5FD;--rar-bg:#1D1A38;border-color:var(--purple-deep)}
+.perk-card.rarity-legendary{--rar-color:#FDE68A;--rar-bg:#2A2210;border-color:var(--gold)}
+.perk-card.picked{border-color:#fff;transform:scale(1.015);box-shadow:0 4px 0 #070A0E, 0 0 0 2px #fff}
+.perk-card.dimmed{opacity:.22;filter:saturate(.4)}
+.perk-card:disabled{cursor:default}
+.btn-endrun.draft-end{width:100%;margin-top:8px;height:62px;font-size:15.5px}
+@media (min-width:900px){ .btn-endrun.draft-end{height:66px;font-size:17px;margin-top:10px} }
+.draft-next{text-align:center;font-size:12px;font-weight:800;color:var(--dim);margin-top:2px}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@media (min-width:900px){
+  .draft-title{font-size:36px}
+  .draft-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .perk-card{flex-direction:column;padding:20px 16px 16px;min-height:238px}
+  .pc-body{padding-right:0}
+  .pc-icon{width:58px;height:58px}
+  .pc-pick{top:auto;bottom:14px;right:14px}
+  .pc-desc{font-size:12.5px}
+}
+
+/* ---------- result / run summary ---------- */
+#screen-result{padding:6px 16px calc(24px + env(safe-area-inset-bottom))}
+@media (min-width:900px){ #screen-result{padding:14px 24px 30px} }
+.result-scroll{display:flex;flex-direction:column;gap:12px;width:100%;max-width:800px;margin:0 auto}
+.result-card{position:relative;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:16px 16px 14px;overflow:hidden}
+@media (min-width:900px){ .result-card{padding:22px 22px 18px} }
+.result-card.grade-S{border-color:var(--gold)}
+.result-card.grade-A{border-color:var(--green2)}
+.result-card.grade-B{border-color:var(--sky2)}
+.result-card.grade-C{border-color:var(--line2)}
+.result-card.reveal{animation:resultIn .45s cubic-bezier(.16,1,.3,1) both}
+@keyframes resultIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.rc-head{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rc-brand{display:flex;align-items:center;gap:6px;color:#fff;font-weight:900;font-size:12.5px}
+.rc-brand .ic{color:var(--green)}
+.rc-brand-sub{font-size:10px;color:var(--muted);font-weight:800}
+.rc-mode{font-size:10px;font-weight:900;color:var(--gold-soft);background:var(--gold-tint);border:1px solid var(--gold2);padding:3px 8px;border-radius:4px;white-space:nowrap}
+.rc-date{position:relative;font-size:12px;font-weight:800;color:var(--muted);margin-top:6px}
+.rc-title-row{position:relative;display:flex;align-items:center;gap:14px;margin:12px 0 10px}
+.rc-grade{width:84px;height:84px;flex:0 0 auto;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;letter-spacing:-.04em;color:var(--gold-ink);background:var(--gold);border:3px solid #FDE68A;box-shadow:0 5px 0 var(--gold-deep);animation:gradeStamp .55s cubic-bezier(.2,1.6,.4,1) both;font-family:var(--num)}
+.grade-A .rc-grade{background:var(--green);border-color:#BBF7D0;color:var(--green-ink);box-shadow:0 5px 0 var(--green-shade)}
+.grade-B .rc-grade{background:var(--sky);border-color:#BAE6FD;color:#082F49;box-shadow:0 5px 0 var(--sky-shade)}
+.grade-C .rc-grade{background:var(--panel2);border-color:var(--line-strong);color:#C9D2E3;box-shadow:0 5px 0 #070A0E}
+@keyframes gradeStamp{0%{opacity:0;transform:scale(1.6) rotate(-8deg)}60%{opacity:1;transform:scale(.94) rotate(2deg)}100%{transform:scale(1) rotate(0)}}
+.rc-score-label{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:900;letter-spacing:.08em;color:var(--muted)}
+.rc-score-label .ic{color:var(--gold)}
+.rc-score{font-size:38px;font-weight:900;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1.06;color:#fff;margin-top:1px;font-family:var(--num)}
+@media (min-width:900px){ .rc-score{font-size:46px} }
+.rc-score.pos{color:var(--green)}
+.rc-score.neg{color:var(--red)}
+.rc-grade-label{font-size:12px;font-weight:800;color:var(--muted);margin-top:3px}
+.rc-chips{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.rc-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:900;padding:5px 9px;border-radius:6px;border:1px solid var(--line2);background:var(--panel2);color:#DCE4F2}
+.rc-chip.tag{color:var(--sky-soft);border-color:var(--sky2);background:var(--sky-tint)}
+.rc-chip.unlock{color:var(--gold-soft);border-color:var(--gold2);background:var(--gold-tint)}
+.rc-chip.good{color:var(--green-soft);border-color:var(--green2);background:var(--green-tint)}
+.rc-chip.bad{color:var(--red-soft);border-color:var(--red2);background:var(--red-tint)}
+.rc-chip.legend{color:var(--gold-soft);border-color:var(--gold);background:var(--gold-tint)}
+.rc-tagdesc{position:relative;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:6px}
+.rc-section-label{position:relative;display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:900;letter-spacing:.1em;color:var(--dim);margin:13px 0 6px}
+.rc-rounds{position:relative;display:flex;flex-direction:column;gap:6px}
+.rr-row{padding:9px 11px;border-radius:8px;background:var(--panel3);border:1px solid var(--line)}
+.rr-row.bust{border-color:var(--red2);background:var(--red-tint)}
+.rr-row.shield{border-color:var(--sky2);background:var(--sky-tint)}
+.rr-top{display:flex;align-items:center;gap:7px}
+.rr-stage{font-size:12px;font-weight:900;color:#E8EDF7}
+.rr-score{margin-left:auto;font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;font-family:var(--num)}
+.rr-score.pos{color:var(--green)}
+.rr-score.neg{color:var(--red)}
+.rr-badge{width:23px;height:23px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;background:#26314A;color:#C9D2E3;font-family:var(--num)}
+.rr-badge.g-S{background:var(--gold);color:var(--gold-ink)}
+.rr-badge.g-A{background:var(--green);color:var(--green-ink)}
+.rr-badge.g-B{background:var(--sky);color:#082F49}
+.rr-badge.g-X{background:var(--red2);color:#fff}
+.rr-badge.g-shield{background:var(--sky);color:#082F49}
+.rr-formula{font-size:11px;font-weight:800;color:#B9C4D8;margin-top:4px;font-variant-numeric:tabular-nums;line-height:1.45}
+.rr-regret{font-size:10.5px;font-weight:700;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.4}
+.rc-perks{position:relative;display:flex;flex-wrap:wrap;gap:6px}
+.rc-perk{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:900;padding:6px 9px;border-radius:6px;border:1px solid var(--line2);background:var(--panel2);color:#E8EDF7}
+.rc-perk.rare{border-color:var(--purple);color:var(--purple-soft);background:var(--purple-tint)}
+.rc-perk.legendary{border-color:var(--gold);color:var(--gold-soft);background:var(--gold-tint)}
+.rc-perk.none{color:var(--dim);font-weight:700}
+.rc-ticker{position:relative;display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:900;color:#EAF0FA;padding:9px 11px;border-radius:8px;background:var(--gold-tint);border:1px solid var(--gold2);margin-bottom:7px;line-height:1.45}
+.rc-ticker .ic{color:var(--gold)}
+.rc-ticker.muted{background:var(--panel3);border-color:var(--line);color:var(--muted);font-weight:700}
+.rc-ticker.muted .ic{color:var(--dim)}
+.rc-strip{position:relative;margin-bottom:2px}
+.rc-bar{position:relative;text-align:center;font-size:16px;letter-spacing:3px;margin-top:8px;color:var(--green);font-family:var(--num)}
+.rc-bar.bad{color:var(--red)}
+.rc-foot{position:relative;display:flex;justify-content:space-between;font-size:10.5px;font-weight:800;color:var(--dim);margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.result-actions{display:flex;flex-direction:column;gap:8px}
+.btn-again{height:62px;border-radius:12px;border:2px solid var(--gold2);background:var(--gold);color:var(--gold-ink);font-size:19px;font-weight:900;box-shadow:0 5px 0 var(--gold-deep);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s, background .15s, box-shadow .08s}
+.btn-again:hover{background:#F5C11A}
+.btn-again:active{transform:translateY(2px);box-shadow:0 3px 0 var(--gold-deep)}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn-secondary,.btn-primary{height:56px;border-radius:10px;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;text-align:center;line-height:1.25;cursor:pointer;text-decoration:none;transition:transform .08s, background .15s, border-color .15s}
+.btn-secondary{border:2px solid var(--line-strong);background:var(--panel2);color:#fff}
+.btn-secondary:hover{border-color:#6B7A94}
+.btn-primary{border:2px solid var(--green-deep);background:var(--green);color:var(--green-ink);box-shadow:0 4px 0 var(--green-shade)}
+.btn-primary:hover{background:#2ED168}
+.btn-secondary:active,.btn-primary:active{transform:translateY(2px)}
+.btn-secondary:active{box-shadow:none}
+.btn-primary:active{box-shadow:0 2px 0 var(--green-shade)}
+.btn-ghost{height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--panel3);color:var(--muted);font-size:13px;font-weight:800;cursor:pointer;transition:border-color .15s, color .15s}
+.btn-ghost:hover{border-color:var(--line-strong);color:#DCE4F2}
+.result-note{text-align:center;font-size:10.5px;font-weight:800;color:var(--dim);line-height:1.55}
+.btn-post{width:100%;text-decoration:none}
+
+/* ---------- local records (일간/주간/월간, localStorage) ---------- */
+.rec-panel{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:13px 14px}
+.rec-head{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:900;letter-spacing:.04em;color:#DCE4F2;margin-bottom:9px}
+.rec-head .ic{color:var(--gold)}
+.rec-head-sub{margin-left:auto;font-size:10px;font-weight:800;color:var(--dim);letter-spacing:0}
+.rec-section-label{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:900;letter-spacing:.08em;color:var(--dim);margin:14px 0 7px}
+.rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.rec-cell{background:var(--panel3);border:1px solid var(--line);border-radius:8px;padding:9px 8px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.rec-cell.active{border-color:var(--green2);background:var(--green-tint)}
+.rec-cell .rc-title{font-size:10px;font-weight:900;letter-spacing:.04em;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:4px;white-space:nowrap}
+.rec-cell .rc-title b{font-size:9px;color:var(--dim);letter-spacing:0;font-weight:800}
+.rec-cell .rc-sum{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:#fff;font-family:var(--num);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-cell .rc-sum.pos{color:var(--green)}
+.rec-cell .rc-sum.neg{color:var(--red)}
+.rec-cell .rc-meta{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rec-grade{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;flex:0 0 auto;border-radius:4px;font-size:10px;font-weight:900;background:#26314A;color:#C9D2E3;font-family:var(--num)}
+.rec-grade.g-S{background:var(--gold);color:var(--gold-ink)}
+.rec-grade.g-A{background:var(--green);color:var(--green-ink)}
+.rec-grade.g-B{background:var(--sky);color:#082F49}
+.rec-grade.none{background:var(--panel2);color:var(--dim);border:1px solid var(--line2)}
+.rec-total{margin-top:7px;font-size:11px;font-weight:800;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.rec-total b{color:#DCE4F2}
+.rec-note{margin-top:8px;font-size:10.5px;font-weight:800;color:var(--dim);line-height:1.45;text-align:center}
+@media (max-width:359px){ .rec-cell .rc-sum{font-size:15px} }
+
+/* ---------- overlays ---------- */
+.vignette{position:absolute;inset:0;pointer-events:none;z-index:55;opacity:0}
+.vignette.liq{animation:vignetteLiq 1.25s ease-out}
+@keyframes vignetteLiq{0%{opacity:.38;background:#DC2626}65%{opacity:.24;background:#DC2626}100%{opacity:0;background:#DC2626}}
+.fx-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+.explode-overlay{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;pointer-events:none;opacity:0;background:rgba(16,4,7,.9)}
+.explode-overlay.show{animation:explodeShow 1.3s ease-out forwards}
+.ex-icon{color:var(--red);animation:boomPop 1.2s cubic-bezier(.16,1,.3,1) forwards;display:flex}
+.ex-title{font-size:34px;font-weight:900;color:#fff;letter-spacing:-.02em}
+.ex-sub{font-size:15px;font-weight:900;color:var(--red-soft);font-family:var(--num)}
+@keyframes explodeShow{0%{opacity:0}8%{opacity:1}80%{opacity:1}100%{opacity:0}}
+@keyframes boomPop{0%{transform:scale(.2) rotate(-18deg);opacity:0}25%{transform:scale(1.3) rotate(8deg);opacity:1}45%{transform:scale(1) rotate(0)}100%{transform:scale(1.1);opacity:1}}
+#stage.shake{animation:shake .55s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translate3d(-1px,1px,0)}20%,80%{transform:translate3d(2px,-2px,0)}30%,50%,70%{transform:translate3d(-4px,2px,0)}40%,60%{transform:translate3d(4px,-1px,0)}}
+.float-layer{position:absolute;inset:0;pointer-events:none;z-index:65;overflow:hidden}
+.float-text{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:7px;font-size:22px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;padding:10px 18px;border-radius:10px;background:#10151D;border:2px solid var(--line-strong);animation:floatUp 1.05s cubic-bezier(.16,1,.3,1) forwards;text-align:center}
+.float-text.good{color:var(--green-soft);border-color:var(--green)}
+.float-text.bad{color:var(--red-soft);border-color:var(--red)}
+.float-text.gold{color:var(--gold-soft);border-color:var(--gold)}
+.float-text.neutral{color:#fff}
+.float-text.rare{color:var(--purple-soft);border-color:var(--purple)}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,-30%) scale(.8)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}70%{opacity:1;transform:translate(-50%,-56%) scale(1)}100%{opacity:0;transform:translate(-50%,-78%) scale(.96)}}
+
+/* ---------- portfolio sheet ---------- */
+.sheet-backdrop{position:absolute;inset:0;z-index:100;background:rgba(5,8,12,.8);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}
+.sheet-backdrop[hidden]{display:none}
+.sheet-backdrop.open{opacity:1}
+.sheet{width:100%;max-width:560px;max-height:84%;overflow-y:auto;background:var(--panel);border-radius:16px 16px 0 0;border:1px solid var(--line2);border-bottom:0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(24px);transition:transform .24s cubic-bezier(.16,1,.3,1)}
+.sheet-backdrop.open .sheet{transform:none}
+.sheet-handle{width:42px;height:4px;border-radius:2px;background:var(--line-strong);margin:0 auto 12px}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sheet-kicker{font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--green)}
+.sheet-title{margin:2px 0 0;font-size:21px;font-weight:900;letter-spacing:-.02em}
+.sheet-close{width:32px;height:32px;border-radius:6px;border:1px solid var(--line2);background:var(--panel2);color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sheet-sub{font-size:12px;color:var(--muted);font-weight:700;line-height:1.55;margin:8px 0 12px}
+.sheet-sub b{color:#DCE4F2}
+.sheet-strip{margin-top:2px}
+.pf-tile.lg{padding:10px 2px 8px;border-radius:10px;gap:3px}
+.pf-tile.lg .pf-icon svg{width:24px;height:24px}
+.pf-tile.lg .pf-name{font-size:9px}
+.sheet-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat-box{background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:10px 8px;text-align:center}
+.stat-box b{display:block;font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;color:#fff;font-family:var(--num)}
+.stat-box span{font-size:10px;color:var(--muted);font-weight:800}
+.sheet-day-grid{display:grid;gap:6px;margin-top:12px}
+.sheet-day-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:var(--panel3);border:1px solid var(--line);font-size:12px;font-weight:800}
+.sheet-day-row .sd-icon{display:flex;color:var(--muted)}
+.sheet-day-row .sd-name{flex:1;color:#E8EDF7}
+.sheet-day-row .sd-count{color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.sheet-day-row.this-week.collected{border-color:var(--green2);background:var(--green-tint)}
+.sheet-day-row.this-week.collected .sd-icon{color:var(--green)}
+.sheet-tip{margin-top:12px;font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.5;text-align:center}
+.sheet-tip b{color:var(--gold-soft)}
+#toast{position:absolute;left:50%;bottom:92px;transform:translate(-50%, 16px);background:var(--panel2);border:2px solid var(--line-strong);color:#fff;padding:11px 16px;border-radius:10px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:120;max-width:calc(100% - 32px);text-align:center;box-shadow:0 4px 0 #070A0E;line-height:1.4}
+#toast.show{opacity:1;transform:translate(-50%, 0)}
+
+@media (prefers-reduced-motion: reduce){
+  .action-btn.hold{animation:none!important}
+  #stage.shake{animation:none!important}
+  .pf-tile.lg .pf-name{font-size:9px}
+}
+</style>
+</head>
+<body>
+<div id="shell">
+
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-logo"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg></span>
+      <span class="brand-name">차트 vs 팹</span>
+      <span class="brand-sub">15초 온도계</span>
+    </div>
+    <div class="top-actions">
+      <button id="portfolioBtn" class="chip-btn" type="button" aria-label="요일별 종목 도감 열기"><span data-ic="box" data-size="15"></span><span id="portfolioCount">0/7</span></button>
+      <span id="streakChip" class="streak-chip" title="연속 수집"><span data-ic="flame"></span><span id="streakNum">0일</span></span>
+      <button id="soundBtn" class="icon-btn" type="button" aria-label="사운드 켜짐"></button>
+    </div>
+  </header>
+
+  <div id="stage">
+
+    <!-- ===== LOBBY (2-click diet: today ticker + hook + big start) ===== -->
+    <section id="screen-lobby" class="screen active">
+      <div class="lobby-wrap">
+        <div class="hero-card">
+          <div class="hero-kicker"><span class="live-dot"></span><span id="lobbyKicker">오늘의 공식 런 · 2026-12-20</span></div>
+          <h1 class="theme-title" id="lobbyTheme">HBM 181조 베팅</h1>
+          <div class="lobby-ticker" id="lobbyTicker"></div>
+          <p class="theme-hook" id="lobbyTagline">15초, 알람 두 번, 청산되면 끝.</p>
+        </div>
+        <div class="lobby-controls">
+          <button id="startBtn" class="cta" type="button"><span data-ic="play" data-size="22"></span><span id="startText">오늘의 공식 1판 시작</span></button>
+          <div class="mode-pills" role="tablist" aria-label="게임 모드">
+            <button class="mode-pill active" data-mode="daily" type="button">오늘의 공식 1판</button>
+            <button class="mode-pill" data-mode="practice" type="button">무제한 연습</button>
+          </div>
+          <section class="lev-section">
+            <div class="section-head"><span class="section-label">레버리지</span><span class="section-note">런 전체 고정</span></div>
+            <div class="lev-grid">
+              <button class="lev-card" data-lev="3" type="button" aria-pressed="false">
+                <span class="lev-key">1</span><span class="lev-badge">안전</span>
+                <span class="lev-glyph"><span data-ic="shield" data-size="16"></span></span>
+                <span class="lev-mult">3x</span><span class="lev-name">안전</span><span class="lev-liq">청산 -33.3%</span>
+              </button>
+              <button class="lev-card active" data-lev="10" type="button" aria-pressed="true">
+                <span class="lev-key">2</span><span class="lev-badge">기본</span>
+                <span class="lev-glyph"><span data-ic="pulse" data-size="16"></span></span>
+                <span class="lev-mult">10x</span><span class="lev-name">표준</span><span class="lev-liq">청산 -10%</span>
+              </button>
+              <button class="lev-card locked" data-lev="25" type="button" aria-pressed="false">
+                <span class="lev-key">3</span><span class="lev-badge" id="lock25">잠김</span>
+                <span class="lev-glyph"><span data-ic="flame" data-size="16"></span></span>
+                <span class="lev-mult">25x</span><span class="lev-name">야수</span><span class="lev-liq">청산 -4%</span>
+              </button>
+            </div>
+          </section>
+        </div>
+        <div class="portfolio-block">
+          <div class="portfolio-head"><span class="portfolio-title"><span data-ic="box"></span>7-DAY PORTFOLIO · 요일별 종목 도감</span></div>
+          <div class="portfolio-strip" id="lobbyPortfolio"></div>
+          <div class="portfolio-caption" id="lobbyPortfolioCaption"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GAME ===== -->
+    <section id="screen-game" class="screen">
+      <div class="game-grid">
+        <div class="game-hud">
+          <div class="hud-left">
+            <div class="hud-kicker" id="gKicker">ROUND 1/3 · 시드</div>
+            <div class="hud-theme" id="gTheme">HBM 181조 베팅</div>
+          </div>
+          <div class="hud-timer">
+            <div class="timer-digits"><span id="gTimer">15.0</span><span class="timer-unit">s</span></div>
+            <div class="timer-bar"><i id="gTimerFill"></i></div>
+          </div>
+        </div>
+        <div class="run-strip" id="runStrip"></div>
+        <div class="pnl-strip">
+          <div class="pnl-badge" id="pnlBadge">
+            <div class="pnl-top" id="pnlTop">관망 중</div>
+            <div class="pnl-main" id="pnlValue">0.0%</div>
+            <div class="pnl-sub" id="pnlSub">버튼을 누르면 매수 체결</div>
+          </div>
+          <div class="quote-box">
+            <div class="quote-label">기초자산</div>
+            <div class="quote-val" id="quotePct">+0.00%</div>
+            <div class="quote-sub" id="quoteLev">10x · 청산 -10.0%</div>
+          </div>
+        </div>
+        <div class="thermo" id="thermo">
+          <div class="thermo-labels"><span class="t-left">청산 -100%</span><span class="t-right" id="thermoMax">이론 최고 +0%</span></div>
+          <div class="thermo-track">
+            <div class="thermo-danger-zone" id="thermoDanger"></div>
+            <div class="thermo-zero" id="thermoZero"></div>
+            <div class="thermo-fill" id="thermoFill"></div>
+            <div class="thermo-marker" id="thermoMarker"></div>
+          </div>
+        </div>
+        <div class="chart-wrap" id="chartWrap">
+          <canvas id="chart" role="img" aria-label="15초 가격 차트 — 팹 알람 2회가 추세를 바꿉니다"></canvas>
+          <div class="alarm-history" id="alarmHistory"><span class="ah-slot" id="ah0"><i class="led"></i>1차 · 4.5s</span><span class="ah-slot" id="ah1"><i class="led"></i>2차 · 10.0s</span></div>
+          <div class="alarm-layer" id="alarmLayer"></div>
+          <div class="flash-layer" id="flashLayer"></div>
+          <div class="countdown" id="countdown"></div>
+          <div class="pause-overlay" id="pauseOverlay"><span data-ic="pause" data-size="34"></span><span>탭으로 돌아오면 이어서 진행돼요</span></div>
+        </div>
+        <div class="desk-panel" id="deskPanel">
+          <div class="dp-card">
+            <div class="dp-title">RUN LOADOUT</div>
+            <div class="dp-build" id="deskBuild"></div>
+          </div>
+          <div class="dp-card">
+            <div class="dp-title">KEYBOARD</div>
+            <div class="dp-keys">
+              <div><kbd>SPACE</kbd><kbd>ENTER</kbd><span>매수 / 익절 확정</span></div>
+              <div><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><span>레버리지 · 유물 선택</span></div>
+              <div><kbd>M</kbd><span>사운드 켜기 / 끄기</span></div>
+              <div><kbd>R</kbd><span>결과 화면에서 빠른 재도전</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="action-zone">
+          <div class="action-hint" id="actionHint">잠시 후 시작합니다</div>
+          <button class="action-btn buy" id="actionBtn" type="button">
+            <span class="ab-ico" id="actionIcon"></span><span class="ab-text" id="actionText">매수 진입</span><span class="ab-key">SPACE</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CASHOUT ===== -->
+    <section id="screen-cashout" class="screen">
+      <div class="cashout-wrap">
+        <div class="cashout-kicker" id="coKicker">ROUND 1 CLEAR</div>
+        <div class="cashout-title" id="coTitle">1라운드 · 시드 정산</div>
+        <div class="cashout-banner" id="coShieldBanner" hidden></div>
+        <div class="co-unlock" id="coUnlock" hidden></div>
+        <div class="co-score-wrap">
+          <div class="co-score-label">라운드 최종 스코어</div>
+          <div class="co-score" id="coScore">0.0%p</div>
+          <div class="co-grade" id="coGrade"></div>
+        </div>
+        <div class="co-breakdown" id="coBreakdown"></div>
+        <div class="co-regret" id="coRegret"></div>
+        <div class="co-alarm-hits" id="coAlarmHits"></div>
+        <div class="co-actions" id="coActions">
+          <button class="btn-next locked" id="coNextBtn" type="button" disabled><span class="ba-main" id="coNextText">유물 드래프트 받기</span><span class="ba-sub" id="coNextSub">유물 3택 1</span></button>
+          <button class="btn-endrun locked" id="coEndBtn" type="button" disabled><span class="ba-main"><span class="ba-ic" data-ic="flag" data-size="15"></span><span id="coEndText">여기서 정산 끝내기</span></span><span class="ba-sub">단판 완료</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DRAFT ===== -->
+    <section id="screen-draft" class="screen">
+      <div class="draft-wrap">
+        <div class="draft-kicker" id="draftKicker"></div>
+        <h2 class="draft-title">유물 3택 1</h2>
+        <div class="draft-sub" id="draftSub"></div>
+        <div class="draft-owned" id="draftOwned"></div>
+        <div class="draft-cards" id="draftCards"></div>
+        <button class="btn-endrun draft-end" id="draftEndBtn" type="button">
+          <span class="ba-main"><span class="ba-ic" data-ic="flag" data-size="15"></span><span>여기서 정산 끝내기</span></span>
+          <span class="ba-sub">단판 완료 · 1라운드 스코어로 마감</span>
+        </button>
+        <div class="draft-next" id="draftNext"></div>
+      </div>
+    </section>
+
+    <!-- ===== RESULT / RUN SUMMARY ===== -->
+    <section id="screen-result" class="screen">
+      <div class="result-scroll">
+        <div class="result-card" id="resultCard">
+          <div class="rc-head">
+            <div class="rc-brand"><span data-ic="logo" data-size="17"></span>차트 vs 팹<span class="rc-brand-sub">15초 온도계</span></div>
+            <div class="rc-mode" id="rcMode">오늘의 공식 런</div>
+          </div>
+          <div class="rc-date" id="rcDate">2026-12-20 · HBM 181조 베팅</div>
+          <div class="rc-title-row">
+            <div class="rc-grade" id="rcGrade">A</div>
+            <div class="rc-main">
+              <div class="rc-score-label"><span data-ic="trophy" data-size="13"></span>런 스코어</div>
+              <div class="rc-score" id="rcScore">+0.0%p</div>
+              <div class="rc-grade-label" id="rcGradeLabel">A등급 · 3/3 완주</div>
+            </div>
+          </div>
+          <div class="rc-chips" id="rcChips"></div>
+          <div class="rc-tagdesc" id="rcTagDesc"></div>
+          <div class="rc-section-label">라운드 정산</div>
+          <div class="rc-rounds" id="rcRounds"></div>
+          <div class="rc-section-label">획득 유물</div>
+          <div class="rc-perks" id="rcPerks"></div>
+          <div class="rc-section-label"><span data-ic="box" data-size="12"></span>요일별 종목 도감</div>
+          <div class="rc-ticker" id="rcTicker"></div>
+          <div class="rc-strip" id="rcStrip"></div>
+          <div class="rc-bar" id="rcBar"></div>
+          <div class="rc-foot"><span id="rcFootMode">오늘의 공식 런</span><span>@chart_vs_fab</span></div>
+        </div>
+        <div class="rec-panel" id="resultRecords">
+          <div class="rec-head"><span data-ic="trophy" data-size="13"></span><span>내 누적 기록</span><span class="rec-head-sub">공식 런 기준 · 일간 / 주간 / 월간</span></div>
+          <div class="rec-grid" id="resultRecordsGrid"></div>
+          <div class="rec-total" id="resultRecordsTotal"></div>
+          <div class="rec-note" id="resultRecordsNote">이 기기·브라우저에만 저장되며, 기기를 바꾸면 초기화됩니다.</div>
+        </div>
+        <div class="result-actions">
+          <button class="btn-again" id="againBtn" type="button"><span data-ic="refresh"></span><span id="againText">연습 런 한 판 더</span></button>
+          <div class="btn-row">
+            <button class="btn-secondary" id="copyBtn" type="button"><span data-ic="copy" data-size="16"></span><span id="copyText">결과 복사</span></button>
+            <a class="btn-primary" id="threadLink" href="https://www.threads.com/@chart_vs_fab" target="_blank" rel="noopener noreferrer"><span>스레드 댓글 달기</span><span data-ic="arrowRight" data-size="15"></span></a>
+          </div>
+          <a class="btn-secondary btn-post" id="postLink" href="https://www.threads.com/@chart_vs_fab/post/DhIbhLNk02V" target="_blank" rel="noopener noreferrer"><span>오늘의 썰전 보러가기</span><span data-ic="arrowRight" data-size="15"></span></a>
+          <button class="btn-ghost" id="lobbyBtn" type="button">로비로 돌아가기</button>
+        </div>
+        <div class="result-note" id="resultNote"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="vignette" class="vignette"></div>
+  <canvas id="fxCanvas" class="fx-canvas"></canvas>
+  <div id="explodeOverlay" class="explode-overlay">
+    <div class="ex-icon"><svg class="ic" width="92" height="92" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 9v5M12 17h.01"/></svg></div>
+    <div class="ex-title">온도계 폭발</div>
+    <div class="ex-sub" id="exSub">-100% · 강제 청산</div>
+  </div>
+  <div id="floatLayer" class="float-layer"></div>
+
+  <div id="portfolioSheet" class="sheet-backdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="요일별 종목 도감">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div><div class="sheet-kicker">7-DAY PORTFOLIO</div><h3 class="sheet-title">요일별 종목 도감</h3></div>
+        <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기"><span data-ic="x" data-size="15"></span></button>
+      </div>
+      <div class="sheet-sub">매일 <b>오늘의 공식 런</b>을 완료하면 그 요일의 종목이 도감에 수집돼요. 월~일 7종목을 모두 모으면 <b>주간 풀콜렉션</b> 달성.</div>
+      <div class="sheet-strip portfolio-strip" id="sheetStrip"></div>
+      <div class="sheet-stats" id="sheetStats"></div>
+      <div class="sheet-day-grid" id="sheetDayGrid"></div>
+      <div class="rec-section-label"><span data-ic="trophy" data-size="12"></span>내 누적 기록 · 공식 런 기준</div>
+      <div class="rec-grid" id="sheetRecords"></div>
+      <div class="rec-total" id="sheetRecordsTotal"></div>
+      <div class="rec-note" id="sheetRecordsNote">이 기기·브라우저에만 저장되며, 기기를 바꾸면 초기화됩니다.</div>
+      <div class="sheet-tip" id="sheetTip"></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status"></div>
+</div>
+
+<!-- ============================================================
+     ENGINE — pure, deterministic, zero DOM dependencies.
+     Exposes window.ChartVsFab (also loadable in Node vm tests).
+     ============================================================ -->
+<script id="cvf-engine">
+(function (root) {
+  'use strict';
+
+  /* ---------- 1. Config & brand ---------- */
+  const CFG = Object.freeze({
+    VERSION: '2.0.0',
+    TICKS: 300,
+    TICK_MS: 50,
+    DURATION_MS: 15000,
+    ALARM_TICKS: Object.freeze([90, 200]),      // 4.5s · 10.0s
+    LEVERAGES: Object.freeze([3, 10, 25]),
+    DEFAULT_LEVERAGE: 10,
+    UNLOCK_LEVERAGE: 25,
+    ROUNDS: 3,
+    GRADE_S: 0.8,
+    GRADE_A: 0.6,
+    GRADE_B: 0.4,
+    /* run-grade cutoffs defined per 10x starting leverage; scaled linearly by leverage/10 */
+    RUN_GRADE: Object.freeze({ S: 600, A: 300, B: 100 }),
+    ALARM_COMBO_STEP: 0.15,
+    JACKPOT_BONUS_PCT: 80,
+    JACKPOT_WINDOW_TICKS: 40,
+    ALARM_HOLD_TICKS: 20,
+    BAD_ALARM_CUT_TICKS: 12,
+    DAILY_FEATURED_DATE: '2026-12-20',
+    STAGES: Object.freeze([
+      Object.freeze({ index: 0, key: 'seed', name: '시드', label: '1라운드 · 시드', short: 'R1', scale: 1.0, boss: false }),
+      Object.freeze({ index: 1, key: 'expand', name: '증설', label: '2라운드 · 증설', short: 'R2', scale: 1.2, boss: false }),
+      Object.freeze({ index: 2, key: 'full', name: '풀가동', label: '3라운드 · 풀가동', short: 'R3', scale: 1.45, boss: true })
+    ])
+  });
+
+  const BRAND = Object.freeze({
+    title: '차트 vs 팹 — 15초 온도계',
+    handle: '@chart_vs_fab',
+    postUrl: 'https://www.threads.com/@chart_vs_fab/post/DhIbhLNk02V',
+    profileUrl: 'https://www.threads.com/@chart_vs_fab'
+  });
+
+  const THEMES = Object.freeze([
+    Object.freeze({ id: 'hbm-181', name: 'HBM 181조 베팅', tagline: 'HBM 수주전 181조 원이 걸렸다. 15초 안에 줄을 서라.', postUrl: BRAND.postUrl }),
+    Object.freeze({ id: 'a2-yield', name: '2나노 수율 결투', tagline: '첫 웨이퍼가 나왔다. 수율표가 주가를 가른다.' }),
+    Object.freeze({ id: 'tariff-d7', name: '관세 폭탄 D-7', tagline: '카운트다운이 시작됐다. 한 줄 뉴스에 추세가 꺾인다.' }),
+    Object.freeze({ id: 'cleanroom-rush', name: '클린룸 증설 러시', tagline: '크레인 24대가 동시에 돈다. 장비 발주가 먼저 움직인다.' }),
+    Object.freeze({ id: 'packaging-shock', name: '패키징 병목 쇼크', tagline: '적층 수율이 흔들리면 출하가 멈춘다.' }),
+    Object.freeze({ id: 'euv-unlock', name: 'EUV 독점 해제', tagline: '장비 문이 열리면 판이 바뀐다.' }),
+    Object.freeze({ id: 'memory-rebound', name: '메모리 가격 반등', tagline: '고정가 협상이 끝났다. 스팟 가격이 꿈틀댄다.' }),
+    Object.freeze({ id: 'overbooking', name: '오버부킹 대참사', tagline: '예약은 넘쳤는데 라인이 못 버틴다.' }),
+    Object.freeze({ id: 'earnings-dday', name: '실적 발표 D-Day', tagline: '오늘 15초에 가이던스가 갈린다.' }),
+    Object.freeze({ id: 'bonding-flip', name: '본딩 수율 대역전', tagline: '어제는 불량, 오늘은 풀수율.' })
+  ]);
+
+  const GOOD_ALARMS = Object.freeze([
+    Object.freeze({ text: '퀄통과', sub: '고객 최종 인증' }),
+    Object.freeze({ text: '수율돌파', sub: '목표 수율 상회' }),
+    Object.freeze({ text: '풀가동', sub: '웨이퍼 투입 확대' }),
+    Object.freeze({ text: '긴급증설', sub: '장비 발주 확대' }),
+    Object.freeze({ text: '패키징OK', sub: '적층 수율 안정' }),
+    Object.freeze({ text: '관세면제', sub: '정책 리스크 해소' })
+  ]);
+  const BAD_ALARMS = Object.freeze([
+    Object.freeze({ text: '수율경보', sub: '적층·본딩 흔들림' }),
+    Object.freeze({ text: '장비다운', sub: '라인 멈춤·인터락' }),
+    Object.freeze({ text: '퀄지연', sub: '인증 일정 밀림' }),
+    Object.freeze({ text: '클린룸지연', sub: '팹 오픈 연기' }),
+    Object.freeze({ text: '관세폭탄', sub: '수입 규제 압박' }),
+    Object.freeze({ text: '오버부킹', sub: '출하 병목·취소' })
+  ]);
+
+  /* icons below are string keys resolved to inline SVG in the UI — never emoji */
+  const PERKS = Object.freeze([
+    Object.freeze({ id: 'overclock', name: '오버클럭 콤보', icon: 'bolt', rarity: 'common', rarityLabel: '일반', effectShort: '수익 익절 시 ×1.8', desc: '수익(+) 상태로 익절하면 라운드 최종 배율이 ×1.8 곱연산된다.' }),
+    Object.freeze({ id: 'interlock', name: '인터락 해제', icon: 'shield', rarity: 'rare', rarityLabel: '희귀', effectShort: '청산 1회 방어 → -50% 생존', desc: '인터락(청산 -100%)이 걸리면 1회 해제하고 -50%로 생존한다. 런 전체에서 1회 소모.' }),
+    Object.freeze({ id: 'foresight', name: '공정 예지', icon: 'eye', rarity: 'rare', rarityLabel: '희귀', effectShort: '1차 알람 1.5초 전 예고', desc: '1차 팹 알람(4.5초)의 방향과 이름을 1.5초 전에 빛으로 미리 보여준다.' }),
+    Object.freeze({ id: 'beastheart', name: '풀가동 폭주', icon: 'flame', rarity: 'rare', rarityLabel: '희귀', effectShort: '+10x · 청산 아니면 ×2.5', desc: '라인이 풀가동 폭주에 들어간다. 이번 런의 레버리지가 +10x 상승하고, 청산만 안 당하면 최종 배율 ×2.5 곱연산.' }),
+    Object.freeze({ id: 'roulette', name: '웨이퍼 더블배팅', icon: 'slot', rarity: 'legendary', rarityLabel: '전설', effectShort: '50% ×3.0 / 50% ×0.8', desc: '수익 익절 순간 웨이퍼 더블배팅 — 50% 확률로 ×3.0, 50% 확률로 ×0.8. 결과는 시드로 고정된다.' }),
+    Object.freeze({ id: 'jackpot', name: '수율 잭팟', icon: 'gem', rarity: 'legendary', rarityLabel: '전설', effectShort: '호재 알람 직후 2초 매수/홀드 +80%p', desc: '호재(녹색) 알람 직후 2초(40틱) 안에 매수했거나, 알람 시점에 보유 중이며 2초 이상 홀드하면 +80%p 보너스.' })
+  ]);
+  const PERK_IDS = Object.freeze(PERKS.map(p => p.id));
+
+  const DOW_TICKERS = Object.freeze([
+    Object.freeze({ dow: 0, key: 'sun', day: '일', name: '181조 텍사스', icon: 'flag' }),
+    Object.freeze({ dow: 1, key: 'mon', day: '월', name: 'EUV 노광기', icon: 'light' }),
+    Object.freeze({ dow: 2, key: 'tue', day: '화', name: 'HBM4E', icon: 'cpu' }),
+    Object.freeze({ dow: 3, key: 'wed', day: '수', name: '웨이퍼 본딩', icon: 'layers' }),
+    Object.freeze({ dow: 4, key: 'thu', day: '목', name: '클린룸 유틸', icon: 'wind' }),
+    Object.freeze({ dow: 5, key: 'fri', day: '금', name: 'AI 가속기', icon: 'rocket' }),
+    Object.freeze({ dow: 6, key: 'sat', day: '토', name: '패키징 팹', icon: 'package' })
+  ]);
+
+  /* ---------- 2. Deterministic PRNG helpers ---------- */
+  function hashString(str) {
+    const s = String(str);
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b);
+    h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35);
+    h ^= h >>> 16;
+    return h >>> 0;
+  }
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function makeGauss(rng) {
+    let spare = null;
+    return function () {
+      if (spare !== null) { const v = spare; spare = null; return v; }
+      let u = 0, v = 0;
+      while (u === 0) u = rng();
+      v = rng();
+      const mag = Math.sqrt(-2 * Math.log(u));
+      spare = mag * Math.sin(2 * Math.PI * v);
+      return mag * Math.cos(2 * Math.PI * v);
+    };
+  }
+  function eventRng(runSeed, roundIndex, purpose) {
+    return mulberry32(hashString(String(runSeed) + '|r' + roundIndex + '|' + purpose));
+  }
+  function shuffleWithRng(arr, rng) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function round1(x) { return Math.round((Number(x) + Number.EPSILON) * 10) / 10; }
+  function round2(x) { return Math.round((Number(x) + Number.EPSILON) * 100) / 100; }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  /* ---------- 3. Date helpers (KST) ---------- */
+  function kstDateStr(offsetDays, nowMs) {
+    const base = nowMs === undefined ? Date.now() : nowMs;
+    return new Date(base + (offsetDays || 0) * 86400000 + 9 * 3600000).toISOString().slice(0, 10);
+  }
+  function dateToDow(dateStr) { return new Date(dateStr + 'T00:00:00Z').getUTCDay(); }   // 0 Sun .. 6 Sat
+  function tickerForDate(dateStr) { return DOW_TICKERS[dateToDow(dateStr)]; }
+  function weekDatesOf(dateStr) {
+    const dow = dateToDow(dateStr);
+    const mondayOffset = (dow + 6) % 7;
+    const base = new Date(dateStr + 'T00:00:00Z').getTime() - mondayOffset * 86400000;
+    const out = [];
+    for (let i = 0; i < 7; i++) out.push(new Date(base + i * 86400000).toISOString().slice(0, 10));
+    return out;
+  }
+
+  /* ---------- 4. Chart generation ---------- */
+  function themeForRun(runSeed) {
+    const s = String(runSeed);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+      if (s === CFG.DAILY_FEATURED_DATE) return THEMES[0];
+      const r = mulberry32(hashString(s + '|theme'))();
+      return THEMES[1 + Math.floor(r * (THEMES.length - 1))];
+    }
+    const r = mulberry32(hashString(s + '|theme'))();
+    return THEMES[Math.floor(r * THEMES.length)];
+  }
+  function themeForSeed(seed) {
+    const s = String(seed);
+    const datePart = s.split('#')[0];
+    if (/^\d{4}-\d{2}-\d{2}$/.test(datePart)) {
+      if (datePart === CFG.DAILY_FEATURED_DATE) return THEMES[0];
+      const r = mulberry32(hashString(datePart + '|theme'))();
+      return THEMES[1 + Math.floor(r * (THEMES.length - 1))];
+    }
+    const r = mulberry32(hashString(s + '|theme'))();
+    return THEMES[Math.floor(r * THEMES.length)];
+  }
+
+  function makeSegmentMoves(rng, gauss, n, targetPct, ampPct) {
+    const f1 = 1.1 + rng() * 1.3;
+    const f2 = 2.3 + rng() * 1.9;
+    const ph1 = rng() * Math.PI * 2;
+    const ph2 = rng() * Math.PI * 2;
+    const A1 = ampPct * (0.62 + 0.28 * rng());
+    const A2 = ampPct * (0.22 + 0.18 * rng());
+    const noiseStep = (ampPct * 0.30) / Math.sqrt(n);
+    const dev = new Array(n + 1);
+    dev[0] = 0;
+    let walk = 0;
+    for (let i = 1; i <= n; i++) {
+      const t = i / n;
+      const w1 = A1 * (Math.sin(2 * Math.PI * f1 * t + ph1) - Math.sin(ph1));
+      const w2 = A2 * (Math.sin(2 * Math.PI * f2 * t + ph2) - Math.sin(ph2));
+      walk += gauss() * noiseStep;
+      dev[i] = (w1 + w2 + walk) * Math.min(1, t / 0.18);   // ramp-in: alarm direction drives the first ticks
+    }
+    const corr = -dev[n] / n;                               // exact net segment target
+    const pow = 1.6;
+    const ease = (t) => 1 - Math.pow(1 - t, pow);           // front-loaded trend
+    const moves = new Array(n);
+    for (let i = 0; i < n; i++) {
+      const trend = targetPct * (ease((i + 1) / n) - ease(i / n));
+      moves[i] = trend + (dev[i + 1] - dev[i]) + corr;
+    }
+    return moves;
+  }
+
+  function generateRound(seed, opts) {
+    const s = String(seed);
+    opts = opts || {};
+    const stageIndex = clamp(opts.stageIndex || 0, 0, CFG.ROUNDS - 1);
+    const stage = CFG.STAGES[stageIndex];
+    const scale = stage.scale;
+    const theme = opts.theme || themeForSeed(s);
+    const seedHash = hashString(s + '|chart');
+    const rng = mulberry32(seedHash);
+    const gauss = makeGauss(rng);
+
+    // two fab alarms: ticks 90 (4.5s) and 200 (10.0s)
+    const dirs = [rng() < 0.5 ? 1 : -1, rng() < 0.5 ? 1 : -1];
+    const alarms = [];
+    for (let i = 0; i < 2; i++) {
+      const dir = dirs[i];
+      const pool = dir > 0 ? GOOD_ALARMS : BAD_ALARMS;
+      let idx = Math.floor(rng() * pool.length);
+      if (i === 1 && dirs[1] === dirs[0] && idx === alarms[0].poolIndex) {
+        idx = (idx + 1 + Math.floor(rng() * (pool.length - 1))) % pool.length;
+      }
+      alarms.push({
+        index: i,
+        tick: CFG.ALARM_TICKS[i],
+        timeMs: CFG.ALARM_TICKS[i] * CFG.TICK_MS,
+        dir: dir,
+        good: dir > 0,
+        sign: dir > 0 ? '호재' : '악재',
+        text: pool[idx].text,
+        sub: pool[idx].sub,
+        label: pool[idx].text,
+        poolIndex: idx
+      });
+    }
+
+    // three segments: 0..90 warmup, 90..200 alarm-1 driven, 200..300 alarm-2 driven
+    const t0 = (rng() * 2 - 1) * 1.8 * scale;
+    const t1 = dirs[0] * (3.4 + rng() * 1.6) * scale;
+    const t2 = dirs[1] * (5.0 + rng() * 2.0) * scale;
+    const seg0 = makeSegmentMoves(rng, gauss, CFG.ALARM_TICKS[0], t0, 1.35 * scale);
+    const seg1 = makeSegmentMoves(rng, gauss, CFG.ALARM_TICKS[1] - CFG.ALARM_TICKS[0], t1, 0.95 * scale);
+    const seg2 = makeSegmentMoves(rng, gauss, CFG.TICKS - CFG.ALARM_TICKS[1], t2, 1.6 * scale);
+    const moves = seg0.concat(seg1, seg2);
+
+    const prices = new Array(CFG.TICKS + 1);
+    const pct = new Array(CFG.TICKS + 1);
+    prices[0] = 100;
+    pct[0] = 0;
+    for (let k = 0; k < CFG.TICKS; k++) {
+      prices[k + 1] = prices[k] * (1 + moves[k] / 100);
+      pct[k + 1] = (prices[k + 1] / prices[0] - 1) * 100;
+    }
+
+    const dateMatch = /^(\d{4}-\d{2}-\d{2})/.exec(s);
+    const date = dateMatch ? dateMatch[1] : null;
+    const round = {
+      seed: s,
+      seedHash: seedHash,
+      date: date,
+      isDaily: !!date && s.indexOf('#') === -1,
+      stageIndex: stageIndex,
+      stage: { index: stage.index, key: stage.key, name: stage.name, label: stage.label, short: stage.short, boss: !!stage.boss, scale: stage.scale },
+      theme: theme,
+      postUrl: theme.postUrl || BRAND.profileUrl,
+      alarms: alarms,
+      prices: prices,
+      pct: pct,
+      moves: moves,
+      _optCache: {},
+      optimal: {}
+    };
+    for (let l = 0; l < CFG.LEVERAGES.length; l++) {
+      const lev = CFG.LEVERAGES[l];
+      const o = computeOptimal(round, lev);
+      round.optimal[lev] = o;
+      round._optCache[lev] = o;
+    }
+    return round;
+  }
+
+  const roundCache = new Map();
+  function getRound(seed) {
+    const key = String(seed);
+    let r = roundCache.get(key);
+    if (r) return r;
+    r = generateRound(key);
+    if (roundCache.size > 40) { const first = roundCache.keys().next().value; roundCache.delete(first); }
+    roundCache.set(key, r);
+    return r;
+  }
+
+  function roundSeedOf(runSeed, roundIndex) {
+    const s = String(runSeed);
+    return roundIndex === 0 ? s : s + '#r' + (roundIndex + 1);
+  }
+
+  function generateRun(runSeed) {
+    const seed = String(runSeed);
+    const isDaily = /^\d{4}-\d{2}-\d{2}$/.test(seed);
+    const theme = themeForRun(seed);
+    const stages = [];
+    for (let i = 0; i < CFG.ROUNDS; i++) {
+      stages.push(generateRound(roundSeedOf(seed, i), { theme: theme, stageIndex: i }));
+    }
+    return {
+      runSeed: seed,
+      seedHash: hashString(seed),
+      isDaily: isDaily,
+      date: isDaily ? seed : null,
+      theme: theme,
+      postUrl: isDaily ? (theme.postUrl || BRAND.profileUrl) : BRAND.postUrl,
+      ticker: isDaily ? tickerForDate(seed) : null,
+      stages: stages,
+      stageSeeds: stages.map(function (st) { return st.seed; }),
+      draftDeck: getDraftDeck(seed)
+    };
+  }
+  const runCache = new Map();
+  function getRun(runSeed) {
+    const key = String(runSeed);
+    let r = runCache.get(key);
+    if (r) return r;
+    r = generateRun(key);
+    if (runCache.size > 16) { const first = runCache.keys().next().value; runCache.delete(first); }
+    runCache.set(key, r);
+    return r;
+  }
+
+  /* ---------- 5. Draft (relic) deck ---------- */
+  function getDraftDeck(runSeed) {
+    const rng = mulberry32(hashString(String(runSeed) + '|draftdeck'));
+    return shuffleWithRng(PERK_IDS, rng);
+  }
+  function getDraftOptions(runSeed, afterRound) {
+    const deck = getRun(runSeed).draftDeck;
+    const offerIds = deck.slice(afterRound * 3, afterRound * 3 + 3);
+    return offerIds.map(function (id) {
+      for (let i = 0; i < PERKS.length; i++) if (PERKS[i].id === id) return PERKS[i];
+      return null;
+    }).filter(Boolean);
+  }
+  function canPickPerk(runSeed, afterRound, perkId) {
+    return getDraftDeck(runSeed).slice(afterRound * 3, afterRound * 3 + 3).indexOf(perkId) !== -1;
+  }
+
+  /* ---------- 6. Trade simulation & optimal ---------- */
+  function computeOptimal(round, leverage) {
+    const lev = Number(leverage);
+    const L = round.prices;
+    const n = CFG.TICKS;
+    let best = 0, bestBuy = -1, bestSell = -1;
+    for (let i = 0; i < n; i++) {
+      const entry = L[i];
+      let peak = -Infinity, peakJ = i;
+      for (let j = i + 1; j <= n; j++) {
+        const pnl = lev * (L[j] / entry - 1) * 100;
+        if (lev * (L[j] - entry) <= -entry) break;   // liquidated on this entry → no later exit reachable
+        if (pnl > peak) { peak = pnl; peakJ = j; }
+      }
+      if (peak > best) { best = peak; bestBuy = i; bestSell = peakJ; }
+    }
+    return {
+      leverage: lev,
+      maxReturnPct: round1(best),
+      maxReturnRaw: best === -Infinity ? 0 : best,
+      buyTick: bestBuy,
+      sellTick: bestSell,
+      entryPct: bestBuy >= 0 ? round2(round.pct[bestBuy]) : 0,
+      exitPct: bestSell >= 0 ? round2(round.pct[bestSell]) : 0
+    };
+  }
+  function getOptimal(round, leverage) {
+    const lev = Number(leverage);
+    const cache = round._optCache || (round._optCache = {});
+    if (cache[lev]) return cache[lev];
+    const opt = computeOptimal(round, lev);
+    cache[lev] = opt;
+    return opt;
+  }
+
+  function computeTrade(round, leverage, buyTick, sellTick) {
+    const lev = Number(leverage);
+    const L = round.prices;
+    const n = CFG.TICKS;
+    const opt = getOptimal(round, lev);
+    let bt = (buyTick === null || buyTick === undefined || buyTick === '' || !Number.isFinite(Number(buyTick)) || Number(buyTick) < 0) ? -1 : Math.floor(Number(buyTick));
+    const noTrade = bt < 0;
+    let st = -1;
+    if (!noTrade) {
+      bt = clamp(bt, 0, n - 1);
+      st = (sellTick === null || sellTick === undefined || sellTick === '' || !Number.isFinite(Number(sellTick))) ? bt : Math.floor(Number(sellTick));
+      st = clamp(st, bt, n);
+    }
+    let liquidated = false, liquidationTick = -1, exitTick = st;
+    let entryPrice = null, exitPrice = null, raw = 0;
+    if (!noTrade) {
+      entryPrice = L[bt];
+      for (let k = bt + 1; k <= st; k++) {
+        if (lev * (L[k] - entryPrice) <= -entryPrice) { liquidated = true; liquidationTick = k; exitTick = k; exitPrice = L[k]; break; }
+      }
+      if (!liquidated) { exitPrice = L[st]; exitTick = st; raw = lev * (exitPrice / entryPrice - 1) * 100; }
+      else raw = -100;
+    }
+    const achievedPct = noTrade ? 0 : (liquidated ? -100 : round1(raw));
+    const maxReturnPct = opt.maxReturnPct;
+    let grade, ratio, achievementPct;
+    if (liquidated) { grade = 'X'; ratio = 0; achievementPct = 0; }
+    else if (maxReturnPct <= 0.05) {
+      grade = achievedPct >= 0 ? 'S' : 'C';
+      ratio = achievedPct >= 0 ? 1 : 0;
+      achievementPct = achievedPct >= 0 ? 100 : 0;
+    } else {
+      ratio = achievedPct / maxReturnPct;
+      achievementPct = clamp(Math.round(ratio * 100), 0, 100);
+      if (achievedPct <= 0) grade = 'C';
+      else if (ratio >= CFG.GRADE_S) grade = 'S';
+      else if (ratio >= CFG.GRADE_A) grade = 'A';
+      else if (ratio >= CFG.GRADE_B) grade = 'B';
+      else grade = 'C';
+    }
+    const maxInt = Math.round(maxReturnPct), achInt = Math.round(achievedPct);
+    return {
+      leverage: lev,
+      buyTick: noTrade ? -1 : bt,
+      sellTick: noTrade ? -1 : st,
+      exitTick: noTrade ? -1 : exitTick,
+      bought: !noTrade,
+      liquidated: liquidated,
+      liquidationTick: liquidationTick,
+      survived: !liquidated,
+      entryPrice: entryPrice === null ? null : round2(entryPrice),
+      exitPrice: exitPrice === null ? null : round2(exitPrice),
+      entryPct: noTrade ? null : round2(round.pct[bt]),
+      exitPct: noTrade ? null : round2(round.pct[exitTick]),
+      holdTicks: noTrade ? 0 : exitTick - bt,
+      achievedPct: achievedPct,
+      maxReturnPct: maxReturnPct,
+      achievementPct: achievementPct,
+      grade: grade,
+      missedPct: Math.max(0, maxInt - achInt),
+      optimal: { buyTick: opt.buyTick, sellTick: opt.sellTick, maxReturnPct: opt.maxReturnPct }
+    };
+  }
+
+  function regretLineFor(basePct, maxReturnPct, flags) {
+    flags = flags || {};
+    const maxI = Math.round(maxReturnPct);
+    const achI = Math.round(basePct);
+    const missed = Math.max(0, maxI - achI);
+    const fmt = function (v) { return (v > 0 ? '+' + v : String(v)) + '%'; };
+    let action;
+    if (flags.shielded) action = fmt(achI) + ' 방어 생존';
+    else if (flags.liquidated) action = fmt(achI) + ' 강제청산';
+    else if (flags.bought === false) action = '0% 관망';
+    else if (achI > 0) action = fmt(achI) + ' 익절';
+    else if (achI < 0) action = fmt(achI) + ' 손절';
+    else action = '0% 본전';
+    if (missed <= 0) return '이론상 최고 ' + fmt(maxI) + ' 달성 · 놓친 수익 0%p';
+    return '이론상 최고 ' + fmt(maxI) + ' 중 ' + action + ' · 놓친 수익 ' + missed + '%p';
+  }
+
+  function runGrade(totalScorePct, leverageStart) {
+    const lev = Number(leverageStart) > 0 ? Number(leverageStart) : 10;
+    const total = Number(totalScorePct) || 0;
+    // cross-multiplied: threshold(per-10x) × leverage / 10  ⇔  total × 10 ≥ threshold × leverage
+    if (total * 10 >= CFG.RUN_GRADE.S * lev) return 'S';
+    if (total * 10 >= CFG.RUN_GRADE.A * lev) return 'A';
+    if (total * 10 >= CFG.RUN_GRADE.B * lev) return 'B';
+    return 'C';
+  }
+
+  /* ---------- 7. Round outcome with perks, alarm combo, shield ---------- */
+  function computeRoundOutcome(runSeed, stageRound, roundIndex, leverageNow, activePerkIds, buyTick, sellTick, shieldCharges) {
+    const active = Array.isArray(activePerkIds) ? activePerkIds : [];
+    const trade = computeTrade(stageRound, leverageNow, buyTick, sellTick);
+    const entryT = trade.bought ? trade.buyTick : -1;
+    const exitT = trade.bought ? trade.exitTick : -1;
+
+    const shieldUsed = !!(trade.liquidated && (shieldCharges || 0) > 0 && active.indexOf('interlock') !== -1);
+    const survived = !trade.liquidated || shieldUsed;
+    let basePct = trade.achievedPct;
+    if (shieldUsed) basePct = -50;
+
+    // jackpot bonus
+    let bonusTriggered = false;
+    if (active.indexOf('jackpot') !== -1 && !trade.liquidated && trade.bought) {
+      for (let i = 0; i < stageRound.alarms.length; i++) {
+        const al = stageRound.alarms[i];
+        if (!al.good) continue;
+        const at = al.tick;
+        const boughtAfter = entryT >= at && entryT <= at + CFG.JACKPOT_WINDOW_TICKS && exitT > entryT;
+        const heldThrough = entryT <= at && exitT >= at + CFG.JACKPOT_WINDOW_TICKS;
+        if (boughtAfter || heldThrough) { bonusTriggered = true; break; }
+      }
+    }
+    const bonusPct = bonusTriggered ? CFG.JACKPOT_BONUS_PCT : 0;
+
+    // alarm combo reads
+    const hits = [];
+    for (let i = 0; i < stageRound.alarms.length; i++) {
+      const al = stageRound.alarms[i];
+      const at = al.tick;
+      let hit = false;
+      if (!trade.bought) hit = !al.good;
+      else if (al.good) {
+        const heldAcross = entryT <= at && exitT >= at + CFG.ALARM_HOLD_TICKS;
+        const boughtAfter = entryT >= at && entryT <= at + CFG.JACKPOT_WINDOW_TICKS;
+        hit = heldAcross || boughtAfter;
+      } else {
+        const flatAtAlarm = entryT > at || exitT <= at;
+        const fastCut = entryT < at && exitT > at && exitT <= at + CFG.BAD_ALARM_CUT_TICKS;
+        hit = flatAtAlarm || fastCut;
+      }
+      hits.push({ index: i, tick: at, good: al.good, label: al.label, sign: al.sign, hit: hit });
+    }
+    let alarmHits = 0;
+    for (let i = 0; i < hits.length; i++) if (hits[i].hit) alarmHits++;
+
+    const preMultRaw = basePct + bonusPct;
+    const preMultPct = round1(preMultRaw);
+    const applied = preMultRaw > 0;
+
+    let rouletteRoll = null;
+    if (active.indexOf('roulette') !== -1) rouletteRoll = eventRng(runSeed, roundIndex, 'roulette')();
+
+    const perkMults = [];
+    let relicMult = 1;
+    if (applied) {
+      if (active.indexOf('overclock') !== -1 && basePct > 0) {
+        relicMult *= 1.8;
+        perkMults.push({ id: 'overclock', icon: 'bolt', name: '오버클럭 콤보', value: 1.8, sub: '수익 익절 ×1.8' });
+      }
+      if (active.indexOf('beastheart') !== -1 && !trade.liquidated) {
+        relicMult *= 2.5;
+        perkMults.push({ id: 'beastheart', icon: 'flame', name: '풀가동 폭주', value: 2.5, sub: '청산 면제 생존 ×2.5' });
+      }
+      if (active.indexOf('roulette') !== -1) {
+        const win = rouletteRoll < 0.5;
+        const rv = win ? 3.0 : 0.8;
+        relicMult *= rv;
+        perkMults.push({ id: 'roulette', icon: 'slot', name: '웨이퍼 더블배팅', value: rv, win: win, roll: round2(rouletteRoll), sub: win ? '더블배팅 성공 ×3.0' : '더블배팅 실패 ×0.8' });
+      }
+    }
+    const alarmComboMult = applied ? round2(1 + CFG.ALARM_COMBO_STEP * alarmHits) : 1;
+    const finalScorePct = round1(preMultRaw * relicMult * alarmComboMult);
+    const regretLine = regretLineFor(basePct, trade.maxReturnPct, {
+      liquidated: trade.liquidated,
+      shielded: shieldUsed,
+      bought: trade.bought
+    });
+
+    return {
+      played: true,
+      roundIndex: roundIndex,
+      stageKey: stageRound.stage.key,
+      stageName: stageRound.stage.name,
+      stageLabel: stageRound.stage.label,
+      stageShort: stageRound.stage.short,
+      boss: !!stageRound.stage.boss,
+      chartSeed: stageRound.seed,
+      leverage: leverageNow,
+      activePerks: active.slice(),
+      bought: trade.bought,
+      buyTick: trade.buyTick,
+      sellTick: trade.sellTick,
+      exitTick: trade.exitTick,
+      entryPct: trade.entryPct,
+      exitPct: trade.exitPct,
+      liquidated: trade.liquidated,
+      liquidationTick: trade.liquidationTick,
+      shielded: shieldUsed,
+      survived: survived,
+      basePct: basePct,
+      bonusPct: bonusPct,
+      bonusTriggered: bonusTriggered,
+      preMultPct: preMultPct,
+      applied: applied,
+      relicMult: round2(relicMult),
+      perkMults: perkMults,
+      rouletteRoll: rouletteRoll === null ? null : round2(rouletteRoll),
+      alarmHits: alarmHits,
+      alarmComboMult: alarmComboMult,
+      alarmHitDetail: hits,
+      finalScorePct: finalScorePct,
+      grade: trade.grade,
+      achievementPct: trade.achievementPct,
+      maxReturnPct: trade.maxReturnPct,
+      missedPct: trade.missedPct,
+      regretLine: regretLine,
+      optimal: { buyTick: trade.optimal.buyTick, sellTick: trade.optimal.sellTick }
+    };
+  }
+
+  /* ---------- 8. Replay log [seed, leverage, perks, actions] ---------- */
+  function normalizeAction(act) {
+    if (act === null || act === undefined) return { ok: true, buyTick: -1, sellTick: -1 };
+    let bt, st;
+    if (Array.isArray(act)) { bt = act[0]; st = act[1]; }
+    else if (typeof act === 'object') { bt = act.buyTick; st = act.sellTick; }
+    else return { ok: false };
+    if (bt !== undefined && bt !== null && !(Number.isFinite(Number(bt)) && Number(bt) >= -1)) return { ok: false };
+    if (st !== undefined && st !== null && !(Number.isFinite(Number(st)) && Number(st) >= -1)) return { ok: false };
+    let b = (bt === undefined || bt === null) ? -1 : Math.floor(Number(bt));
+    if (b < 0) return { ok: true, buyTick: -1, sellTick: -1 };
+    b = clamp(b, 0, CFG.TICKS - 1);
+    let s = (st === undefined || st === null) ? b : Math.floor(Number(st));
+    s = clamp(s, b, CFG.TICKS);
+    return { ok: true, buyTick: b, sellTick: s };
+  }
+
+  function replayRun(seed, leverage, perks, actions) {
+    const s = String(seed === undefined || seed === null ? '' : seed).trim();
+    if (!s || s.length > 64) return { valid: false, error: 'invalid_seed' };
+    const levStart = Number(leverage);
+    if (CFG.LEVERAGES.indexOf(levStart) === -1) return { valid: false, error: 'invalid_leverage' };
+    if (perks !== undefined && !Array.isArray(perks)) return { valid: false, error: 'invalid_perks' };
+    if (actions !== undefined && !Array.isArray(actions)) return { valid: false, error: 'invalid_actions' };
+    const perkArr = (perks || []).slice();
+    const actArr = (actions || []).slice();
+
+    const run = getRun(s);
+    const owned = [];
+    const rounds = [];
+    let shieldCharges = 0;
+    let leverageNow = levStart;
+    let busted = false, bustedRound = -1;
+    let settledEarly = false;
+    let roundsPlayed = 0, roundsCleared = 0;
+    let totalRaw = 0, totalBase = 0;
+
+    for (let r = 0; r < CFG.ROUNDS; r++) {
+      if (busted) {
+        if (actArr[r] !== undefined && actArr[r] !== null) return { valid: false, error: 'action_after_run_end', round: r };
+        continue;
+      }
+      // 단판 정산: 앞 라운드를 클리어한 런이 다음 유물 선택도, 다음 라운드 행동도 없이 끝나면 거기서 정산을 마감한다.
+      if (r > 0 && perkArr[r - 1] === undefined && (actArr[r] === undefined || actArr[r] === null)) {
+        for (let k = r + 1; k < CFG.ROUNDS; k++) {
+          if (actArr[k] !== undefined && actArr[k] !== null) return { valid: false, error: 'action_after_run_end', round: k };
+        }
+        settledEarly = true;
+        break;
+      }
+      if (r > 0) {
+        const pick = perkArr[r - 1];
+        if (pick === undefined) return { valid: false, error: 'perk_count_mismatch', expected: r, got: perkArr.length };
+        if (typeof pick !== 'string' || PERK_IDS.indexOf(pick) === -1) return { valid: false, error: 'invalid_perk', round: r };
+        const offered = run.draftDeck.slice((r - 1) * 3, r * 3);
+        if (offered.indexOf(pick) === -1) return { valid: false, error: 'perk_not_offered', round: r, perk: pick };
+        if (owned.indexOf(pick) !== -1) return { valid: false, error: 'duplicate_perk', round: r };
+        owned.push(pick);
+        if (pick === 'interlock') shieldCharges += 1;
+        if (pick === 'beastheart') leverageNow += 10;
+      }
+      const na = normalizeAction(actArr[r]);
+      if (!na.ok) return { valid: false, error: 'invalid_action', round: r };
+      const outcome = computeRoundOutcome(s, run.stages[r], r, leverageNow, owned, na.buyTick, na.sellTick, shieldCharges);
+      if (outcome.shielded) shieldCharges -= 1;
+      rounds.push(outcome);
+      roundsPlayed++;
+      totalBase += outcome.basePct;
+      totalRaw += outcome.finalScorePct;
+      if (outcome.survived) roundsCleared++;
+      else { busted = true; bustedRound = r; }
+    }
+    if (perkArr.length !== roundsPlayed - 1) {
+      return { valid: false, error: 'perk_count_mismatch', expected: Math.max(0, roundsPlayed - 1), got: perkArr.length };
+    }
+    const normActions = [];
+    for (let r = 0; r < CFG.ROUNDS; r++) {
+      if (r < roundsPlayed) { const na = normalizeAction(actArr[r]); normActions.push({ buyTick: na.buyTick, sellTick: na.sellTick }); }
+      else normActions.push(null);
+    }
+    const totalScorePct = round1(totalRaw);
+    const totalBasePct = round1(totalBase);
+    let bestRoundScorePct = -Infinity;
+    let totalMissed = 0;
+    for (let i = 0; i < rounds.length; i++) {
+      bestRoundScorePct = Math.max(bestRoundScorePct, rounds[i].finalScorePct);
+      totalMissed += (rounds[i].missedPct || 0);
+    }
+    if (bestRoundScorePct === -Infinity) bestRoundScorePct = 0;
+
+    const grade = runGrade(totalScorePct, levStart);
+    let tag, tagDesc;
+    if (busted) {
+      tag = '청산형';
+      tagDesc = 'R' + (bustedRound + 1) + '에서 온도계 폭발 · ' + roundsCleared + '/3 라운드 클리어';
+    } else if (settledEarly) {
+      tag = '단판형';
+      tagDesc = roundsPlayed + '라운드 스코어로 마감한 단판 정산 승부';
+    } else {
+      let heldDeep = 0;
+      for (let i = 0; i < rounds.length; i++) {
+        const o = rounds[i];
+        if (o.bought && o.exitTick > CFG.ALARM_TICKS[1]) heldDeep++;
+      }
+      if (heldDeep >= 2) { tag = '현업형'; tagDesc = '2차 팹 알람까지 버티고 승부를 본 현업의 심장'; }
+      else { tag = '투자자형'; tagDesc = '차트 흐름을 먼저 읽고 빠르게 정리한 투자자'; }
+    }
+
+    return {
+      valid: true,
+      seed: s,
+      leverage: levStart,
+      leverageFinal: leverageNow,
+      perks: owned.slice(),
+      actions: normActions,
+      replayLog: [s, levStart, owned.slice(), normActions.map(function (a) { return a ? [a.buyTick, a.sellTick] : null; })],
+      isDaily: run.isDaily,
+      date: run.date,
+      theme: run.theme,
+      postUrl: run.postUrl,
+      ticker: run.ticker,
+      stageSeeds: run.stageSeeds.slice(),
+      draftDeck: run.draftDeck.slice(),
+      rounds: rounds,
+      roundsPlayed: roundsPlayed,
+      roundsCleared: roundsCleared,
+      busted: busted,
+      bustedRound: bustedRound,
+      settledEarly: settledEarly,
+      allRoundsCleared: !busted && !settledEarly && roundsCleared === CFG.ROUNDS,
+      totalScorePct: totalScorePct,
+      totalBasePct: totalBasePct,
+      totalMissedPct: Math.round(totalMissed),
+      bestRoundScorePct: bestRoundScorePct,
+      grade: grade,
+      tag: tag,
+      tagDesc: tagDesc
+    };
+  }
+
+  /* single-chart replay kept for compatibility: [seed, leverage, buyTick, sellTick] */
+  function replayTrade(seed, leverage, buyTick, sellTick) {
+    const s = String(seed === undefined || seed === null ? '' : seed).trim();
+    if (!s || s.length > 64) return { valid: false, error: 'invalid_seed' };
+    const lev = Number(leverage);
+    if (CFG.LEVERAGES.indexOf(lev) === -1) return { valid: false, error: 'invalid_leverage' };
+    const round = getRound(s);
+    const tr = computeTrade(round, lev, buyTick, sellTick);
+    return Object.assign({
+      valid: true,
+      seed: s,
+      replayLog: [s, lev, tr.buyTick, tr.sellTick],
+      theme: round.theme,
+      alarms: round.alarms,
+      date: round.date,
+      isDaily: round.isDaily
+    }, tr);
+  }
+
+  function verifyRunScore(seed, leverage, perks, actions, claimedTotalScorePct, tolerancePct) {
+    const res = replayRun(seed, leverage, perks, actions);
+    if (!res.valid) return { ok: false, error: res.error };
+    const tol = tolerancePct === undefined ? 0.05 : tolerancePct;
+    const diff = Math.abs(res.totalScorePct - Number(claimedTotalScorePct));
+    return { ok: Number.isFinite(diff) && diff <= tol, computed: res.totalScorePct, claimed: Number(claimedTotalScorePct), diff: diff };
+  }
+
+  /* replay a submitted replayLog: [seed, leverage, perks, actions] */
+  function replayLog(log) {
+    if (!Array.isArray(log) || log.length < 2) return { valid: false, error: 'invalid_log' };
+    return replayRun(log[0], log[1], log[2] || [], log[3] || []);
+  }
+
+  function verifyLogScore(log, claimedTotalScorePct, tolerancePct) {
+    if (!Array.isArray(log) || log.length < 2) return { ok: false, error: 'invalid_log' };
+    return verifyRunScore(log[0], log[1], log[2] || [], log[3] || [], claimedTotalScorePct, tolerancePct);
+  }
+
+  /* ---------- 8b. Local records — 일간·주간·월간 누적 집계 (localStorage용, 순수 함수) ---------- */
+  const RUN_GRADES = ['C', 'B', 'A', 'S'];
+  function gradeBetter(a, b) { return RUN_GRADES.indexOf(a) >= RUN_GRADES.indexOf(b) ? a : b; }
+  function addDaysStr(dateStr, n) {
+    const d = new Date(dateStr + 'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+  function emptyAgg() { return { sum: 0, runs: 0, best: null, grade: null }; }
+  function createRecords() {
+    return { v: 1, days: [], months: {}, totals: emptyAgg() };
+  }
+  function normalizeRecords(rec) {
+    const out = createRecords();
+    if (!rec || typeof rec !== 'object') return out;
+    if (Array.isArray(rec.days)) {
+      for (let i = 0; i < rec.days.length; i++) {
+        const d = rec.days[i];
+        if (d && typeof d.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.d) && Number.isFinite(Number(d.s))) {
+          out.days.push({ d: d.d, s: round1(Number(d.s)), g: RUN_GRADES.indexOf(d.g) !== -1 ? d.g : 'C', l: Math.max(1, Math.round(Number(d.l) || 10)) });
+        }
+      }
+    }
+    if (rec.months && typeof rec.months === 'object') {
+      Object.keys(rec.months).forEach(function (k) {
+        if (!/^\d{4}-\d{2}$/.test(k)) return;
+        const m = rec.months[k];
+        if (!m || typeof m !== 'object') return;
+        out.months[k] = {
+          sum: round1(Number(m.sum) || 0),
+          runs: Math.max(0, Math.floor(Number(m.runs) || 0)),
+          best: (m.best === null || m.best === undefined) ? null : round1(Number(m.best)),
+          grade: RUN_GRADES.indexOf(m.grade) !== -1 ? m.grade : null
+        };
+      });
+    }
+    const t = rec.totals;
+    if (t && typeof t === 'object') {
+      out.totals = {
+        sum: round1(Number(t.sum) || 0),
+        runs: Math.max(0, Math.floor(Number(t.runs) || 0)),
+        best: (t.best === null || t.best === undefined) ? null : round1(Number(t.best)),
+        grade: RUN_GRADES.indexOf(t.grade) !== -1 ? t.grade : null
+      };
+    }
+    return out;
+  }
+  function bumpAgg(agg, score, grade) {
+    agg.sum = round1(agg.sum + score);
+    agg.runs += 1;
+    if (agg.best === null || score > agg.best) agg.best = round1(score);
+    agg.grade = agg.grade ? gradeBetter(agg.grade, grade) : grade;
+  }
+  function addRecordRun(rec, info) {
+    const out = normalizeRecords(rec);
+    const date = String((info && info.date) || '').slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return out;
+    const score = round1(Number(info.score) || 0);
+    const grade = RUN_GRADES.indexOf(info.grade) !== -1 ? info.grade : 'C';
+    out.days.push({ d: date, s: score, g: grade, l: Math.max(1, Math.round(Number(info.leverage) || 10)) });
+    out.days.sort(function (a, b) { return a.d < b.d ? -1 : (a.d > b.d ? 1 : 0); });
+    const ym = date.slice(0, 7);
+    if (!out.months[ym]) out.months[ym] = emptyAgg();
+    bumpAgg(out.months[ym], score, grade);
+    bumpAgg(out.totals, score, grade);
+    return out;
+  }
+  // 90일(기본)이 지난 일별 상세 로그를 정리한다. 월간 합계(months)와 누적 합계(totals)는 그대로 보존된다.
+  function pruneRecords(rec, todayDateStr, keepDays) {
+    const out = normalizeRecords(rec);
+    const today = /^\d{4}-\d{2}-\d{2}$/.test(String(todayDateStr || '')) ? todayDateStr : kstDateStr(0);
+    const win = keepDays === undefined ? 90 : Math.max(1, Number(keepDays) || 90);
+    const cutoff = addDaysStr(today, -win);
+    out.days = out.days.filter(function (d) { return d.d >= cutoff; });
+    const mkeys = Object.keys(out.months).sort();
+    while (mkeys.length > 24) { const k = mkeys.shift(); delete out.months[k]; }
+    return out;
+  }
+  function aggFromDays(days, from, to) {
+    const a = emptyAgg();
+    for (let i = 0; i < days.length; i++) {
+      const d = days[i];
+      if (d.d >= from && d.d <= to) bumpAgg(a, d.s, d.g);
+    }
+    return a;
+  }
+  function summarizeRecords(rec, todayDateStr) {
+    const out = normalizeRecords(rec);
+    const today = /^\d{4}-\d{2}-\d{2}$/.test(String(todayDateStr || '')) ? todayDateStr : kstDateStr(0);
+    const week = weekDatesOf(today);
+    const ym = today.slice(0, 7);
+    const daily = aggFromDays(out.days, today, today);
+    const weekly = aggFromDays(out.days, week[0], week[6]);
+    let monthly = out.months[ym] ? { sum: out.months[ym].sum, runs: out.months[ym].runs, best: out.months[ym].best, grade: out.months[ym].grade } : emptyAgg();
+    const fromDays = aggFromDays(out.days, ym + '-01', ym + '-31');
+    if (fromDays.runs > monthly.runs) monthly = fromDays;
+    return {
+      daily: daily,
+      weekly: weekly,
+      monthly: monthly,
+      total: { sum: out.totals.sum, runs: out.totals.runs, best: out.totals.best, grade: out.totals.grade }
+    };
+  }
+  function utf8Length(str) {
+    const s = String(str);
+    let n = 0;
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      if (c < 0x80) n += 1;
+      else if (c < 0x800) n += 2;
+      else if (c >= 0xD800 && c <= 0xDBFF) { n += 4; i++; }
+      else n += 3;
+    }
+    return n;
+  }
+  // 저장 용량 하드 캡(기본 10KB = 10240 bytes): 오래된 일별 상세 → 오래된 월간 → 수집 날짜/마지막 런 순으로 줄인다.
+  function fitSaveToBudget(save, maxBytes) {
+    const limit = maxBytes === undefined ? 10240 : Number(maxBytes);
+    if (!save || typeof save !== 'object') return false;
+    save.records = normalizeRecords(save.records);
+    let guard = 0;
+    while (guard++ < 4000 && utf8Length(JSON.stringify(save)) > limit && save.records.days.length > 0) save.records.days.shift();
+    guard = 0;
+    while (guard++ < 300 && utf8Length(JSON.stringify(save)) > limit) {
+      const mkeys = Object.keys(save.records.months).sort();
+      if (mkeys.length > 1) { delete save.records.months[mkeys[0]]; continue; }
+      break;
+    }
+    if (Array.isArray(save.collectedDates)) {
+      guard = 0;
+      while (guard++ < 1000 && utf8Length(JSON.stringify(save)) > limit && save.collectedDates.length > 0) save.collectedDates.shift();
+    }
+    if (save.lastDailyRun && utf8Length(JSON.stringify(save)) > limit) save.lastDailyRun = null;
+    return utf8Length(JSON.stringify(save)) <= limit;
+  }
+
+  /* ---------- 9. Export ---------- */
+  const API = {
+    CFG: CFG, BRAND: BRAND, THEMES: THEMES, GOOD_ALARMS: GOOD_ALARMS, BAD_ALARMS: BAD_ALARMS,
+    PERKS: PERKS, PERK_IDS: PERK_IDS, DOW_TICKERS: DOW_TICKERS,
+    hashString: hashString, mulberry32: mulberry32, eventRng: eventRng,
+    round1: round1, round2: round2, clamp: clamp,
+    kstDateStr: kstDateStr, dateToDow: dateToDow, tickerForDate: tickerForDate, weekDatesOf: weekDatesOf, addDaysStr: addDaysStr,
+    createRecords: createRecords, normalizeRecords: normalizeRecords, addRecordRun: addRecordRun, pruneRecords: pruneRecords,
+    summarizeRecords: summarizeRecords, utf8Length: utf8Length, fitSaveToBudget: fitSaveToBudget,
+    records: {
+      create: createRecords, normalize: normalizeRecords, addRun: addRecordRun, prune: pruneRecords,
+      summarize: summarizeRecords, fitSave: fitSaveToBudget, utf8Length: utf8Length, addDays: addDaysStr
+    },
+    roundSeedOf: roundSeedOf, generateRound: generateRound, getRound: getRound,
+    generateRun: generateRun, getRun: getRun,
+    getDraftDeck: getDraftDeck, getDraftOptions: getDraftOptions, canPickPerk: canPickPerk,
+    computeOptimal: computeOptimal, getOptimal: getOptimal, computeTrade: computeTrade,
+    computeRoundOutcome: computeRoundOutcome, regretLineFor: regretLineFor, runGrade: runGrade,
+    normalizeAction: normalizeAction, replayRun: replayRun, replayTrade: replayTrade, replayLog: replayLog,
+    verifyRunScore: verifyRunScore, verifyLogScore: verifyLogScore
+  };
+  root.ChartVsFab = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
+<!-- ============================================================
+     UI CONTROLLER — screens, canvas, audio, particles, input
+     ============================================================ -->
+<script id="cvf-ui">
+(function () {
+  'use strict';
+  const E = window.ChartVsFab;
+  const CFG = E.CFG, BRAND = E.BRAND, PERKS = E.PERKS, DOW_TICKERS = E.DOW_TICKERS;
+  const $ = function (s, r) { return (r || document).querySelector(s); };
+  const $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  const FONT_STACK = 'system-ui, -apple-system, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif';
+  const REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* ---------- SVG icon set (no emoji anywhere) ---------- */
+  const ICONS = {
+    logo: '<path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/>',
+    trendUp: '<path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/>',
+    cash: '<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/>',
+    bolt: '<path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/>',
+    shield: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
+    eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    flame: '<path d="M12 3c1 3 4 4.5 4 9a4 4 0 01-8 0c0-2 1-3 2-4.5.5 1.2 1.2 1.5 2 1.5 0-2-1-4 0-6z"/>',
+    slot: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="8" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="8" cy="16" r="1"/><circle cx="16" cy="16" r="1"/>',
+    gem: '<path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20"/><path d="M9 3l3 18 3-18"/>',
+    speakerOn: '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 010 6"/><path d="M19 6a8 8 0 010 12"/>',
+    speakerOff: '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6"/>',
+    box: '<path d="M3 8l9-5 9 5-9 5-9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+    unlock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 017.5-2"/>',
+    trophy: '<path d="M8 4h8v5a4 4 0 01-8 0V4z"/><path d="M8 6H4v1.5A4.5 4.5 0 008.5 12"/><path d="M16 6h4v1.5A4.5 4.5 0 0115.5 12"/><path d="M12 13v4"/><path d="M8 21h8"/><path d="M9 21v-4h6v4"/>',
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>',
+    arrowRight: '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
+    refresh: '<path d="M3 12a9 9 0 0114.8-6.8L20 8"/><path d="M20 3v5h-5"/><path d="M21 12a9 9 0 01-14.8 6.8L4 16"/><path d="M4 21v-5h5"/>',
+    cards: '<rect x="4" y="5" width="10" height="14" rx="2"/><path d="M9 19h9a2 2 0 002-2V8"/>',
+    play: '<path d="M7 5l12 7-12 7V5z"/>',
+    check: '<path d="M5 12l5 5L20 7"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    alert: '<path d="M12 3l10 18H2L12 3z"/><path d="M12 9v5M12 17h.01"/>',
+    pulse: '<path d="M2 12h4l2.5-7 5 14 2.5-7H22"/>',
+    arrowUp: '<path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>',
+    arrowDown: '<path d="M12 5v14"/><path d="M5 12l7 7 7-7"/>',
+    crown: '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    pause: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+    light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+    layers: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/>',
+    wind: '<path d="M3 8h11a3 3 0 10-3-3"/><path d="M3 12h15a3 3 0 11-3 3"/><path d="M3 16h7a2.5 2.5 0 11-2.5 2.5"/>',
+    rocket: '<path d="M12 3c3.5 2 5.5 5.5 5.5 10L14 16h-4l-3.5-3C6.5 8.5 8.5 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M8 14l-2 4 4-1M16 14l2 4-4-1M12 16v4"/>',
+    package: '<path d="M4 8l8-4 8 4v8l-8 4-8-4V8z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
+    flag: '<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',
+    star: '<path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8L12 3z"/>'
+  };
+  function ICON(name, size, cls) {
+    const p = ICONS[name] || ICONS.bolt;
+    const s = size || 18;
+    return '<svg class="ic ' + (cls || '') + '" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+  }
+  function hydrateIcons(root) {
+    $$('[data-ic]', root || document).forEach(function (el) {
+      el.innerHTML = ICON(el.dataset.ic, Number(el.dataset.size) || 16);
+      el.removeAttribute('data-ic');
+    });
+  }
+  function perkById(id) { for (let i = 0; i < PERKS.length; i++) if (PERKS[i].id === id) return PERKS[i]; return null; }
+  function fmtSigned(v, digits, suffix) {
+    const n = Number(v) || 0;
+    const d = digits === undefined ? 1 : digits;
+    const sign = n > 0 ? '+' : (n < 0 ? '-' : '');
+    return sign + Math.abs(n).toFixed(d) + (suffix || '');
+  }
+  function fmtSignedInt(v, suffix) {
+    const n = Math.round(Number(v) || 0);
+    const sign = n > 0 ? '+' : (n < 0 ? '-' : '');
+    return sign + Math.abs(n) + (suffix || '');
+  }
+  function fmtSigned2(v) { return fmtSigned(v, 2, '%'); }
+  function restartAnim(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+  function centerOf(el) {
+    const shell = $('#shell').getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    return { x: r.left - shell.left + r.width / 2, y: r.top - shell.top + r.height / 2 };
+  }
+  function addDays(dateStr, n) {
+    const d = new Date(dateStr + 'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+
+  /* ---------- persistence ---------- */
+  const STORE_KEY = 'cvf_thermometer_v2';
+  const SAVE_BUDGET_BYTES = 10240; // 저장 용량 상한 10KB
+  function defaultSave() {
+    return { sound: true, unlocked25: false, runsPlayed: 0, collectedDates: [], lastDailyDate: null, lastDailyRun: null, dailyStreak: 0, records: E.records.create() };
+  }
+  const Game = {
+    save: null, mode: 'daily', leverage: CFG.DEFAULT_LEVERAGE, soundOn: true,
+    screen: 'lobby', run: null, active: null, rafId: 0,
+    coTimers: [], lastSummary: null, lastShareText: '', sheetOpen: false, toastTimer: 0
+  };
+  function loadSave() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return defaultSave();
+      const data = JSON.parse(raw);
+      const out = Object.assign(defaultSave(), data && typeof data === 'object' ? data : {});
+      if (!Array.isArray(out.collectedDates)) out.collectedDates = [];
+      out.records = E.records.prune(out.records, E.kstDateStr(0));
+      return out;
+    } catch (e) { return defaultSave(); }
+  }
+  function persist() {
+    try {
+      const today = E.kstDateStr(0);
+      Game.save.records = E.records.prune(Game.save.records, today);
+      E.records.fitSave(Game.save, SAVE_BUDGET_BYTES);
+      localStorage.setItem(STORE_KEY, JSON.stringify(Game.save));
+    } catch (e) {}
+  }
+  Game.save = loadSave();
+  Game.soundOn = Game.save.sound !== false;
+  persist();
+
+  function collectedSet() { return new Set(Game.save.collectedDates || []); }
+  function computeStreak(today) {
+    const set = collectedSet();
+    let cursor = today;
+    if (!set.has(cursor)) cursor = addDays(today, -1);
+    let streak = 0;
+    let guard = 0;
+    while (set.has(cursor) && guard < 400) { streak++; cursor = addDays(cursor, -1); guard++; }
+    return streak;
+  }
+  function weekProgress(dateStr) {
+    const dates = E.weekDatesOf(dateStr);
+    const set = collectedSet();
+    let count = 0;
+    const flags = dates.map(function (d) { const ok = set.has(d); if (ok) count++; return ok; });
+    return { dates: dates, flags: flags, count: count };
+  }
+  function recordDailyFinish(runSeed, summary) {
+    const date = runSeed;
+    const already = Game.save.lastDailyDate === date;
+    const beforeWeek = weekProgress(date);
+    const beforeSet = collectedSet();
+    let newlyCollected = false;
+    if (!already) {
+      Game.save.lastDailyDate = date;
+      if (!beforeSet.has(date)) {
+        Game.save.collectedDates.push(date);
+        Game.save.collectedDates.sort();
+        if (Game.save.collectedDates.length > 400) Game.save.collectedDates = Game.save.collectedDates.slice(-400);
+        newlyCollected = true;
+      }
+      Game.save.lastDailyRun = {
+        seed: runSeed,
+        leverage: summary.leverage,
+        perks: summary.perks.slice(),
+        actions: summary.actions.map(function (a) { return a ? { buyTick: a.buyTick, sellTick: a.sellTick } : null; })
+      };
+      Game.save.dailyStreak = computeStreak(date);
+      if (summary && summary.isDaily) {
+        Game.save.records = E.records.addRun(Game.save.records, { date: date, score: summary.totalScorePct, grade: summary.grade, leverage: summary.leverage });
+      }
+      persist();
+    }
+    const afterWeek = weekProgress(date);
+    return {
+      recorded: !already,
+      newlyCollected: newlyCollected,
+      ticker: E.tickerForDate(date),
+      weekCount: afterWeek.count,
+      weekCompletedNow: beforeWeek.count < 7 && afterWeek.count === 7,
+      streak: computeStreak(date)
+    };
+  }
+
+  /* ---------- audio ---------- */
+  const Sound = (function () {
+    let ctx = null, master = null, enabled = true;
+    function init() {
+      if (ctx) { if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} } return true; }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      try {
+        ctx = new AC();
+        master = ctx.createGain();
+        master.gain.value = enabled ? 0.9 : 0;
+        master.connect(ctx.destination);
+      } catch (e) { ctx = null; return false; }
+      return true;
+    }
+    function setEnabled(v) {
+      enabled = !!v;
+      if (master && ctx) { try { master.gain.setTargetAtTime(enabled ? 0.9 : 0, ctx.currentTime, 0.015); } catch (e) {} }
+    }
+    function ok() { return !!ctx && enabled; }
+    function tone(freq, dur, opt) {
+      if (!ok()) return;
+      try {
+        opt = opt || {};
+        const type = opt.type || 'sine', vol = opt.vol === undefined ? 0.12 : opt.vol;
+        const when = Math.max(0, opt.when || 0), attack = opt.attack || 0.006;
+        const t0 = ctx.currentTime + when;
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(Math.max(20, freq), t0);
+        if (opt.freqEnd) osc.frequency.exponentialRampToValueAtTime(Math.max(20, opt.freqEnd), t0 + dur);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + attack);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(g); g.connect(master);
+        osc.start(t0); osc.stop(t0 + dur + 0.03);
+      } catch (e) {}
+    }
+    function noise(dur, opt) {
+      if (!ok()) return;
+      try {
+        opt = opt || {};
+        const vol = opt.vol === undefined ? 0.2 : opt.vol;
+        const t0 = ctx.currentTime + Math.max(0, opt.when || 0);
+        const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        const src = ctx.createBufferSource(); src.buffer = buf;
+        const flt = ctx.createBiquadFilter();
+        flt.type = opt.type || 'lowpass';
+        flt.frequency.setValueAtTime(opt.freq || 1200, t0);
+        flt.Q.value = opt.q === undefined ? 0.8 : opt.q;
+        if (opt.sweepTo) flt.frequency.exponentialRampToValueAtTime(Math.max(40, opt.sweepTo), t0 + dur);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(vol, t0);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        src.connect(flt); flt.connect(g); g.connect(master);
+        src.start(t0); src.stop(t0 + dur + 0.02);
+      } catch (e) {}
+    }
+    function arp(notes, step, dur, type, vol) {
+      notes.forEach(function (f, i) { tone(f, dur, { type: type, vol: vol, when: i * step }); });
+    }
+    return {
+      init: init, setEnabled: setEnabled, unlock: function () { init(); },
+      ui: function () { tone(640, 0.05, { type: 'triangle', vol: 0.06 }); },
+      error: function () { tone(200, 0.12, { type: 'square', vol: 0.06 }); tone(150, 0.16, { type: 'square', vol: 0.06, when: 0.09 }); },
+      countdownBeep: function (n) { tone(n === 3 ? 440 : n === 2 ? 554.37 : 659.25, 0.11, { type: 'triangle', vol: 0.14 }); },
+      go: function () { tone(880, 0.1, { type: 'triangle', vol: 0.15 }); tone(1174.7, 0.16, { type: 'triangle', vol: 0.16, when: 0.08 }); },
+      buy: function () { tone(380, 0.09, { type: 'triangle', vol: 0.16, freqEnd: 760 }); noise(0.08, { vol: 0.08, freq: 2400, type: 'bandpass' }); },
+      sell: function (positive) {
+        if (positive) arp([523.25, 659.25, 783.99, 1046.5], 0.055, 0.14, 'triangle', 0.13);
+        else arp([392, 329.63, 246.94], 0.075, 0.16, 'sawtooth', 0.08);
+      },
+      alarm: function (good) {
+        if (good) {
+          arp([783.99, 987.77, 1174.66, 1567.98], 0.07, 0.16, 'triangle', 0.15);
+          tone(1567.98, 0.3, { type: 'sine', vol: 0.08, when: 0.26 });
+          noise(0.25, { vol: 0.05, freq: 6000, type: 'highpass', when: 0.02 });
+        } else {
+          tone(466.16, 0.2, { type: 'sawtooth', vol: 0.13, freqEnd: 349.23 });
+          tone(349.23, 0.24, { type: 'sawtooth', vol: 0.13, when: 0.16, freqEnd: 233.08 });
+          tone(110, 0.3, { type: 'square', vol: 0.07, when: 0.02 });
+          noise(0.22, { vol: 0.1, freq: 700, type: 'lowpass' });
+        }
+      },
+      foresight: function () { tone(1318.5, 0.18, { type: 'sine', vol: 0.09 }); tone(1760, 0.24, { type: 'sine', vol: 0.08, when: 0.1 }); },
+      heartbeatTick: function (pitch, vol, danger) { tone(pitch, 0.045, { type: danger ? 'square' : 'sine', vol: vol }); },
+      liquidate: function () {
+        tone(240, 0.75, { type: 'sawtooth', vol: 0.2, freqEnd: 38 });
+        tone(90, 0.6, { type: 'square', vol: 0.12, when: 0.03, freqEnd: 30 });
+        noise(0.55, { vol: 0.3, freq: 2600, type: 'bandpass', sweepTo: 180, q: 0.7 });
+        noise(0.3, { vol: 0.18, freq: 400, type: 'lowpass' });
+      },
+      shield: function () { tone(523.25, 0.16, { type: 'triangle', vol: 0.13 }); tone(659.25, 0.16, { type: 'triangle', vol: 0.13, when: 0.1 }); noise(0.25, { vol: 0.1, freq: 1200, type: 'bandpass', sweepTo: 300 }); },
+      timeout: function () { tone(659.25, 0.16, { type: 'sine', vol: 0.11 }); tone(493.88, 0.24, { type: 'sine', vol: 0.1, when: 0.14 }); },
+      draftOpen: function () { tone(392, 0.12, { type: 'triangle', vol: 0.1 }); tone(587.33, 0.16, { type: 'triangle', vol: 0.1, when: 0.09 }); },
+      pick: function (rarity) {
+        const notes = rarity === 'legendary' ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : rarity === 'rare' ? [523.25, 659.25, 783.99, 1046.5] : [440, 554.37, 659.25];
+        arp(notes, 0.06, 0.16, 'triangle', 0.13);
+        if (rarity === 'legendary') { noise(0.4, { vol: 0.07, freq: 7000, type: 'highpass', when: 0.05 }); tone(1567.98, 0.4, { type: 'sine', vol: 0.08, when: 0.3 }); }
+      },
+      cashTick: function (i, total) { tone(330 + i * 70 + (total - i) * 8, 0.07, { type: 'triangle', vol: 0.08 }); },
+      countTick: function (t) { tone(500 + 500 * t, 0.03, { type: 'sine', vol: 0.045 }); },
+      cashoutFinal: function (positive, target) {
+        if (positive) {
+          const big = target >= 150;
+          arp(big ? [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98] : [523.25, 659.25, 783.99, 1046.5], 0.06, 0.18, 'triangle', 0.14);
+          if (big) { tone(1046.5, 0.5, { type: 'sine', vol: 0.1, when: 0.4 }); tone(1567.98, 0.5, { type: 'sine', vol: 0.08, when: 0.4 }); noise(0.5, { vol: 0.06, freq: 7000, type: 'highpass', when: 0.1 }); }
+        } else {
+          tone(220, 0.3, { type: 'sawtooth', vol: 0.09, freqEnd: 110 });
+        }
+      },
+      runFanfare: function (grade, busted) {
+        if (busted) { tone(196, 0.4, { type: 'sawtooth', vol: 0.1, freqEnd: 82 }); return; }
+        if (grade === 'S') arp([523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093], 0.075, 0.22, 'triangle', 0.14);
+        else if (grade === 'A') arp([523.25, 659.25, 783.99, 1046.5], 0.07, 0.18, 'triangle', 0.13);
+        else if (grade === 'B') arp([440, 554.37, 659.25], 0.07, 0.17, 'triangle', 0.12);
+        else arp([392, 329.63], 0.09, 0.2, 'sine', 0.1);
+      }
+    };
+  })();
+
+  function vibrate(pattern) { if (navigator.vibrate) { try { navigator.vibrate(pattern); } catch (e) {} } }
+
+  /* ---------- particles (Canvas overlay) ---------- */
+  const FX = (function () {
+    const canvas = $('#fxCanvas');
+    let ctx = null, W = 0, H = 0, dpr = 1, parts = [], raf = 0, lastTs = 0, active = false;
+    function ensure() {
+      const r = $('#shell').getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.floor(r.width * dpr)), h = Math.max(1, Math.floor(r.height * dpr));
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      W = r.width; H = r.height;
+      if (!ctx) ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function burst(x, y, opts) {
+      if (REDUCED_MOTION) return;
+      ensure();
+      opts = opts || {};
+      const count = opts.count || 28, colors = opts.colors || ['#22C55E', '#86EFAC', '#EAB308', '#FFFFFF'];
+      const speed = opts.speed || 9, spread = opts.spread || Math.PI * 2, angle = opts.angle === undefined ? -Math.PI / 2 : opts.angle;
+      const gravity = opts.gravity === undefined ? 0.22 : opts.gravity, size = opts.size || 6, life = opts.life || 900;
+      const shapes = opts.shapes || ['rect', 'circle'], up = !!opts.up;
+      for (let i = 0; i < count; i++) {
+        if (parts.length > 420) break;
+        const a = angle + (Math.random() - 0.5) * spread;
+        const sp = speed * (0.35 + Math.random() * 0.75);
+        parts.push({
+          x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - (up ? 3 : 0),
+          g: gravity, drag: 0.985, life: 0, maxLife: life * (0.65 + Math.random() * 0.55),
+          size: size * (0.5 + Math.random() * 0.9), color: colors[(Math.random() * colors.length) | 0],
+          shape: shapes[(Math.random() * shapes.length) | 0], rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.35
+        });
+      }
+      start();
+    }
+    function confetti() {
+      if (REDUCED_MOTION) return;
+      ensure();
+      const colors = ['#22C55E', '#86EFAC', '#EAB308', '#FDE68A', '#38BDF8', '#FFFFFF', '#FCA5A5'];
+      for (let i = 0; i < 70; i++) {
+        if (parts.length > 440) break;
+        parts.push({
+          x: Math.random() * W, y: -10 - Math.random() * 60, vx: (Math.random() - 0.5) * 1.6, vy: 1.6 + Math.random() * 2.2,
+          g: 0.035, drag: 0.997, life: 0, maxLife: 1800 + Math.random() * 900, size: 5 + Math.random() * 5,
+          color: colors[(Math.random() * colors.length) | 0], shape: Math.random() < 0.5 ? 'rect' : 'ribbon',
+          rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.25
+        });
+      }
+      start();
+    }
+    function start() { if (!active) { active = true; lastTs = 0; raf = requestAnimationFrame(tick); } }
+    function tick(ts) {
+      ensure();
+      const dt = lastTs ? Math.min(34, ts - lastTs) : 16.7;
+      lastTs = ts;
+      ctx.clearRect(0, 0, W, H);
+      const k = dt / 16.7;
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i];
+        p.life += dt;
+        if (p.life >= p.maxLife) { parts.splice(i, 1); continue; }
+        p.vy += p.g * k;
+        p.vx *= Math.pow(p.drag, k); p.vy *= Math.pow(p.drag, k);
+        p.x += p.vx * k; p.y += p.vy * k; p.rot += p.vr * k;
+        const t = p.life / p.maxLife;
+        const alpha = t < 0.75 ? 1 : Math.max(0, 1 - (t - 0.75) / 0.25);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        if (p.shape === 'circle') { ctx.beginPath(); ctx.arc(0, 0, p.size * 0.5, 0, Math.PI * 2); ctx.fill(); }
+        else if (p.shape === 'ribbon') { ctx.fillRect(-p.size * 0.9, -p.size * 0.28, p.size * 1.8, p.size * 0.56); }
+        else { ctx.fillRect(-p.size * 0.5, -p.size * 0.5, p.size, p.size); }
+        ctx.restore();
+      }
+      if (parts.length) raf = requestAnimationFrame(tick);
+      else { active = false; ctx.clearRect(0, 0, W, H); }
+    }
+    function clear() { parts = []; if (ctx) ctx.clearRect(0, 0, W, H); }
+    return { burst: burst, confetti: confetti, clear: clear };
+  })();
+
+  /* ---------- toast / float text ---------- */
+  function showToast(msg, ms) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(Game.toastTimer);
+    Game.toastTimer = setTimeout(function () { el.classList.remove('show'); }, ms || 2000);
+  }
+  function showFloatText(html, cls) {
+    const layer = $('#floatLayer');
+    const el = document.createElement('div');
+    el.className = 'float-text ' + (cls || 'neutral');
+    el.innerHTML = html;
+    layer.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1100);
+  }
+
+  /* ---------- top bar / portfolio ---------- */
+  function updateTopbar() {
+    const today = E.kstDateStr(0);
+    const streak = computeStreak(today);
+    const wp = weekProgress(today);
+    $('#streakNum').textContent = streak + '일';
+    $('#portfolioCount').textContent = wp.count + '/7';
+    $('#portfolioBtn').classList.toggle('week-done', wp.count === 7);
+    const sb = $('#soundBtn');
+    sb.innerHTML = ICON(Game.soundOn ? 'speakerOn' : 'speakerOff', 16);
+    sb.classList.toggle('muted', !Game.soundOn);
+    sb.setAttribute('aria-label', Game.soundOn ? '사운드 끄기 (M)' : '사운드 켜기 (M)');
+  }
+
+  function renderPortfolioStrip(el, opts) {
+    opts = opts || {};
+    el.classList.add('portfolio-strip');
+    const today = E.kstDateStr(0);
+    const dates = E.weekDatesOf(today);
+    const set = collectedSet();
+    el.innerHTML = '';
+    dates.forEach(function (date) {
+      const dow = E.dateToDow(date);
+      const tk = DOW_TICKERS[dow];
+      const collected = set.has(date);
+      const isToday = date === today;
+      const isFuture = date > today;
+      const isPast = date < today;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pf-tile' + (opts.large ? ' lg' : '') + (collected ? ' collected' : '') + (isToday ? ' today' : '') + (isFuture ? ' future' : '') + (isPast && !collected ? ' missed' : '');
+      btn.title = tk.day + '요일 · ' + tk.name + (collected ? ' (수집 완료)' : ' (미수집)');
+      btn.innerHTML = '<span class="pf-day">' + tk.day + '</span><span class="pf-icon">' + ICON(tk.icon, opts.large ? 24 : 19) + '</span><span class="pf-name">' + (collected ? tk.name : (isToday ? '오늘' : (isFuture ? '예정' : '미수집'))) + '</span>';
+      btn.addEventListener('click', function () {
+        Sound.init(); Sound.ui();
+        if (collected) showToast(tk.day + '요일 종목 「' + tk.name + '」 수집 완료', 1700);
+        else if (isToday) showToast('오늘의 공식 런을 완료하면 「' + tk.name + '」을 수집해요', 2000);
+        else if (isFuture) showToast(tk.day + '요일 종목 「' + tk.name + '」 — 그날 공식 런으로 수집', 1800);
+        else showToast(tk.day + '요일 「' + tk.name + '」은 놓쳤어요 · 다음 주에 다시 도전', 1900);
+      });
+      el.appendChild(btn);
+    });
+    const wp = weekProgress(today);
+    el.classList.toggle('week-complete', wp.count === 7);
+  }
+
+  /* ---------- local records (일간 · 주간 · 월간, localStorage 전용) ---------- */
+  function recCellHtml(label, sub, agg, active) {
+    const has = agg.runs > 0;
+    const sumCls = agg.sum > 0 ? 'pos' : (agg.sum < 0 ? 'neg' : '');
+    const gradeHtml = (has && agg.grade) ? '<span class="rec-grade g-' + agg.grade + '">' + agg.grade + '</span>' : '<span class="rec-grade none">-</span>';
+    return '<div class="rec-cell' + (active ? ' active' : '') + '">' +
+      '<div class="rc-title"><span>' + label + '</span><b>' + sub + '</b></div>' +
+      '<div class="rc-sum ' + sumCls + '">' + fmtSigned(agg.sum, 1, '%p') + '</div>' +
+      '<div class="rc-meta">' + gradeHtml + '<span>참여 ' + agg.runs + '회</span></div></div>';
+  }
+  function renderRecords(gridEl, totalEl) {
+    if (!gridEl) return;
+    const today = E.kstDateStr(0);
+    const s = E.records.summarize(Game.save.records, today);
+    const wk = E.weekDatesOf(today);
+    const short = function (d) { return d.slice(5).replace('-', '.'); };
+    gridEl.innerHTML =
+      recCellHtml('일간', '오늘 ' + short(today), s.daily, true) +
+      recCellHtml('주간', short(wk[0]) + '~' + short(wk[6]), s.weekly, false) +
+      recCellHtml('월간', today.slice(0, 7), s.monthly, false);
+    if (totalEl) {
+      const t = s.total;
+      totalEl.innerHTML = '<span>전체 누적 <b>' + fmtSigned(t.sum, 1, '%p') + '</b> · ' + t.runs + '판</span><span>최고 ' +
+        (t.grade ? '<span class="rec-grade g-' + t.grade + '">' + t.grade + '</span>' : '-') +
+        (t.best === null ? '' : ' <b>' + fmtSigned(t.best, 1, '%p') + '</b>') + '</span>';
+    }
+  }
+
+  function openSheet() {
+    Sound.init(); Sound.ui();
+    const today = E.kstDateStr(0);
+    const wp = weekProgress(today);
+    const set = collectedSet();
+    const total = Game.save.collectedDates ? Game.save.collectedDates.length : 0;
+    renderPortfolioStrip($('#sheetStrip'), { large: true });
+    const todayDow = E.dateToDow(today);
+    let rows = '';
+    const order = [1, 2, 3, 4, 5, 6, 0];
+    for (let i = 0; i < order.length; i++) {
+      const tk = DOW_TICKERS[order[i]];
+      const dates = (Game.save.collectedDates || []).filter(function (d) { return E.dateToDow(d) === tk.dow; });
+      const thisWeekDate = wp.dates.find(function (d) { return E.dateToDow(d) === tk.dow; });
+      const gotThisWeek = thisWeekDate ? set.has(thisWeekDate) : false;
+      const status = gotThisWeek ? '이번 주 수집' : (tk.dow === todayDow ? '오늘 도전' : '미수집');
+      rows += '<div class="sheet-day-row' + (gotThisWeek ? ' this-week collected' : '') + '"><span class="sd-icon">' + ICON(tk.icon, 17) + '</span><span class="sd-name">' + tk.day + '요일 · ' + tk.name + '</span><span class="sd-count">' + status + ' · 누적 ' + dates.length + '회</span></div>';
+    }
+    $('#sheetStats').innerHTML = '<div class="stat-box"><b>' + wp.count + '/7</b><span>이번 주 수집</span></div><div class="stat-box"><b>' + computeStreak(today) + '일</b><span>연속 수집</span></div><div class="stat-box"><b>' + total + '</b><span>누적 수집</span></div>';
+    $('#sheetDayGrid').innerHTML = rows;
+    $('#sheetTip').innerHTML = wp.count === 7 ? '이번 주 <b>7/7 주간 풀콜렉션</b> 달성!' : '월~일 7종목을 모두 모으면 <b>주간 풀콜렉션</b> 달성. 수집은 공식 1판 완료 시 반영돼요.';
+    renderRecords($('#sheetRecords'), $('#sheetRecordsTotal'));
+    const bd = $('#portfolioSheet');
+    bd.hidden = false;
+    Game.sheetOpen = true;
+    requestAnimationFrame(function () { bd.classList.add('open'); });
+  }
+  function closeSheet() {
+    const bd = $('#portfolioSheet');
+    bd.classList.remove('open');
+    Game.sheetOpen = false;
+    setTimeout(function () { if (!Game.sheetOpen) bd.hidden = true; }, 220);
+  }
+
+  /* ---------- lobby (2-click diet) ---------- */
+  const LOBBY_HOOK = '15초, 알람 두 번, 청산되면 끝.';
+  function refreshLobby() {
+    const today = E.kstDateStr(0);
+    const run = E.getRun(today);
+    const dailyDone = Game.save.lastDailyDate === today && !!Game.save.lastDailyRun;
+    const tk = E.tickerForDate(today);
+    $('#lobbyKicker').textContent = '오늘의 공식 런 · ' + today;
+    $('#lobbyTheme').textContent = run.theme.name;
+    $('#lobbyTicker').innerHTML = ICON(tk.icon, 15) + '<span class="lbl">오늘의 종목</span><span>' + tk.day + '요일 · ' + tk.name + '</span>';
+    $('#lobbyTagline').textContent = LOBBY_HOOK;
+
+    $$('.mode-pill').forEach(function (b) { b.classList.toggle('active', b.dataset.mode === Game.mode); });
+    const dp = $('.mode-pill[data-mode="daily"]');
+    dp.innerHTML = dailyDone ? '오늘의 공식 1판 <span class="pill-check">완료</span>' : '오늘의 공식 1판';
+
+    $$('.lev-card').forEach(function (card) {
+      const lev = Number(card.dataset.lev);
+      const locked = lev === CFG.UNLOCK_LEVERAGE && !Game.save.unlocked25;
+      card.classList.toggle('locked', locked);
+      card.classList.toggle('active', lev === Game.leverage);
+      card.setAttribute('aria-pressed', lev === Game.leverage ? 'true' : 'false');
+    });
+    $('#lock25').innerHTML = Game.save.unlocked25 ? ICON('unlock', 12) : ICON('lock', 12);
+
+    renderPortfolioStrip($('#lobbyPortfolio'));
+    const wp = weekProgress(today);
+    const streak = computeStreak(today);
+    $('#lobbyPortfolioCaption').innerHTML = '<span>이번 주 <b>' + wp.count + '/7</b> 수집</span><span>' + (wp.count === 7 ? '<b>주간 풀콜렉션 달성</b>' : '연속 ' + streak + '일') + '</span>';
+
+    if (Game.mode === 'daily') {
+      if (dailyDone) {
+        $('#startText').textContent = '오늘의 공식 1판 결과 보기';
+        $('#startBtn').classList.add('done');
+      } else {
+        $('#startText').textContent = '오늘의 공식 1판 시작';
+        $('#startBtn').classList.remove('done');
+      }
+    } else {
+      $('#startText').textContent = '연습 런 시작';
+      $('#startBtn').classList.remove('done');
+    }
+    updateTopbar();
+  }
+
+  /* ---------- screen switching ---------- */
+  function setScreen(name) {
+    $$('.screen').forEach(function (el) { el.classList.toggle('active', el.id === 'screen-' + name); });
+    Game.screen = name;
+    if (name === 'result') { const sc = $('#screen-result'); sc.scrollTop = 0; }
+    if (name === 'draft') { const sc = $('#screen-draft'); sc.scrollTop = 0; }
+    if (name === 'lobby') { const sc = $('#screen-lobby'); sc.scrollTop = 0; }
+  }
+  function clearCoTimers() {
+    Game.coTimers.forEach(function (t) { clearTimeout(t); });
+    Game.coTimers = [];
+  }
+
+  /* ---------- run / round lifecycle ---------- */
+  function makePracticeSeed() {
+    return 'P-' + Date.now().toString(36) + '-' + Math.floor(Math.random() * 0xFFFFFF).toString(36);
+  }
+
+  function startRun(mode, leverage, opts) {
+    opts = opts || {};
+    Sound.init();
+    const lev = Number(leverage);
+    if (CFG.LEVERAGES.indexOf(lev) === -1) return;
+    if (mode === 'daily' && !opts.forced) {
+      const today = E.kstDateStr(0);
+      if (Game.save.lastDailyDate === today && Game.save.lastDailyRun) { viewSavedDaily(); return; }
+    }
+    let runSeed;
+    if (mode === 'daily') runSeed = E.kstDateStr(0);
+    else runSeed = opts.forcedSeed || makePracticeSeed();
+    const cfg = E.getRun(runSeed);
+    clearCoTimers();
+    cancelAnimationFrame(Game.rafId);
+    FX.clear();
+    Game.active = null;
+    Game.run = {
+      runSeed: runSeed, mode: mode, leverageStart: lev, roundIndex: 0,
+      stages: cfg.stages, theme: cfg.theme, postUrl: cfg.postUrl, isDaily: mode === 'daily',
+      perks: [], outcomes: [], actions: [null, null, null],
+      shieldCharges: 0, leverageNow: lev,
+      unlockedNow: false, picking: false, finalResult: null
+    };
+    beginRound();
+  }
+
+  function viewSavedDaily() {
+    const saved = Game.save.lastDailyRun;
+    if (!saved) return;
+    const res = E.replayRun(saved.seed, saved.leverage, saved.perks, saved.actions || []);
+    if (res.valid) {
+      showRunSummary(res, { fromSaved: true, unlockedNow: false });
+    } else {
+      Game.save.lastDailyDate = null; Game.save.lastDailyRun = null; persist();
+      startRun('daily', Game.leverage, { forced: true });
+    }
+  }
+
+  function onStartClick() {
+    Sound.init(); Sound.ui();
+    if (Game.mode === 'daily') {
+      const today = E.kstDateStr(0);
+      if (Game.save.lastDailyDate === today && Game.save.lastDailyRun) { viewSavedDaily(); return; }
+      startRun('daily', Game.leverage);
+    } else {
+      startRun('practice', Game.leverage);
+    }
+  }
+
+  function beginRound() {
+    const run = Game.run;
+    const stage = run.stages[run.roundIndex];
+    clearCoTimers();
+    cancelAnimationFrame(Game.rafId);
+    const a = {
+      mode: run.mode, runSeed: run.runSeed, roundIndex: run.roundIndex,
+      round: stage, stage: stage, leverage: run.leverageNow,
+      tick: 0, phase: 'countdown', countdownDuration: 1500,
+      countdownEndsAt: performance.now() + 1500, step: -1, startStep: 0,
+      startAt: 0, pausedAt: null, pausedTotal: 0, pausedTotalMs: 0,
+      bought: false, buyTick: -1, entryPrice: null, finished: false,
+      alarmsFired: [false, false], alarmFx: [null, null],
+      hasForesight: run.perks.indexOf('foresight') !== -1, foresightShown: false, foresightActive: false,
+      nextBeatSoundAt: 0, result: null, scale: null, optMax: 10,
+      activePerks: run.perks.slice()
+    };
+    Game.active = a;
+    setupGameUI(a);
+    setScreen('game');
+    Game.rafId = requestAnimationFrame(frame);
+  }
+
+  function setupGameUI(a) {
+    const run = Game.run;
+    const st = CFG.STAGES[a.roundIndex];
+    const gs = $('#screen-game');
+    gs.classList.toggle('boss', !!st.boss);
+    $('#gKicker').innerHTML = 'ROUND ' + (a.roundIndex + 1) + '/3 · ' + st.name + (st.boss ? ' ' + ICON('crown', 12) + ' BOSS' : '');
+    $('#gTheme').textContent = run.theme.name;
+
+    // run strip chips
+    const parts = [];
+    const prior = run.outcomes.reduce(function (s, o) { return s + o.finalScorePct; }, 0);
+    parts.push('<span class="rs-chip score">' + ICON('trophy', 11) + ' 누적 ' + fmtSigned(E.round1(prior), 1, '%p') + '</span>');
+    run.perks.forEach(function (id) {
+      const p = perkById(id);
+      if (p) parts.push('<span class="rs-chip perk">' + ICON(p.icon, 11) + ' ' + p.name + '</span>');
+    });
+    if (run.shieldCharges > 0) parts.push('<span class="rs-chip shield">' + ICON('shield', 11) + ' 방어 ' + run.shieldCharges + '회</span>');
+    if (st.boss) parts.push('<span class="rs-chip boss">' + ICON('crown', 11) + ' 보스 차트</span>');
+    $('#runStrip').innerHTML = parts.join('');
+
+    // desktop loadout panel
+    let build = '';
+    if (run.perks.length === 0) build += '<div class="dp-note">아직 유물 없음 · 이번 라운드 클리어 후 3택 1</div>';
+    run.perks.forEach(function (id) {
+      const p = perkById(id);
+      if (p) build += '<div class="dp-perk rarity-' + p.rarity + '">' + ICON(p.icon, 14) + ' ' + p.name + ' <span style="color:var(--muted);font-weight:800">— ' + p.effectShort + '</span></div>';
+    });
+    build += '<div class="dp-note">레버리지 ' + a.leverage + 'x · 청산 -' + (100 / a.leverage).toFixed(1) + '% 기초자산</div>';
+    build += '<div class="dp-note">알람 콤보 최대 ×1.30 (2/2 적중) · 라운드 ' + (a.roundIndex + 1) + '/3</div>';
+    $('#deskBuild').innerHTML = build;
+
+    $('#quoteLev').textContent = a.leverage + 'x · 청산 -' + (100 / a.leverage).toFixed(1) + '%';
+    a.optMax = Math.max(10, E.getOptimal(a.round, a.leverage).maxReturnPct);
+    $('#thermoMax').textContent = '이론 최고 +' + Math.round(a.optMax) + '%';
+
+    const badge = $('#pnlBadge');
+    badge.className = 'pnl-badge';
+    badge.style.transform = '';
+    $('#pnlTop').textContent = '관망 중';
+    $('#pnlValue').textContent = '0.0%';
+    $('#pnlSub').textContent = '버튼을 누르면 매수 체결';
+    const q = $('#quotePct');
+    q.textContent = '+0.00%'; q.className = 'quote-val';
+
+    $('#ah0').className = 'ah-slot'; $('#ah0').innerHTML = '<i class="led"></i>1차 · 4.5s';
+    $('#ah1').className = 'ah-slot'; $('#ah1').innerHTML = '<i class="led"></i>2차 · 10.0s';
+    $('#alarmLayer').innerHTML = '';
+    $('#flashLayer').className = 'flash-layer';
+    $('#chartWrap').classList.remove('is-paused');
+
+    const cd = $('#countdown');
+    cd.classList.remove('hidden');
+    cd.innerHTML = '<div class="countdown-sub">ROUND ' + (a.roundIndex + 1) + ' · ' + st.name + (st.boss ? ' ' + ICON('crown', 12) + ' BOSS' : '') + '</div><div class="countdown-num" id="cdNum">3</div>';
+
+    setActionButton('buy');
+    setActionDisabled(true);
+    const hintEl = $('#actionHint');
+    hintEl.textContent = '잠시 후 시작합니다';
+    hintEl.className = 'action-hint';
+
+    a.scale = null;
+    a._tick = 0;
+    updateGameHUD(a, 0);
+  }
+
+  function setActionButton(mode) {
+    const btn = $('#actionBtn');
+    btn.classList.toggle('hold', mode === 'hold');
+    btn.classList.toggle('buy', mode !== 'hold');
+    $('#actionIcon').innerHTML = ICON(mode === 'hold' ? 'cash' : 'trendUp', 26);
+    $('#actionText').textContent = mode === 'hold' ? '익절 확정' : '매수 진입';
+  }
+  function setActionDisabled(d) {
+    const btn = $('#actionBtn');
+    btn.classList.toggle('disabled', !!d);
+    btn.disabled = !!d;
+  }
+
+  function elapsedNow(a) {
+    const now = performance.now();
+    const pause = a.pausedAt ? (now - a.pausedAt) : 0;
+    return Math.max(0, now - a.startAt - a.pausedTotal - pause);
+  }
+  function syncToNow(a) {
+    if (!a || a.phase !== 'running' || a.finished) return;
+    const elapsed = Math.min(CFG.DURATION_MS, elapsedNow(a));
+    const targetTick = Math.min(CFG.TICKS, Math.floor(elapsed / CFG.TICK_MS + 1e-7));
+    if (targetTick > a.tick) advanceTicks(a, targetTick);
+  }
+
+  function advanceTicks(a, targetTick) {
+    const L = a.round.prices;
+    for (let k = a.tick + 1; k <= targetTick; k++) {
+      a.tick = k;
+      if (a.bought && k > a.buyTick) {
+        if (a.leverage * (L[k] - a.entryPrice) <= -a.entryPrice) { finishRound(a, { reason: 'liquidated' }); return; }
+      }
+      if (a.hasForesight && !a.foresightShown && k === CFG.ALARM_TICKS[0] - 30) {
+        a.foresightShown = true;
+        triggerForesight(a);
+      }
+      for (let ai = 0; ai < 2; ai++) {
+        if (k === CFG.ALARM_TICKS[ai] && !a.alarmsFired[ai]) {
+          a.alarmsFired[ai] = true;
+          fireAlarmUI(a, ai);
+        }
+      }
+      if (k >= CFG.TICKS) { finishRound(a, { reason: 'timeout' }); return; }
+    }
+  }
+
+  function triggerForesight(a) {
+    const al = a.round.alarms[0];
+    a.foresightActive = true;
+    let fb = $('#foresightBanner');
+    if (!fb) {
+      fb = document.createElement('div');
+      fb.id = 'foresightBanner';
+      fb.className = 'foresight-banner';
+      $('#alarmLayer').appendChild(fb);
+    }
+    fb.innerHTML = ICON('eye', 15) + '<span>예지 — <b class="' + (al.good ? 'good' : 'bad') + '">' + al.sign + ' · ' + al.text + '</b> 알람이 1.5초 뒤에 온다</span>';
+    Sound.foresight();
+    vibrate(10);
+  }
+
+  function fireAlarmUI(a, ai) {
+    const al = a.round.alarms[ai];
+    if (ai === 0) {
+      const fb = $('#foresightBanner');
+      if (fb && fb.parentNode) fb.parentNode.removeChild(fb);
+      a.foresightActive = false;
+    }
+    a.alarmFx[ai] = performance.now();
+    const layer = $('#alarmLayer');
+    const old = layer.querySelector('.alarm-banner');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    const banner = document.createElement('div');
+    banner.className = 'alarm-banner ' + (al.good ? 'good' : 'bad');
+    banner.innerHTML = '<div class="ab-pill"><i class="led ' + (al.good ? 'good' : 'bad') + '"></i><span class="ab-txt">' + al.text + '</span></div><div class="ab-sub">' + al.sign + ' · ' + al.sub + ' · ' + (ai === 0 ? '1차 방향 예고' : '2차 결판') + '</div>';
+    layer.appendChild(banner);
+
+    const fl = $('#flashLayer');
+    fl.className = 'flash-layer';
+    void fl.offsetWidth;
+    fl.classList.add(al.good ? 'good' : 'bad');
+
+    const slot = $('#ah' + ai);
+    slot.innerHTML = '<i class="led"></i>' + (ai === 0 ? '1차' : '2차') + ' · ' + al.sign + ' ' + al.text;
+    slot.className = 'ah-slot ' + (al.good ? 'good' : 'bad') + ' new';
+    setTimeout(function () { if (slot.classList) slot.classList.remove('new'); }, 600);
+
+    const hintEl = $('#actionHint');
+    if (a.bought) {
+      hintEl.textContent = al.good ? '호재 — 더 들고 갈까? 버튼 = 익절 확정' : '악재 — 즉시 익절 판단! 버튼 = 익절 확정';
+      hintEl.className = 'action-hint ' + (al.good ? 'good' : 'bad');
+    } else {
+      hintEl.textContent = al.good ? '호재 — 매수 기회다. 버튼 = 매수 진입' : '악재 — 오늘은 관망이 답. 버튼 = 매수 진입';
+      hintEl.className = 'action-hint ' + (al.good ? 'good' : 'bad');
+    }
+    Sound.alarm(al.good);
+    vibrate(al.good ? [18, 40, 18] : [45, 30, 70]);
+
+    const c = centerOf($('#chartWrap'));
+    FX.burst(c.x, c.y - 30, {
+      count: 22,
+      colors: al.good ? ['#22C55E', '#86EFAC', '#FFFFFF'] : ['#EF4444', '#FCA5A5', '#EAB308'],
+      speed: 7, life: 700, size: 5
+    });
+  }
+
+  function onPrimaryAction() {
+    const a = Game.active;
+    if (!a || a.phase !== 'running' || a.finished || !Game.run) return;
+    Sound.init();
+    syncToNow(a);
+    if (Game.active !== a || a.phase !== 'running' || a.finished) return;
+    if (!a.bought) {
+      if (a.tick >= CFG.TICKS) return;
+      a.bought = true;
+      a.buyTick = a.tick;
+      a.entryPrice = a.round.prices[a.tick];
+      Sound.buy();
+      vibrate(15);
+      setActionButton('hold');
+      const hintEl = $('#actionHint');
+      hintEl.textContent = '버튼 = 익절 확정 · 기초자산 -' + (100 / a.leverage).toFixed(1) + '%면 온도계 폭발';
+      hintEl.className = 'action-hint hold';
+      const c = centerOf($('#actionBtn'));
+      FX.burst(c.x, c.y, { count: 14, colors: ['#22C55E', '#86EFAC', '#FFFFFF'], speed: 6, life: 550, size: 5 });
+      updateGameHUD(a, elapsedNow(a));
+      a.nextBeatSoundAt = 0;
+    } else {
+      finishRound(a, { reason: 'sold' });
+    }
+  }
+
+  function finishRound(a, opts) {
+    if (a.finished) return;
+    a.finished = true;
+    a.phase = 'over';
+    const run = Game.run;
+    const buyTick = a.bought ? a.buyTick : -1;
+    let sellTick = -1;
+    if (a.bought) sellTick = opts.reason === 'timeout' ? CFG.TICKS : a.tick;
+    const outcome = E.computeRoundOutcome(run.runSeed, run.stages[run.roundIndex], run.roundIndex, run.leverageNow, run.perks.slice(), buyTick, sellTick, run.shieldCharges);
+    run.actions[run.roundIndex] = { buyTick: outcome.buyTick, sellTick: outcome.sellTick };
+    if (outcome.shielded) run.shieldCharges = Math.max(0, run.shieldCharges - 1);
+    run.outcomes.push(outcome);
+    run.leverageNow = outcome.leverage;
+    a.result = outcome;
+    const elapsed = Math.min(CFG.DURATION_MS, elapsedNow(a));
+    updateGameHUD(a, elapsed);
+
+    let unlockedNow = false;
+    if (run.roundIndex === 0 && outcome.survived && !Game.save.unlocked25) {
+      Game.save.unlocked25 = true;
+      unlockedNow = true;
+      run.unlockedNow = true;
+      persist();
+    }
+
+    const exploded = outcome.liquidated && !outcome.shielded;
+
+    if (opts.reason === 'sold') {
+      Sound.sell(outcome.basePct >= 0 && !outcome.liquidated);
+      vibrate(outcome.basePct >= 0 ? [15, 30, 25] : [35]);
+      showFloatText((outcome.basePct >= 0 ? '익절 ' : '손절 ') + fmtSigned(outcome.basePct, 1, '%'), outcome.basePct >= 0 ? 'good' : 'bad');
+    } else if (opts.reason === 'timeout') {
+      if (outcome.bought) Sound.sell(outcome.basePct >= 0);
+      else Sound.timeout();
+      showFloatText(outcome.bought ? '시간 종료 — 자동 청산 ' + fmtSigned(outcome.basePct, 1, '%') : '시간 종료 — 관망 0%', 'neutral');
+    } else if (outcome.shielded) {
+      Sound.shield();
+      vibrate([30, 40, 30]);
+      showFloatText(ICON('shield', 20) + ' 인터락 해제 — -50% 생존', 'rare');
+      const c = centerOf($('#chartWrap'));
+      FX.burst(c.x, c.y, { count: 30, colors: ['#38BDF8', '#7DD3FC', '#FFFFFF'], speed: 9, life: 850, size: 6 });
+    } else if (exploded) {
+      triggerExplosion(a);
+    }
+
+    if (exploded) {
+      // run ends here → authoritative replay → summary after explosion beat
+      const summary = E.replayRun(run.runSeed, run.leverageStart, run.perks, run.actions);
+      run.finalResult = summary;
+      const delay = REDUCED_MOTION ? 250 : 1350;
+      setTimeout(function () {
+        if (Game.run !== run) return;
+        Game.active = null;
+        showRunSummary(summary, { fromSaved: false, unlockedNow: !!run.unlockedNow });
+      }, delay);
+      return;
+    }
+
+    const delay = opts.reason === 'sold' ? 300 : 420;
+    setTimeout(function () {
+      if (Game.run !== run) return;
+      Game.active = null;
+      showCashout(outcome, run.roundIndex);
+    }, delay);
+  }
+
+  function triggerExplosion(a) {
+    Sound.liquidate();
+    vibrate([90, 50, 140]);
+    const stage = $('#stage');
+    restartAnim(stage, 'shake');
+    const vg = $('#vignette');
+    vg.className = 'vignette';
+    void vg.offsetWidth;
+    vg.classList.add('liq');
+    const ex = $('#explodeOverlay');
+    ex.classList.remove('show');
+    void ex.offsetWidth;
+    ex.classList.add('show');
+    $('#exSub').textContent = '-100% · 강제 청산';
+    const c = centerOf($('#chartWrap'));
+    FX.burst(c.x, c.y, { count: 60, colors: ['#EF4444', '#FCA5A5', '#EAB308', '#FFFFFF'], speed: 14, life: 1100, size: 8 });
+    FX.burst(c.x, c.y, { count: 26, colors: ['#450A0A', '#EF4444'], speed: 6, life: 900, size: 12, gravity: 0.35 });
+  }
+
+  /* ---------- HUD / heartbeat / canvas ---------- */
+  function updateGameHUD(a, elapsed) {
+    const rem = Math.max(0, CFG.DURATION_MS - elapsed);
+    $('#gTimer').textContent = (rem / 1000).toFixed(1);
+    const fill = $('#gTimerFill');
+    fill.style.width = (rem / CFG.DURATION_MS * 100).toFixed(2) + '%';
+    fill.classList.toggle('warn', rem <= 5000 && rem > 2000);
+    fill.classList.toggle('danger', rem <= 2000);
+
+    const L = a.round.prices;
+    const priceNow = L[Math.min(a.tick, CFG.TICKS)];
+    const pctNow = (priceNow / L[0] - 1) * 100;
+    const q = $('#quotePct');
+    q.textContent = fmtSigned(pctNow, 2, '%');
+    q.classList.toggle('up', pctNow >= 0);
+    q.classList.toggle('down', pctNow < 0);
+
+    const badge = $('#pnlBadge');
+    const holding = a.bought && !a.result;
+    let pnl = 0;
+    if (holding) pnl = a.leverage * (priceNow / a.entryPrice - 1) * 100;
+    else if (a.result) pnl = a.result.basePct;
+    const danger = holding && pnl <= -60;
+    badge.classList.toggle('pos', !!(holding || a.result) && pnl > 0);
+    badge.classList.toggle('neg', !!(holding || a.result) && pnl < 0);
+    badge.classList.toggle('danger', danger);
+    if (holding) {
+      $('#pnlTop').textContent = '보유 중 · ' + a.leverage + 'x';
+      $('#pnlValue').textContent = fmtSigned(pnl, 1, '%');
+      const ePct = (a.entryPrice / L[0] - 1) * 100;
+      $('#pnlSub').textContent = '진입 ' + fmtSigned(ePct, 2, '%') + ' → 현재 ' + fmtSigned(pctNow, 2, '%');
+    } else if (a.result) {
+      const r = a.result;
+      $('#pnlTop').textContent = r.liquidated ? (r.shielded ? '인터락 해제 생존' : '강제 청산') : (r.bought ? '청산 완료' : '관망 종료');
+      $('#pnlValue').textContent = fmtSigned(pnl, 1, '%');
+      $('#pnlSub').textContent = r.regretLine;
+    } else {
+      $('#pnlTop').textContent = '관망 중';
+      $('#pnlValue').textContent = '0.0%';
+      $('#pnlSub').textContent = '버튼을 누르면 매수 체결';
+    }
+
+    const maxP = a.optMax || Math.max(10, E.getOptimal(a.round, a.leverage).maxReturnPct);
+    const v = Math.max(-100, Math.min(maxP, (holding || a.result) ? pnl : 0));
+    const posFrac = function (x) { return Math.max(0, Math.min(1, (x + 100) / (100 + maxP))); };
+    const zeroP = posFrac(0), curP = posFrac(v);
+    $('#thermoZero').style.left = (zeroP * 100).toFixed(2) + '%';
+    $('#thermoDanger').style.width = (zeroP * 25).toFixed(2) + '%';
+    const fillT = $('#thermoFill');
+    if (curP >= zeroP) {
+      fillT.style.left = (zeroP * 100).toFixed(2) + '%';
+      fillT.style.width = ((curP - zeroP) * 100).toFixed(2) + '%';
+    } else {
+      fillT.style.left = (curP * 100).toFixed(2) + '%';
+      fillT.style.width = ((zeroP - curP) * 100).toFixed(2) + '%';
+    }
+    fillT.classList.toggle('neg', v < 0);
+    const marker = $('#thermoMarker');
+    marker.style.left = (curP * 100).toFixed(2) + '%';
+    marker.classList.toggle('neg', v < 0);
+    $('#thermo').classList.toggle('danger', danger);
+  }
+
+  function heartbeat(a, ts) {
+    const badge = $('#pnlBadge');
+    if (!a.bought || a.result) { badge.style.transform = ''; return; }
+    const L = a.round.prices;
+    const pnl = a.leverage * (L[a.tick] / a.entryPrice - 1) * 100;
+    const danger = pnl <= -60;
+    const maxP = Math.max(1, a.optMax);
+    const intensity = Math.max(0, Math.min(1, Math.abs(pnl) / Math.max(40, maxP * 0.6)));
+    const period = danger ? 0.34 : (1.05 - 0.45 * intensity);
+    const t = ((ts / 1000) % period) / period;
+    const beat = Math.exp(-Math.pow(t * 9, 2)) + 0.55 * Math.exp(-Math.pow((t - 0.22) * 11, 2));
+    const amp = (0.025 + 0.055 * intensity) * (danger ? 1.35 : 1);
+    const scale = 1 + amp * Math.min(1.2, beat);
+    badge.style.transform = 'scale(' + scale.toFixed(4) + ')';
+
+    if (ts >= a.nextBeatSoundAt) {
+      const interval = danger ? 110 : (240 - 120 * intensity);
+      a.nextBeatSoundAt = ts + interval;
+      let pitch;
+      if (danger) pitch = (Math.floor(ts / 110) % 2 === 0) ? 1040 : 820;
+      else pitch = 220 + 620 * Math.max(0, Math.min(1, (pnl + 100) / (100 + Math.min(maxP, 150))));
+      Sound.heartbeatTick(pitch, danger ? 0.05 : 0.028, danger);
+    }
+  }
+
+  function hexA(hex, alpha) {
+    const h = hex.replace('#', '');
+    const r = parseInt(h.substring(0, 2), 16), g = parseInt(h.substring(2, 4), 16), b = parseInt(h.substring(4, 6), 16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+  }
+  function rr(ctx, x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
+
+  function drawChart(a, fracTick) {
+    const canvas = $('#chart');
+    const wrap = $('#chartWrap');
+    if (!canvas || !wrap) return;
+    const rect = wrap.getBoundingClientRect();
+    const cssW = Math.max(1, Math.floor(rect.width));
+    const cssH = Math.max(1, Math.floor(rect.height));
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const bw = Math.floor(cssW * dpr), bh = Math.floor(cssH * dpr);
+    if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssW, cssH);
+
+    const padL = 10, padR = 54, padT = 16, padB = 24;
+    const plotW = Math.max(10, cssW - padL - padR);
+    const plotH = Math.max(10, cssH - padT - padB);
+    const n = CFG.TICKS;
+    const pct = a.round.pct;
+    const L = a.round.prices;
+
+    const ft = Math.max(0, Math.min(n, fracTick));
+    const k = Math.floor(ft);
+    const frac = ft - k;
+    const tipPct = k >= n ? pct[n] : pct[k] + (pct[k + 1] - pct[k]) * frac;
+
+    let lo = Math.min(0, tipPct), hi = Math.max(0, tipPct);
+    for (let i = 0; i <= k; i++) { const v = pct[i]; if (v < lo) lo = v; if (v > hi) hi = v; }
+    let entryPct = null;
+    if (a.bought) entryPct = (a.entryPrice / L[0] - 1) * 100;
+    if (entryPct !== null) { lo = Math.min(lo, entryPct); hi = Math.max(hi, entryPct); }
+    const mid = (lo + hi) / 2;
+    const half = Math.max(2.2, (hi - lo) / 2 + Math.max(0.5, (hi - lo) * 0.18));
+    const targetLo = mid - half, targetHi = mid + half;
+    if (!a.scale) a.scale = { lo: targetLo, hi: targetHi };
+    a.scale.lo += (targetLo - a.scale.lo) * 0.1;
+    a.scale.hi += (targetHi - a.scale.hi) * 0.1;
+    const sLo = a.scale.lo, sHi = a.scale.hi;
+
+    const xOf = function (t) { return padL + (t / n) * plotW; };
+    const yOf = function (v) { return padT + (1 - (v - sLo) / (sHi - sLo)) * plotH; };
+
+    // horizontal grid + right axis labels
+    ctx.lineWidth = 1;
+    for (let g = 0; g <= 4; g++) {
+      const yv = sLo + (sHi - sLo) * (g / 4);
+      const y = yOf(yv);
+      ctx.strokeStyle = 'rgba(255,255,255,0.055)';
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+      ctx.fillStyle = 'rgba(139,149,168,0.85)';
+      ctx.font = '600 10px ' + FONT_STACK;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(fmtSigned(yv, 1, '%'), padL + plotW + 8, y);
+    }
+    // vertical time grid
+    [0, 100, 200, 300].forEach(function (tv) {
+      const x = xOf(tv);
+      ctx.strokeStyle = 'rgba(255,255,255,0.045)';
+      ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH); ctx.stroke();
+    });
+
+    // foresight column before alarm 1 fires — flat band + crisp 3px marker (no gradient)
+    if (a.hasForesight && !a.alarmsFired[0] && a.tick >= 60) {
+      const al0 = a.round.alarms[0];
+      const x = xOf(al0.tick);
+      const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 140);
+      const col = al0.good ? '34,197,94' : '239,68,68';
+      ctx.fillStyle = 'rgba(' + col + ',' + (0.09 + 0.07 * pulse).toFixed(3) + ')';
+      ctx.fillRect(x - 22, padT, 44, plotH);
+      ctx.fillStyle = 'rgba(' + col + ',' + (0.65 + 0.3 * pulse).toFixed(3) + ')';
+      ctx.fillRect(x - 1.5, padT, 3, plotH);
+    }
+
+    // alarm vertical markers + bottom labels
+    for (let i = 0; i < 2; i++) {
+      const al = a.round.alarms[i];
+      const x = xOf(al.tick);
+      const fired = a.alarmsFired[i];
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      if (fired) {
+        const fx = a.alarmFx[i];
+        const age = fx ? (performance.now() - fx) / 1000 : 5;
+        const alpha = Math.max(0.25, 1 - age / 1.6);
+        ctx.strokeStyle = al.good ? 'rgba(34,197,94,' + (0.55 * alpha + 0.25).toFixed(3) + ')' : 'rgba(239,68,68,' + (0.6 * alpha + 0.25).toFixed(3) + ')';
+        ctx.lineWidth = 2;
+      } else {
+        ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+        ctx.lineWidth = 1;
+      }
+      ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH); ctx.stroke();
+      ctx.restore();
+      ctx.font = '800 9px ' + FONT_STACK;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      const lx = Math.max(padL + 22, Math.min(padL + plotW - 22, x));
+      if (fired) {
+        ctx.fillStyle = al.good ? 'rgba(34,197,94,0.95)' : 'rgba(239,68,68,0.95)';
+        ctx.fillText((i === 0 ? '1차 ' : '2차 ') + al.text, lx, padT + plotH + 6);
+      } else {
+        ctx.fillStyle = 'rgba(139,149,168,0.72)';
+        ctx.fillText((i === 0 ? '1차 ' : '2차 ') + (al.tick * CFG.TICK_MS / 1000).toFixed(1) + 's', lx, padT + plotH + 6);
+      }
+    }
+
+    // zero line
+    if (sLo < 0 && sHi > 0) {
+      const y0 = yOf(0);
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, y0); ctx.lineTo(padL + plotW, y0); ctx.stroke();
+    }
+
+    // line color
+    let lineColor = '#22C55E';
+    if (a.result && a.result.liquidated) lineColor = '#EF4444';
+    else if (a.bought) {
+      const pv = a.result ? a.result.basePct : (a.leverage * ((k >= n ? L[n] : L[k]) / a.entryPrice - 1) * 100);
+      lineColor = pv >= 0 ? '#22C55E' : '#EF4444';
+    } else {
+      lineColor = tipPct >= 0 ? '#22C55E' : '#EF4444';
+    }
+
+    const tipX = xOf(ft), tipY = yOf(tipPct);
+    const buildPath = function () {
+      ctx.beginPath();
+      ctx.moveTo(xOf(0), yOf(pct[0]));
+      for (let i = 1; i <= k; i++) ctx.lineTo(xOf(i), yOf(pct[i]));
+      if (k < n) ctx.lineTo(tipX, tipY);
+    };
+
+    // flat area fill — single solid low-alpha tone, no gradient
+    buildPath();
+    ctx.lineTo(tipX, padT + plotH);
+    ctx.lineTo(xOf(0), padT + plotH);
+    ctx.closePath();
+    ctx.fillStyle = hexA(lineColor, 0.09);
+    ctx.fill();
+
+    // entry dashed line + tag
+    if (entryPct !== null) {
+      const ye = yOf(entryPct);
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = 'rgba(234,179,8,0.9)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(padL, ye); ctx.lineTo(padL + plotW, ye); ctx.stroke();
+      ctx.restore();
+      const tag = '진입 ' + fmtSigned(entryPct, 2, '%');
+      ctx.font = '800 10px ' + FONT_STACK;
+      const tw = ctx.measureText(tag).width + 12;
+      const tx = padL + plotW - tw - 4;
+      const ty = Math.max(padT + 2, Math.min(padT + plotH - 20, ye - 10));
+      rr(ctx, tx, ty, tw, 18, 4);
+      ctx.fillStyle = '#2A2210'; ctx.fill();
+      ctx.strokeStyle = 'rgba(234,179,8,0.9)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = '#FDE68A'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(tag, tx + tw / 2, ty + 9.5);
+    }
+
+    // crisp terminal price line — flat low-alpha band under a 2.5px solid stroke (no blur)
+    ctx.save();
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    buildPath();
+    ctx.strokeStyle = hexA(lineColor, 0.11);
+    ctx.lineWidth = 6;
+    ctx.stroke();
+    ctx.strokeStyle = lineColor;
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.restore();
+
+    // live tip dot — crisp ring + solid core
+    if (ft > 0 || a.phase !== 'countdown') {
+      const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 160);
+      ctx.save();
+      ctx.beginPath(); ctx.arc(tipX, tipY, 6 + pulse * 2, 0, Math.PI * 2);
+      ctx.strokeStyle = hexA(lineColor, 0.45 + 0.35 * pulse);
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(tipX, tipY, 4, 0, Math.PI * 2);
+      ctx.fillStyle = lineColor; ctx.fill();
+      ctx.beginPath(); ctx.arc(tipX, tipY, 1.6, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF'; ctx.fill();
+      ctx.restore();
+    }
+
+    // liquidation cross marker
+    if (a.result && a.result.liquidated) {
+      const lx = xOf(a.result.liquidationTick);
+      const ly = yOf(pct[a.result.liquidationTick]);
+      ctx.save();
+      ctx.strokeStyle = '#EF4444';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(lx - 9, ly - 9); ctx.lineTo(lx + 9, ly + 9);
+      ctx.moveTo(lx + 9, ly - 9); ctx.lineTo(lx - 9, ly + 9); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function frame(ts) {
+    const a = Game.active;
+    if (!a) return;
+    Game.rafId = requestAnimationFrame(frame);
+
+    if (a.phase === 'countdown') {
+      const remain = a.countdownEndsAt - ts;
+      const elapsed = a.countdownDuration - Math.max(0, remain);
+      if (remain <= 0) {
+        const cd = $('#cdNum');
+        if (cd) { cd.textContent = 'GO'; cd.classList.add('go'); restartAnim(cd, 'anim'); }
+        a.phase = 'running';
+        a.startAt = performance.now();
+        a.pausedAt = null;
+        a.pausedTotal = 0;
+        a.lastTs = ts;
+        Sound.go();
+        setActionDisabled(false);
+        const hintEl = $('#actionHint');
+        hintEl.textContent = '지금 눌러 매수 진입 — 버튼 또는 Space';
+        hintEl.className = 'action-hint';
+        setTimeout(function () { if (Game.active === a) $('#countdown').classList.add('hidden'); }, 420);
+      } else {
+        const step = Math.min(2, Math.floor(elapsed / (a.countdownDuration / 3)));
+        if (step !== a.step) {
+          a.step = step;
+          const cd = $('#cdNum');
+          if (cd) { cd.textContent = String(3 - step); cd.classList.remove('go'); restartAnim(cd, 'anim'); }
+          Sound.countdownBeep(3 - step);
+        }
+      }
+      updateGameHUD(a, 0);
+      drawChart(a, 0);
+      return;
+    }
+
+    if (a.phase === 'running') {
+      if (document.hidden || a.pausedAt) return;
+      syncToNow(a);
+      if (a.phase === 'running') {
+        const elapsed = Math.min(CFG.DURATION_MS, elapsedNow(a));
+        updateGameHUD(a, elapsed);
+        heartbeat(a, ts);
+        drawChart(a, Math.min(CFG.TICKS, elapsed / CFG.TICK_MS));
+      }
+      return;
+    }
+    drawChart(a, a.tick);
+  }
+
+  /* ---------- cashout ---------- */
+  function coinHtml(extra) { return ICON('cash', 15) + (extra ? ' ' + extra : ''); }
+
+  function showCashout(outcome, roundIndex) {
+    clearCoTimers();
+    const run = Game.run;
+    $('#coKicker').textContent = outcome.shielded ? 'ROUND ' + (roundIndex + 1) + ' SHIELDED' : 'ROUND ' + (roundIndex + 1) + ' CLEAR';
+    $('#coTitle').textContent = outcome.stageLabel + ' 정산';
+
+    const sb = $('#coShieldBanner');
+    if (outcome.shielded) {
+      sb.hidden = false;
+      sb.innerHTML = ICON('shield', 15) + '<span>인터락 해제 발동 — -100%를 -50%로 방어하고 생존</span>';
+    } else sb.hidden = true;
+
+    const cu = $('#coUnlock');
+    if (run && run.unlockedNow && roundIndex === 0) {
+      cu.hidden = false;
+      cu.innerHTML = ICON('unlock', 14) + '<span>NEW · 야수 25x 해금</span>';
+    } else cu.hidden = true;
+
+    const lines = [];
+    lines.push({
+      label: '기본 수익',
+      value: fmtSigned(outcome.basePct, 1, '%'),
+      cls: outcome.basePct >= 0 ? 'pos' : 'neg',
+      sub: outcome.bought
+        ? (outcome.liquidated ? (outcome.shielded ? '청산 방어 (-100% → -50%)' : '강제 청산 -100%') : '매수 ' + fmtSigned(outcome.entryPct, 2, '%') + ' → 매도 ' + fmtSigned(outcome.exitPct, 2, '%'))
+        : '관망 (진입 안 함)'
+    });
+    if (outcome.bonusTriggered) {
+      lines.push({ label: ICON('gem', 14) + '수율 잭팟 보너스', value: '+' + CFG.JACKPOT_BONUS_PCT + '%p', cls: 'gold', sub: '호재 알람 추종 성공' });
+    }
+    outcome.perkMults.forEach(function (pm) {
+      lines.push({
+        label: ICON(pm.icon, 14) + pm.name,
+        value: '×' + pm.value,
+        cls: pm.id === 'roulette' ? (pm.win ? 'gold' : 'neg') : 'purple',
+        sub: pm.sub || '유물 곱연산'
+      });
+    });
+    lines.push({
+      label: ICON('target', 14) + '알람 콤보 ' + outcome.alarmHits + '/2',
+      value: '×' + outcome.alarmComboMult,
+      cls: outcome.alarmComboMult > 1 ? 'cyan' : 'dim',
+      sub: outcome.alarmComboMult > 1 ? '알람 적중 ' + outcome.alarmHits + '회' : (outcome.alarmHits > 0 ? '적중 ' + outcome.alarmHits + '회 · 수익 0 이하로 배율 미적용' : '적중 없음')
+    });
+
+    const bd = $('#coBreakdown');
+    let html = '';
+    lines.forEach(function (ln, i) {
+      html += '<div class="co-line ' + ln.cls + '" data-idx="' + i + '"><div class="col-label"><span class="col-main">' + ln.label + '</span><span class="col-sub">' + ln.sub + '</span></div><div class="col-value">' + ln.value + '</div></div>';
+    });
+    html += '<div class="co-line co-final" id="coFinalRow"><div class="col-label"><span class="col-main">최종 스코어</span><span class="col-sub">기본 수익 × 유물 배율 × 알람 콤보</span></div><div class="col-value" id="coFinalVal">0.0%p</div></div>';
+    bd.innerHTML = html;
+
+    const scoreEl = $('#coScore');
+    scoreEl.textContent = '0.0%p';
+    scoreEl.className = 'co-score';
+    scoreEl.style.transform = '';
+    const gEl = $('#coGrade');
+    gEl.textContent = '';
+    gEl.className = 'co-grade';
+    const regretEl = $('#coRegret');
+    regretEl.textContent = outcome.regretLine;
+    regretEl.style.opacity = '0';
+
+    const ah = $('#coAlarmHits');
+    ah.innerHTML = outcome.alarmHitDetail.map(function (h) {
+      return '<span class="ah-chip ' + (h.hit ? 'hit' : 'miss') + '">' + (h.index === 0 ? '1차' : '2차') + ' ' + h.sign + ' ' + h.label + ' · ' + (h.hit ? ICON('check', 12) + '적중' : ICON('x', 12) + '빗나감') + '</span>';
+    }).join('');
+
+    const nextBtn = $('#coNextBtn');
+    const endBtn = $('#coEndBtn');
+    $('#coNextText').textContent = roundIndex < CFG.ROUNDS - 1 ? '유물 드래프트 받기' : '런 결산 보기';
+    $('#coNextSub').textContent = roundIndex < CFG.ROUNDS - 1 ? '유물 3택 1' : '3라운드 합산';
+    endBtn.hidden = roundIndex !== 0;
+    $('#coActions').classList.toggle('single', roundIndex !== 0);
+    nextBtn.disabled = true;
+    nextBtn.classList.add('locked');
+    endBtn.disabled = true;
+    endBtn.classList.add('locked');
+
+    setScreen('cashout');
+
+    if (REDUCED_MOTION) {
+      $$('.co-line', bd).forEach(function (r) { r.classList.add('show'); });
+      scoreEl.textContent = fmtSigned(outcome.finalScorePct, 1, '%p');
+      scoreEl.classList.add(outcome.finalScorePct >= 0 ? 'pos' : 'neg');
+      gEl.textContent = outcome.shielded && outcome.grade === 'X' ? '인터락 해제 생존 · -50%' : '라운드 등급 ' + (outcome.grade === 'X' ? '폭발' : outcome.grade) + ' · 달성률 ' + outcome.achievementPct + '%';
+      gEl.classList.add('show');
+      regretEl.style.opacity = '1';
+      nextBtn.disabled = false; nextBtn.classList.remove('locked');
+      endBtn.disabled = false; endBtn.classList.remove('locked');
+      return;
+    }
+
+    const rows = $$('.co-line:not(.co-final)', bd);
+    rows.forEach(function (row, i) {
+      Game.coTimers.push(setTimeout(function () { row.classList.add('show'); Sound.cashTick(i, rows.length); }, 180 + i * 290));
+    });
+    const finalAt = 180 + rows.length * 290 + 300;
+    Game.coTimers.push(setTimeout(function () {
+      if (Game.screen !== 'cashout') return;
+      $('#coFinalRow').classList.add('show');
+      const dur = 820, target = outcome.finalScorePct;
+      const t0 = performance.now();
+      const up = target >= 0;
+      const colors = up ? ['#22C55E', '#86EFAC', '#EAB308', '#FDE68A', '#FFFFFF'] : ['#EF4444', '#FCA5A5', '#FFFFFF'];
+      let lastTick = 0;
+      const finalVal = $('#coFinalVal');
+      function step(now) {
+        if (Game.screen !== 'cashout') return;
+        const t = Math.min(1, (now - t0) / dur);
+        const ee = 1 - Math.pow(1 - t, 3);
+        const val = target * ee;
+        const txt = fmtSigned(val, 1, '%p');
+        scoreEl.textContent = txt;
+        finalVal.textContent = txt;
+        scoreEl.classList.toggle('pos', up && val !== 0);
+        scoreEl.classList.toggle('neg', !up);
+        scoreEl.style.transform = 'scale(' + (1 + 0.12 * Math.sin(t * Math.PI)).toFixed(3) + ')';
+        if (now - lastTick > 55) { lastTick = now; Sound.countTick(0.5 + 0.5 * t); }
+        if (t < 1) { requestAnimationFrame(step); return; }
+        scoreEl.textContent = fmtSigned(target, 1, '%p');
+        finalVal.textContent = fmtSigned(target, 1, '%p');
+        scoreEl.style.transform = '';
+        gEl.textContent = outcome.shielded && outcome.grade === 'X' ? '인터락 해제 생존 · -50%' : '라운드 등급 ' + (outcome.grade === 'X' ? '폭발' : outcome.grade) + ' · 달성률 ' + outcome.achievementPct + '%';
+        gEl.classList.add('show');
+        regretEl.style.opacity = '1';
+        const c = centerOf(scoreEl);
+        if (up && target > 0) {
+          FX.burst(c.x, c.y, { count: target >= 120 ? 46 : 30, colors: colors, speed: 11, life: 950, size: 7, up: true });
+          if (target >= 150) FX.confetti();
+          Sound.cashoutFinal(true, target);
+          vibrate([20, 30, 20]);
+        } else {
+          Sound.cashoutFinal(false, target);
+          vibrate(35);
+        }
+        nextBtn.disabled = false;
+        nextBtn.classList.remove('locked');
+        endBtn.disabled = false;
+        endBtn.classList.remove('locked');
+      }
+      requestAnimationFrame(step);
+    }, finalAt));
+  }
+
+  function tryCashoutNext() {
+    const btn = $('#coNextBtn');
+    if (btn.disabled) return;
+    Sound.ui();
+    goAfterCashout();
+  }
+
+  function goAfterCashout() {
+    const run = Game.run;
+    if (!run) return;
+    clearCoTimers();
+    if (run.roundIndex < CFG.ROUNDS - 1) showDraft(run.roundIndex);
+    else finalizeRun();
+  }
+
+  /* R1 종료 직후 — 여기서 정산을 끝내는 단판 완료 */
+  function settleRunEarly() {
+    const run = Game.run;
+    if (!run) return;
+    if (run.roundIndex !== 0 || run.outcomes.length !== 1 || !run.outcomes[0].survived || run.perks.length !== 0) return;
+    clearCoTimers();
+    cancelAnimationFrame(Game.rafId);
+    Game.active = null;
+    const actions = [run.actions[0], null, null];
+    const summary = E.replayRun(run.runSeed, run.leverageStart, run.perks, actions);
+    if (!summary.valid || !summary.settledEarly) {
+      Sound.error();
+      showToast('단판 정산을 만들 수 없습니다', 1800);
+      return;
+    }
+    run.finalResult = summary;
+    showRunSummary(summary, { fromSaved: false, unlockedNow: !!run.unlockedNow });
+  }
+  function tryEndRunHere() {
+    if (Game.screen === 'cashout' && $('#coEndBtn').disabled) return;
+    const run = Game.run;
+    if (!run || run.picking) return;
+    Sound.ui();
+    vibrate(12);
+    settleRunEarly();
+  }
+
+  /* ---------- draft ---------- */
+  function renderOwnedPerks(el, ids, noneText) {
+    if (!ids.length) { el.innerHTML = '<span class="owned-chip">' + (noneText || '보유 유물 없음') + '</span>'; return; }
+    el.innerHTML = ids.map(function (id) {
+      const p = perkById(id);
+      return '<span class="owned-chip ' + p.rarity + '">' + ICON(p.icon, 12) + p.name + '</span>';
+    }).join('');
+  }
+
+  function showDraft(afterRound) {
+    const run = Game.run;
+    const options = E.getDraftOptions(run.runSeed, afterRound);
+    const nextStage = CFG.STAGES[afterRound + 1];
+    $('#draftKicker').innerHTML = 'ROUND ' + (afterRound + 1) + ' CLEAR · ' + run.theme.name + (run.unlockedNow ? ' <span class="dk-unlock">' + ICON('unlock', 12) + '야수 25x 해금</span>' : '');
+    $('#draftSub').textContent = '다음 라운드(' + nextStage.short + ' ' + nextStage.name + ')에 곱연산으로 적용된다 · 1개를 선택하세요';
+    renderOwnedPerks($('#draftOwned'), run.perks, '보유 유물 없음 · 첫 유물을 고르세요');
+
+    const cardsEl = $('#draftCards');
+    cardsEl.innerHTML = '';
+    options.forEach(function (perk, idx) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'perk-card rarity-' + perk.rarity;
+      btn.dataset.perk = perk.id;
+      btn.style.animationDelay = (idx * 70) + 'ms';
+      btn.innerHTML = '<span class="pc-glow"></span><kbd class="pc-key">' + (idx + 1) + '</kbd>' +
+        '<span class="pc-icon">' + ICON(perk.icon, 28) + '</span>' +
+        '<span class="pc-body"><span class="pc-head"><span class="pc-name">' + perk.name + '</span><span class="pc-rarity">' + perk.rarityLabel + '</span></span>' +
+        '<span class="pc-desc">' + perk.desc + '</span><span class="pc-effect">' + perk.effectShort + '</span></span>' +
+        '<span class="pc-pick">선택</span>';
+      btn.addEventListener('click', function () { pickPerk(perk, btn, afterRound); });
+      cardsEl.appendChild(btn);
+    });
+    $('#draftNext').textContent = '다음: ROUND ' + (nextStage.index + 1) + '/3 · ' + nextStage.name + (nextStage.boss ? ' (보스 차트) · 난이도 상승' : ' · 난이도 상승');
+    $('#draftEndBtn').hidden = afterRound !== 0;
+    setScreen('draft');
+    Sound.draftOpen();
+  }
+
+  function pickPerk(perk, btn, afterRound) {
+    const run = Game.run;
+    if (!run || run.picking || run.roundIndex !== afterRound) return;
+    run.picking = true;
+    Sound.pick(perk.rarity);
+    vibrate(15);
+    $$('.perk-card').forEach(function (c) {
+      c.disabled = true;
+      if (c === btn) c.classList.add('picked');
+      else c.classList.add('dimmed');
+    });
+    const c = centerOf(btn);
+    const colors = perk.rarity === 'legendary' ? ['#EAB308', '#FDE68A', '#FFFBEB', '#22C55E'] : perk.rarity === 'rare' ? ['#A78BFA', '#DDD6FE', '#7DD3FC', '#FFFFFF'] : ['#9FB2D0', '#C9D6EE', '#FFFFFF'];
+    FX.burst(c.x, c.y, { count: perk.rarity === 'legendary' ? 42 : perk.rarity === 'rare' ? 30 : 20, colors: colors, speed: 8, life: 800, size: 6 });
+    showFloatText(ICON(perk.icon, 20) + ' ' + perk.name + ' 장착', perk.rarity === 'legendary' ? 'gold' : (perk.rarity === 'rare' ? 'rare' : 'good'));
+    run.perks.push(perk.id);
+    if (perk.id === 'interlock') run.shieldCharges += 1;
+    if (perk.id === 'beastheart') run.leverageNow += 10;
+    setTimeout(function () {
+      if (Game.run !== run) return;
+      run.picking = false;
+      run.roundIndex = afterRound + 1;
+      beginRound();
+    }, 620);
+  }
+
+  /* ---------- run summary ---------- */
+  function roundFormula(o) {
+    let s = '기본 ' + fmtSigned(o.basePct, 1, '%');
+    if (o.bonusTriggered) s += ' + 잭팟 ' + o.bonusPct + '%p';
+    if (o.relicMult !== 1) s += ' × 유물 ' + o.relicMult;
+    if (o.alarmComboMult !== 1) s += ' × 콤보 ' + o.alarmComboMult;
+    return s;
+  }
+
+  // Threads 댓글 랭킹 비교용 고정 한 줄: 날짜 · 종목명 · 등급 · 런 스코어 · 놓친 %p (스포일러 없음)
+  function shareRankLine(summary) {
+    const dateLabel = summary.isDaily ? summary.date : '연습';
+    const stockName = summary.ticker ? summary.ticker.name : summary.theme.name;
+    const missed = summary.totalMissedPct !== undefined ? summary.totalMissedPct : summary.rounds.reduce(function (s, o) { return s + (o.missedPct || 0); }, 0);
+    return dateLabel + ' · ' + stockName + ' · ' + summary.grade + '등급 · 런 스코어 ' + fmtSigned(summary.totalScorePct, 1, '%p') + ' · 놓친 ' + Math.round(missed) + '%p';
+  }
+  function buildShareText(summary) {
+    const isDaily = summary.isDaily;
+    const lines = ['[차트 vs 팹 — 15초 온도계]'];
+    lines.push(shareRankLine(summary));
+    const status = summary.settledEarly ? '1라운드 단판 완료' : (summary.allRoundsCleared ? '3라운드 완주' : 'R' + (summary.bustedRound + 1) + ' 폭발');
+    lines.push((isDaily ? '오늘의 공식 런 · ' : '연습 런 · ') + summary.theme.name + ' · ' + status + ' · ' + summary.tag);
+    const perkNames = summary.perks.map(function (id) { const p = perkById(id); return p ? p.name : id; });
+    const bits = [];
+    for (let i = 0; i < summary.rounds.length; i++) {
+      const o = summary.rounds[i];
+      let t = 'R' + (i + 1) + ' ';
+      if (o.liquidated && !o.shielded) t += '폭발';
+      else if (o.shielded) t += '방어 ' + fmtSignedInt(o.finalScorePct, '%p');
+      else t += fmtSignedInt(o.finalScorePct, '%p');
+      bits.push(t);
+    }
+    lines.push(bits.join(' | '));
+    lines.push('레버리지 ' + summary.leverage + 'x' + (perkNames.length ? ' · 유물: ' + perkNames.join(', ') : '') + ' · 성향: ' + summary.tag);
+    lines.push(summary.postUrl);
+    return lines.join('\n');
+  }
+
+  function animateNumber(el, target, suffix, dur) {
+    const t0 = performance.now();
+    let lastTick = 0;
+    function step(now) {
+      if (Game.screen !== 'result') return;
+      const t = Math.min(1, (now - t0) / dur);
+      const ee = 1 - Math.pow(1 - t, 3);
+      el.textContent = fmtSigned(target * ee, 1, suffix);
+      el.classList.toggle('pos', target > 0 && t > 0.02);
+      el.classList.toggle('neg', target < 0);
+      if (now - lastTick > 55) { lastTick = now; Sound.countTick(0.4 + 0.6 * t); }
+      if (t < 1) requestAnimationFrame(step);
+      else {
+        el.textContent = fmtSigned(target, 1, suffix);
+        el.classList.toggle('pos', target > 0);
+        el.classList.toggle('neg', target < 0);
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function showRunSummary(summary, opts) {
+    opts = opts || {};
+    if (!summary || summary.valid === false) return;
+    const fromSaved = !!opts.fromSaved;
+    let dailyInfo = null;
+    if (summary.isDaily) {
+      if (!fromSaved) dailyInfo = recordDailyFinish(summary.seed, summary);
+      else dailyInfo = { recorded: false, newlyCollected: false, ticker: summary.ticker, weekCount: weekProgress(summary.date).count, weekCompletedNow: false, streak: computeStreak(E.kstDateStr(0)) };
+    }
+    if (!fromSaved) { Game.save.runsPlayed = (Game.save.runsPlayed || 0) + 1; persist(); }
+    Game.lastSummary = summary;
+    Game.lastShareText = buildShareText(summary);
+
+    const card = $('#resultCard');
+    card.className = 'result-card grade-' + summary.grade;
+    card.classList.remove('reveal');
+    void card.offsetWidth;
+    card.classList.add('reveal');
+
+    $('#rcMode').textContent = summary.isDaily ? '오늘의 공식 런' : '연습 런';
+    $('#rcDate').textContent = (summary.isDaily ? summary.date : '연습 모드') + ' · ' + summary.theme.name;
+    $('#rcGrade').textContent = summary.grade;
+    const scoreEl = $('#rcScore');
+    scoreEl.className = 'rc-score';
+    const statusLabel = summary.settledEarly
+      ? '1라운드 단판 완료'
+      : (summary.allRoundsCleared ? '3/3 완주' : 'R' + (summary.bustedRound + 1) + ' 버스트 · ' + summary.roundsCleared + '/3 클리어');
+    $('#rcGradeLabel').textContent = summary.grade + '등급 · ' + statusLabel;
+
+    // chips
+    const chips = [];
+    chips.push('<span class="rc-chip tag">' + summary.tag + '</span>');
+    if (summary.settledEarly) chips.push('<span class="rc-chip good">' + ICON('check', 12) + '단판 완료</span>');
+    else chips.push('<span class="rc-chip ' + (summary.busted ? 'bad' : 'good') + '">' + (summary.allRoundsCleared ? '3/3 완주' : 'R' + (summary.bustedRound + 1) + ' 온도계 폭발') + '</span>');
+    if (opts.unlockedNow) chips.push('<span class="rc-chip unlock">' + ICON('unlock', 12) + '야수 25x 해금</span>');
+    if (dailyInfo && summary.isDaily) {
+      if (dailyInfo.newlyCollected && dailyInfo.ticker) chips.push('<span class="rc-chip good">' + ICON('check', 12) + '오늘의 종목 수집</span>');
+      if (dailyInfo.weekCompletedNow) chips.push('<span class="rc-chip legend">' + ICON('trophy', 12) + '주간 7/7 풀콜렉션</span>');
+    }
+    $('#rcChips').innerHTML = chips.join('');
+    $('#rcTagDesc').textContent = summary.tagDesc;
+
+    // round rows
+    let rowsHtml = '';
+    summary.rounds.forEach(function (o) {
+      const rowCls = o.liquidated && !o.shielded ? ' bust' : (o.shielded ? ' shield' : '');
+      const badgeTxt = o.shielded ? ICON('shield', 14) : (o.grade === 'X' ? 'X' : o.grade);
+      const badgeCls = o.shielded ? 'g-shield' : ('g-' + o.grade);
+      rowsHtml += '<div class="rr-row' + rowCls + '"><div class="rr-top"><span class="rr-stage">R' + (o.roundIndex + 1) + ' · ' + o.stageName + ' · ' + o.leverage + 'x</span>' +
+        '<span class="rr-score ' + (o.finalScorePct >= 0 ? 'pos' : 'neg') + '">' + fmtSigned(o.finalScorePct, 1, '%p') + '</span>' +
+        '<span class="rr-badge ' + badgeCls + '">' + badgeTxt + '</span></div>' +
+        '<div class="rr-formula">' + roundFormula(o) + (o.shielded ? ' · 인터락 해제' : '') + '</div>' +
+        '<div class="rr-regret">' + o.regretLine + '</div></div>';
+    });
+    $('#rcRounds').innerHTML = rowsHtml;
+
+    // perks
+    const perksEl = $('#rcPerks');
+    if (summary.perks.length === 0) perksEl.innerHTML = '<span class="rc-perk none">' + (summary.roundsPlayed <= 1 ? '획득 유물 없음' : '획득 유물 없음 — 유물 없이 완주') + '</span>';
+    else {
+      perksEl.innerHTML = summary.perks.map(function (id) {
+        const p = perkById(id);
+        return '<span class="rc-perk ' + p.rarity + '">' + ICON(p.icon, 14) + p.name + '</span>';
+      }).join('');
+    }
+
+    // ticker + portfolio strip
+    const tickEl = $('#rcTicker');
+    if (summary.isDaily && summary.ticker) {
+      const tk = summary.ticker;
+      tickEl.className = 'rc-ticker';
+      tickEl.innerHTML = ICON(tk.icon, 17) + '<span>오늘의 종목 — ' + tk.day + '요일 · ' + tk.name + (dailyInfo && dailyInfo.newlyCollected ? ' 수집 완료' : ' 수집됨') + '</span>';
+    } else if (summary.isDaily) {
+      tickEl.className = 'rc-ticker';
+      tickEl.innerHTML = ICON('box', 17) + '<span>오늘의 종목이 도감에 반영되었습니다</span>';
+    } else {
+      tickEl.className = 'rc-ticker muted';
+      tickEl.innerHTML = ICON('box', 17) + '<span>오늘의 공식 런을 완료하면 그 요일의 종목이 도감에 수집됩니다</span>';
+    }
+    renderPortfolioStrip($('#rcStrip'));
+
+    // terminal-style grade bar
+    const bar = $('#rcBar');
+    const kk = summary.grade === 'S' ? 10 : summary.grade === 'A' ? 8 : summary.grade === 'B' ? 6 : 3;
+    if (summary.busted) { bar.textContent = '░'.repeat(10); bar.classList.add('bad'); }
+    else { bar.textContent = '█'.repeat(kk) + '░'.repeat(10 - kk); bar.classList.remove('bad'); }
+
+    $('#rcFootMode').textContent = summary.isDaily ? ('오늘의 공식 런 · ' + summary.date) : '연습 런 · 무제한';
+    const link = $('#postLink');
+    link.href = summary.postUrl;
+    $('#againText').textContent = '새 연습 런 한 판 더';
+    $('#resultNote').textContent = fromSaved
+      ? (summary.settledEarly ? '오늘 이미 완료한 공식 런 결과입니다(1라운드 단판 정산). 내일 00:00(KST)에 새 시드와 새 종목이 열립니다.' : '오늘 이미 완료한 공식 런 결과입니다. 내일 00:00(KST)에 새 시드와 새 종목이 열립니다. 키보드 R: 빠른 재도전.')
+      : (summary.settledEarly
+        ? (summary.isDaily ? '1라운드에서 단판 정산으로 마감했습니다. 오늘의 공식 기록으로 저장되었습니다. 내일 00:00(KST)에 새 시드가 열립니다.' : '1라운드에서 단판 정산으로 마감했습니다. 연습 런 기록은 저장되지 않습니다. 키보드 R: 빠른 재도전.')
+        : (summary.isDaily
+          ? '오늘의 공식 기록이 저장되었습니다. 내일 00:00(KST)에 새 시드와 새 종목이 열립니다. 키보드 R: 빠른 재도전.'
+          : '연습 런 기록은 저장되지 않습니다. 키보드 R: 빠른 재도전.'));
+
+    renderRecords($('#resultRecordsGrid'), $('#resultRecordsTotal'));
+    updateTopbar();
+    setScreen('result');
+
+    scoreEl.className = 'rc-score';
+    if (REDUCED_MOTION) {
+      scoreEl.textContent = fmtSigned(summary.totalScorePct, 1, '%p');
+      scoreEl.classList.add(summary.totalScorePct >= 0 ? 'pos' : 'neg');
+    } else {
+      scoreEl.textContent = fmtSigned(0, 1, '%p');
+      animateNumber(scoreEl, summary.totalScorePct, '%p', 900);
+    }
+
+    if (!fromSaved) {
+      Sound.runFanfare(summary.grade, summary.busted);
+      if (!summary.busted && (summary.grade === 'S' || summary.grade === 'A')) {
+        setTimeout(function () { if (Game.screen === 'result') { FX.confetti(); const c = centerOf(scoreEl); FX.burst(c.x, c.y, { count: 40, colors: ['#EAB308', '#FDE68A', '#22C55E', '#FFFFFF'], speed: 10, life: 1000, size: 7, up: true }); } }, 260);
+      }
+      vibrate(summary.grade === 'S' ? [25, 40, 25, 40, 60] : (summary.busted ? [70, 40, 90] : [20, 30, 20]));
+    }
+  }
+
+  function finalizeRun() {
+    const run = Game.run;
+    if (!run) return;
+    const summary = E.replayRun(run.runSeed, run.leverageStart, run.perks, run.actions);
+    run.finalResult = summary;
+    showRunSummary(summary, { fromSaved: false, unlockedNow: !!run.unlockedNow });
+  }
+
+  /* ---------- clipboard / copy ---------- */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function onCopyClick() {
+    if (!Game.lastSummary) return;
+    const text = Game.lastShareText || buildShareText(Game.lastSummary);
+    copyText(text).then(function (ok) {
+      if (ok) {
+        showToast('복사 완료 — 스레드에 그대로 붙여넣어 공유해 보세요', 2300);
+        Sound.ui(); vibrate(12);
+        const ct = $('#copyText');
+        ct.textContent = '복사됨';
+        setTimeout(function () { ct.textContent = '결과 복사'; }, 1600);
+      } else {
+        showToast('복사에 실패했습니다. 길게 눌러 직접 복사해 주세요', 2200);
+      }
+    });
+  }
+
+  /* ---------- navigation & input ---------- */
+  function goLobby() {
+    clearCoTimers();
+    cancelAnimationFrame(Game.rafId);
+    Game.active = null;
+    Game.run = null;
+    FX.clear();
+    refreshLobby();
+    setScreen('lobby');
+  }
+
+  function selectLeverage(lev, silent) {
+    if (lev === CFG.UNLOCK_LEVERAGE && !Game.save.unlocked25) {
+      const card = $('.lev-card[data-lev="25"]');
+      if (card) restartAnim(card, 'shake');
+      Sound.error();
+      showToast('야수 25x는 첫 라운드를 완료하면 해금됩니다', 1900);
+      return;
+    }
+    Game.leverage = lev;
+    if (!silent) Sound.ui();
+    refreshLobby();
+  }
+
+  function toggleSound() {
+    Sound.init();
+    Game.soundOn = !Game.soundOn;
+    Sound.setEnabled(Game.soundOn);
+    Game.save.sound = Game.soundOn;
+    persist();
+    updateTopbar();
+    Sound.ui();
+    showToast(Game.soundOn ? '사운드 켜짐' : '사운드 꺼짐', 1100);
+  }
+
+  function onVisibility() {
+    const a = Game.active;
+    if (!a || a.phase !== 'running' || a.finished) return;
+    if (document.hidden) {
+      a.pausedAt = performance.now();
+      $('#chartWrap').classList.add('is-paused');
+    } else if (a.pausedAt) {
+      a.pausedTotal += performance.now() - a.pausedAt;
+      a.pausedAt = null;
+      $('#chartWrap').classList.remove('is-paused');
+    }
+  }
+
+  function bindEvents() {
+    $('#soundBtn').addEventListener('click', toggleSound);
+
+    $$('.mode-pill').forEach(function (b) {
+      b.addEventListener('click', function () { Sound.init(); Sound.ui(); Game.mode = b.dataset.mode; refreshLobby(); });
+    });
+    $$('.lev-card').forEach(function (card) {
+      card.addEventListener('click', function () { Sound.init(); selectLeverage(Number(card.dataset.lev)); });
+    });
+    $('#startBtn').addEventListener('click', onStartClick);
+
+    const actionBtn = $('#actionBtn');
+    let lastPointer = 0;
+    actionBtn.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      e.preventDefault();
+      lastPointer = performance.now();
+      onPrimaryAction();
+    });
+    actionBtn.addEventListener('click', function () {
+      if (performance.now() - lastPointer < 600) return;
+      onPrimaryAction();
+    });
+
+    $('#coNextBtn').addEventListener('click', tryCashoutNext);
+    $('#coEndBtn').addEventListener('click', tryEndRunHere);
+    $('#draftEndBtn').addEventListener('click', tryEndRunHere);
+    $('#copyBtn').addEventListener('click', onCopyClick);
+    $('#againBtn').addEventListener('click', function () { Sound.init(); Sound.ui(); startRun('practice', Game.leverage); });
+    $('#lobbyBtn').addEventListener('click', goLobby);
+    $('#portfolioBtn').addEventListener('click', openSheet);
+    $('#sheetClose').addEventListener('click', closeSheet);
+    $('#portfolioSheet').addEventListener('click', function (e) { if (e.target === $('#portfolioSheet')) closeSheet(); });
+    document.addEventListener('visibilitychange', onVisibility);
+
+    window.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const code = e.code;
+      const key = e.key;
+      // M — mute toggle (any screen)
+      if (code === 'KeyM') { toggleSound(); return; }
+      if (Game.sheetOpen) { if (key === 'Escape') closeSheet(); return; }
+      // R — quick retry from result screen
+      if (code === 'KeyR' && Game.screen === 'result') { e.preventDefault(); Sound.init(); Sound.ui(); startRun('practice', Game.leverage); return; }
+      // 1 / 2 / 3 — leverage on lobby, relic on draft
+      if (key === '1' || key === '2' || key === '3' || code === 'Digit1' || code === 'Digit2' || code === 'Digit3') {
+        const idx = Number(key) - 1;
+        if (Game.screen === 'lobby') { e.preventDefault(); selectLeverage(CFG.LEVERAGES[idx]); return; }
+        if (Game.screen === 'draft') {
+          e.preventDefault();
+          const cards = $$('.perk-card');
+          if (cards[idx] && !cards[idx].disabled) cards[idx].click();
+          return;
+        }
+        return;
+      }
+      // Space / Enter — primary action
+      if (code === 'Space' || code === 'Enter') {
+        if (Game.screen === 'game' && Game.active) {
+          e.preventDefault();
+          if (!e.repeat) onPrimaryAction();
+        } else if (Game.screen === 'cashout') {
+          const btn = $('#coNextBtn');
+          if (btn && !btn.disabled) { e.preventDefault(); tryCashoutNext(); }
+        } else if (Game.screen === 'lobby' && code === 'Enter' && document.activeElement === document.body) {
+          e.preventDefault();
+          onStartClick();
+        }
+      }
+    });
+  }
+
+  function init() {
+    hydrateIcons(document);
+    Sound.setEnabled(Game.soundOn);
+    bindEvents();
+    refreshLobby();
+    updateTopbar();
+    setScreen('lobby');
+  }
+  init();
+
+  /* test / verification hooks */
+  E.ui = {
+    Game: Game, startRun: startRun, beginRound: beginRound, refreshLobby: refreshLobby, updateTopbar: updateTopbar,
+    onPrimaryAction: onPrimaryAction, finishRound: finishRound, showCashout: showCashout, showDraft: showDraft,
+    pickPerk: pickPerk, goAfterCashout: goAfterCashout, finalizeRun: finalizeRun, showRunSummary: showRunSummary,
+    buildShareText: buildShareText, shareRankLine: shareRankLine, openSheet: openSheet, closeSheet: closeSheet, toggleSound: toggleSound,
+    selectLeverage: selectLeverage, goLobby: goLobby, viewSavedDaily: viewSavedDaily,
+    settleRunEarly: settleRunEarly, tryEndRunHere: tryEndRunHere, renderRecords: renderRecords
+  };
+})();
+</script>
+</body>
+</html>
