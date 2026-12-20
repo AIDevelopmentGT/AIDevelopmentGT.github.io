@@ -9,6 +9,14 @@
 <meta property="og:title" content="차트 vs 팹 — 15초 온도계">
 <meta property="og:description" content="15초 차트 승부, 팹 알람 2번, 유물 3택 1. 오늘의 공식 런에 도전하세요.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230B0D10'/%3E%3Cpath d='M4 17l5-6 4 3 6-8' fill='none' stroke='%231E8E5A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<!-- ============================================================
+     v4.0 실시간 소셜 로비 설정 (배포 시 주입 지점)
+     wsEndpoint: Cloudflare Worker 주소 (예: wss://chart-vs-fab-lobby.<subdomain>.workers.dev/ws)
+     비어 있으면("") 네트워크 시도 없이 조용히 '로컬 솔로 모드'로 동작한다.
+     ============================================================ -->
+<script id="cvf-config">
+window.CVF_CONFIG = Object.assign({ wsEndpoint: "wss://chart-vs-fab-lobby.gi-tae.workers.dev/ws", wsTimeoutMs: 3000 }, window.CVF_CONFIG || {});
+</script>
 <style>
 /* ============================================================
    차트 vs 팹 — 15초 온도계 · REFINED TERMINAL UI
@@ -71,8 +79,9 @@ button{font-family:inherit}
 .lobby-wrap{display:flex;flex-direction:column;gap:9px;width:100%}
 .lobby-controls{display:flex;flex-direction:column;gap:8px;min-width:0}
 @media (min-width:900px){
-  .lobby-wrap{display:grid;grid-template-columns:1.04fr .96fr;grid-template-areas:"hero controls" "folio controls";gap:14px 24px;max-width:980px;margin:0 auto;align-items:start}
+  .lobby-wrap{display:grid;grid-template-columns:1.04fr .96fr;grid-template-areas:"hero controls" "live controls" "folio controls";gap:14px 24px;max-width:980px;margin:0 auto;align-items:start}
   .lobby-wrap .hero-card{grid-area:hero}
+  .lobby-wrap .live-lobby{grid-area:live}
   .lobby-wrap .lobby-controls{grid-area:controls;gap:11px}
   .lobby-wrap .portfolio-block{grid-area:folio}
 }
@@ -931,6 +940,160 @@ button{font-family:inherit}
   .game-top .quote-head .hud-theme{font-size:18px;max-width:260px}
   .game-top .qm-value{font-size:46px}
 }
+
+/* ============================================================
+   v4.0 LIVE SOCIAL LOBBY — 라이브 팹 로비 무대 · 블록 아바타 · 이모트/탄막 · 수율 게이지
+   solid flat surfaces only (no gradient / glow / blur), signal colors green / crimson / off-white
+   ============================================================ */
+.live-lobby{display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:6px 8px 6px;min-width:0}
+.ll-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:16px}
+.ll-status{display:flex;align-items:center;gap:6px;min-width:0}
+.ll-dot{width:5px;height:5px;border-radius:1px;background:var(--dim);flex:0 0 auto}
+.live-lobby.is-live .ll-dot{background:var(--green);animation:livePulse 1.8s ease-in-out infinite}
+.ll-status-main{font-size:11px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.live-lobby.is-solo .ll-status-main{color:var(--muted)}
+.ll-status-sub{font-size:9px;font-weight:700;color:var(--dim);white-space:nowrap;flex:0 0 auto}
+.ll-fbar{display:flex;flex-direction:column;gap:2px}
+.ll-fbar-track{display:flex;height:6px;background:var(--surface);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.ll-fbar-inv{display:block;height:100%;width:0%;background:var(--green);transition:width .25s ease}
+.ll-fbar-eng{display:block;height:100%;width:0%;background:var(--bright);transition:width .25s ease}
+.ll-fbar-labels{display:flex;justify-content:space-between;gap:6px;font-size:9px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.ll-fbar-lbl b{color:var(--bright);font-weight:800}
+.ll-vote-row{display:flex;align-items:center;gap:5px;min-height:22px}
+.ll-vote-label{font-size:9.5px;font-weight:700;color:var(--dim);letter-spacing:.02em;margin-right:1px;white-space:nowrap}
+.ll-vote-btn{display:inline-flex;align-items:center;gap:3px;height:22px;padding:0 8px;border-radius:2px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font-size:10px;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums;touch-action:manipulation}
+.ll-vote-btn b{font-weight:800;color:var(--bright)}
+.ll-vote-btn.long.active{border-color:var(--green);background:var(--green-tint);color:#CFE6DA}
+.ll-vote-btn.short.active{border-color:var(--red);background:var(--red-tint);color:#E8CDD0}
+.ll-vote-note{margin-left:auto;font-size:9px;font-weight:600;color:var(--dim);white-space:nowrap}
+.ll-stage{position:relative;height:124px;background:var(--bg);border:1px solid var(--line2);border-radius:var(--radius-sm);overflow:hidden}
+.ll-board{position:absolute;left:0;right:0;top:0;height:32px;display:flex;align-items:center;gap:6px;padding:3px 6px;background:var(--panel3);border-bottom:1px solid var(--line);z-index:2;box-sizing:border-box}
+.ll-board-left{min-width:0;flex:1 1 auto}
+.ll-board-kicker{display:flex;align-items:center;gap:5px;font-size:8.5px;font-weight:700;color:var(--muted);letter-spacing:.02em;white-space:nowrap;overflow:hidden}
+.ll-board-tag{flex:0 0 auto;font-size:8px;font-weight:800;letter-spacing:.06em;color:var(--bg);background:var(--muted);padding:1px 4px;border-radius:1px}
+.ll-board-headline{font-size:10.5px;font-weight:800;color:var(--bright);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.ll-board-chart{flex:0 0 64px;width:64px;height:22px;display:block}
+.ll-floor{position:absolute;left:0;right:0;top:32px;bottom:0;display:flex}
+.ll-side{flex:1 1 50%;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;gap:0 0;padding:0 2px 11px;min-width:0;overflow:hidden}
+.ll-side.inv{border-right:1px solid var(--line)}
+.ll-floor-tag{position:absolute;bottom:2px;font-size:7.5px;font-weight:800;letter-spacing:.06em;color:var(--dim);pointer-events:none}
+.ll-floor-tag.inv{left:6px}
+.ll-floor-tag.eng{right:6px}
+.ll-av{position:relative;display:flex;flex-direction:column;align-items:center;width:31px;height:39px;padding:0;border:0;background:none;cursor:default;flex:0 0 auto;font-family:inherit}
+.ll-av.me{cursor:pointer}
+.ll-av-svg{display:block;width:25px;height:30px;animation:llBob 1.6s ease-in-out infinite}
+.ll-av-nick{font-size:6.5px;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap;max-width:34px;overflow:hidden;text-overflow:ellipsis;line-height:1.15;margin-top:0;letter-spacing:-.02em}
+.ll-av.me .ll-av-nick{color:var(--bright);font-weight:800}
+.ll-av.me .ll-av-svg{animation:none}
+.ll-av.ghost{opacity:.38}
+.ll-av.ghost .ll-av-svg{animation:none}
+.ll-av.emoting .ll-av-svg{animation:llJump .48s cubic-bezier(.2,1.6,.4,1)}
+@keyframes llBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes llJump{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-7px) scale(1.08)}100%{transform:translateY(0) scale(1)}}
+@media (prefers-reduced-motion: reduce){ .ll-av-svg,.ll-bubble,.ll-barrage-item{animation:none !important} }
+.ll-bubble{position:absolute;left:50%;bottom:100%;transform:translate(-50%,2px);background:var(--bright);color:var(--bg);font-size:9px;font-weight:800;padding:2px 5px;border-radius:2px;white-space:nowrap;z-index:5;pointer-events:none;animation:llBubble 1.6s ease-out forwards}
+.ll-bubble.bad{background:var(--red);color:var(--bright)}
+.ll-bubble.good{background:var(--green);color:var(--bright)}
+@keyframes llBubble{0%{opacity:0;transform:translate(-50%,6px) scale(.8)}12%{opacity:1;transform:translate(-50%,-2px) scale(1.04)}22%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-8px) scale(.96)}}
+.ll-barrage{position:absolute;inset:32px 0 0;pointer-events:none;overflow:hidden;z-index:6}
+.ll-barrage-item{position:absolute;left:100%;white-space:nowrap;font-size:10.5px;font-weight:800;color:var(--bright);padding:2px 6px;border-radius:2px;background:var(--panel2);border:1px solid var(--line-strong);animation:llBarrage 1.9s linear forwards}
+.ll-barrage-item.good{border-color:var(--green);color:#D8EEE2}
+.ll-barrage-item.bad{border-color:var(--red);color:#F0D9DB}
+@keyframes llBarrage{0%{left:100%;opacity:1}85%{opacity:1}100%{left:-70%;opacity:0}}
+.ll-custom-btn{position:absolute;right:4px;top:36px;display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 6px;border-radius:2px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font-size:9px;font-weight:800;cursor:pointer;z-index:7}
+.ll-custom-btn .ic{color:var(--muted)}
+.ll-emotes{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.ll-emote{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;height:30px;padding:0 1px;border-radius:2px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font-size:8.5px;font-weight:800;cursor:pointer;touch-action:manipulation;white-space:nowrap;transition:border-color .1s, opacity .1s;letter-spacing:-.03em}
+.ll-emote:active{transform:scale(.97)}
+.ll-emote.good .ll-emote-ic{color:var(--green)}
+.ll-emote.bad .ll-emote-ic{color:var(--red)}
+.ll-emote .ll-emote-ic{display:inline-flex;line-height:1;color:var(--muted)}
+.ll-emote .ll-emote-ic .ic{display:block}
+.ll-emote.cooling{opacity:.4}
+.ll-gauge{position:relative;display:flex;flex-direction:column;gap:2px;width:100%;padding:4px 7px 4px;border-radius:var(--radius-sm);border:1px solid var(--line2);background:var(--panel2);color:var(--text);cursor:pointer;text-align:left;touch-action:manipulation;font-family:inherit}
+.ll-gauge:active{transform:scale(.995)}
+.ll-gauge-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ll-gauge-label{font-size:9.5px;font-weight:800;letter-spacing:.03em;color:var(--text)}
+.ll-gauge-head b{font-size:11px;font-weight:800;color:var(--bright);font-variant-numeric:tabular-nums}
+.ll-gauge-track{display:block;height:6px;background:var(--surface);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.ll-gauge-track i{display:block;height:100%;width:0%;background:var(--green);transition:width .1s linear}
+.ll-gauge-note{font-size:8.5px;font-weight:600;color:var(--dim);line-height:1.25}
+.live-lobby.fever{border-color:var(--bright)}
+.live-lobby.fever .ll-stage{border-color:var(--bright)}
+.live-lobby.fever .ll-gauge{border-color:var(--bright)}
+.live-lobby.fever .ll-gauge-track i{background:var(--bright)}
+.live-lobby.fever .ll-gauge-label,.live-lobby.fever .ll-gauge-note{color:var(--bright)}
+.ll-feed{display:flex;align-items:center;gap:5px;min-height:16px;overflow:hidden}
+.ll-feed-tag{flex:0 0 auto;font-size:8px;font-weight:800;letter-spacing:.06em;color:var(--bg);background:var(--muted);padding:1px 4px;border-radius:1px}
+.live-lobby.is-live .ll-feed-tag{background:var(--green);color:var(--bright)}
+.ll-feed-line{font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.ll-feed-line.new{animation:feedIn .35s ease}
+@keyframes feedIn{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+
+/* 정규장 1줄 라이브 현장 스트립 */
+.live-strip{display:flex;align-items:center;gap:5px;height:20px;padding:0 7px;background:var(--panel3);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+#screen-game:not(.official) .live-strip{display:none}
+.ls-dot{width:4px;height:4px;border-radius:1px;background:var(--dim);flex:0 0 auto}
+.live-strip.is-live .ls-dot{background:var(--green);animation:livePulse 1.8s ease-in-out infinite}
+.ls-text{font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+
+/* 아바타 커스텀 시트 */
+.av-sheet{display:flex;flex-direction:column;gap:9px}
+.av-preview{display:flex;align-items:center;gap:12px;padding:9px 11px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel3)}
+.av-preview-svg{width:76px;height:92px;flex:0 0 auto;border:1px solid var(--line2);border-radius:var(--radius-sm);background:var(--bg);display:flex;align-items:center;justify-content:center}
+.av-preview-svg svg{width:58px;height:70px;display:block}
+.av-preview-info{min-width:0;display:flex;flex-direction:column;gap:3px}
+.av-preview-name{font-size:16px;font-weight:800;color:var(--bright);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.av-preview-meta{font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.45}
+.av-preview-meta b{color:var(--text)}
+.av-section-label{font-size:9.5px;font-weight:800;letter-spacing:.09em;color:var(--muted);margin-top:1px}
+.av-stats{display:flex;flex-wrap:wrap;gap:4px}
+.av-stat{font-size:9.5px;font-weight:700;color:var(--muted);padding:2px 6px;border:1px solid var(--line);border-radius:2px;background:var(--panel3);font-variant-numeric:tabular-nums}
+.av-stat b{color:var(--bright)}
+.av-factions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.av-faction{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 9px;border:1px solid var(--line2);border-radius:var(--radius-sm);background:var(--panel3);color:var(--text);cursor:pointer;text-align:left;font-family:inherit}
+.av-faction b{font-size:12px;font-weight:800;color:var(--bright)}
+.av-faction span{font-size:9.5px;font-weight:600;color:var(--muted);line-height:1.35}
+.av-faction.active{border-color:var(--bright);background:var(--panel2)}
+.av-slot{display:flex;flex-direction:column;gap:4px}
+.av-slot-head{display:flex;justify-content:space-between;align-items:baseline}
+.av-slot-name{font-size:10.5px;font-weight:800;color:var(--text)}
+.av-slot-cur{font-size:9.5px;font-weight:700;color:var(--muted)}
+.av-opts{display:flex;flex-wrap:wrap;gap:4px}
+.av-opt{display:inline-flex;align-items:center;gap:3px;height:26px;padding:0 8px;border-radius:2px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit}
+.av-opt.active{border-color:var(--bright);background:var(--surface);color:var(--bright)}
+.av-opt.locked{opacity:.45;cursor:not-allowed;border-style:dashed}
+.av-opt .av-rar{font-size:8px;font-weight:800;padding:0 3px;border-radius:1px;border:1px solid var(--line-strong);color:var(--muted)}
+.av-opt.rarity-rare .av-rar{color:var(--green);border-color:var(--green-deep)}
+.av-opt.rarity-legend .av-rar{color:var(--bright);border-color:var(--bright)}
+.av-opt .av-lock-ic{display:inline-flex;color:var(--muted)}
+.av-unlock-list{display:flex;flex-direction:column;gap:4px}
+.av-unlock-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 8px;border:1px solid var(--line);border-radius:2px;background:var(--panel3);font-size:10px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.av-unlock-row b{color:var(--text);font-weight:800}
+.av-unlock-row.done{border-color:var(--green-deep);background:var(--green-tint);color:#CFE6DA}
+.av-unlock-row.done b{color:var(--bright)}
+
+@media (min-width:900px){
+  .live-lobby{gap:6px;padding:9px 11px 9px}
+  .ll-stage{height:190px}
+  .ll-board{height:38px;padding:4px 8px}
+  .ll-floor{top:38px}
+  .ll-barrage{inset:38px 0 0}
+  .ll-custom-btn{top:43px}
+  .ll-board-headline{font-size:12px}
+  .ll-board-chart{flex:0 0 84px;width:84px;height:26px}
+  .ll-av{width:38px;height:50px}
+  .ll-av-svg{width:32px;height:38px}
+  .ll-av-nick{font-size:7.5px;max-width:40px}
+  .ll-emote{height:36px;font-size:10px}
+  .ll-status-main{font-size:12px}
+  .ll-status-sub{font-size:10px}
+  .ll-fbar-labels{font-size:10px}
+  .ll-vote-btn{height:25px;font-size:11px}
+  .ll-feed-line{font-size:10.5px}
+  .av-preview-svg{width:92px;height:108px}
+  .av-preview-svg svg{width:70px;height:84px}
+}
 </style>
 </head>
 <body>
@@ -965,6 +1128,61 @@ button{font-family:inherit}
           <p class="lobby-hook" id="lobbyHook">프리장 판단 20초 + 정규장 15초 + 장마감 — 총 45초 단판.</p>
           <p class="lobby-disclaimer" id="lobbyDisclaimer">가상 시뮬레이션 수치 · 투자 권유 아님</p>
         </div>
+
+        <!-- ===== v4.0 라이브 팹 로비 무대 ===== -->
+        <section class="live-lobby is-solo" id="liveLobby" aria-label="라이브 팹 로비">
+          <div class="ll-head">
+            <div class="ll-status"><span class="ll-dot" id="llDot"></span><span class="ll-status-main" id="llStatusMain">로컬 솔로 모드 · 서버 연결 대기</span></div>
+            <div class="ll-status-sub" id="llStatusSub">이모트·수율 게이지 체험 가능</div>
+          </div>
+          <div class="ll-fbar" id="llFactionBar">
+            <div class="ll-fbar-track"><i class="ll-fbar-inv" id="llFbarInv"></i><i class="ll-fbar-eng" id="llFbarEng"></i></div>
+            <div class="ll-fbar-labels">
+              <span class="ll-fbar-lbl inv">투자자 정장 <b id="llInvPct">0%</b></span>
+              <span class="ll-fbar-lbl eng"><b id="llEngPct">0%</b> 엔지니어 방진복</span>
+            </div>
+          </div>
+          <div class="ll-vote-row">
+            <span class="ll-vote-label">오늘의 방향</span>
+            <button class="ll-vote-btn long" id="llVoteLong" type="button" data-vote="long"><span data-ic="arrowUp" data-size="11"></span>롱 <b id="llVoteLongNum">0</b></button>
+            <button class="ll-vote-btn short" id="llVoteShort" type="button" data-vote="short"><span data-ic="arrowDown" data-size="11"></span>숏 <b id="llVoteShortNum">0</b></button>
+            <span class="ll-vote-note" id="llVoteNote">로컬 투표</span>
+          </div>
+          <div class="ll-stage" id="llStage">
+            <div class="ll-board" id="llBoard">
+              <div class="ll-board-left">
+                <div class="ll-board-kicker"><span class="ll-board-tag">오늘의 전광판</span><span id="llBoardCode">FAB-A · 메모리 선두권</span></div>
+                <div class="ll-board-headline" id="llBoardHeadline">HBM 완판 선언, 그런데 주가는 하락 중</div>
+              </div>
+              <svg class="ll-board-chart" id="llBoardSpark" viewBox="0 0 96 34" aria-hidden="true"></svg>
+            </div>
+            <div class="ll-floor">
+              <div class="ll-side inv" id="llSideInv"></div>
+              <div class="ll-side eng" id="llSideEng"></div>
+              <div class="ll-floor-tag inv">투자자 정장</div>
+              <div class="ll-floor-tag eng">엔지니어 방진복</div>
+            </div>
+            <div class="ll-barrage" id="llBarrage" aria-hidden="true"></div>
+            <button class="ll-custom-btn" id="llCustomBtn" type="button"><span data-ic="star" data-size="11"></span>꾸미기</button>
+          </div>
+          <div class="ll-emotes" id="llEmotes" role="group" aria-label="이모트">
+            <button class="ll-emote good" type="button" data-emote="buy" aria-label="매수! 이모트"><span class="ll-emote-ic" data-ic="trendUp" data-size="13"></span><span>매수!</span></button>
+            <button class="ll-emote bad" type="button" data-emote="cut" aria-label="손절! 이모트"><span class="ll-emote-ic" data-ic="arrowDown" data-size="13"></span><span>손절!</span></button>
+            <button class="ll-emote good" type="button" data-emote="clap" aria-label="박수 이모트"><span class="ll-emote-ic" data-ic="star" data-size="13"></span><span>박수</span></button>
+            <button class="ll-emote bad" type="button" data-emote="boo" aria-label="야유 이모트"><span class="ll-emote-ic" data-ic="wind" data-size="13"></span><span>야유</span></button>
+            <button class="ll-emote" type="button" data-emote="wafer" aria-label="웨이퍼 이모트"><span class="ll-emote-ic" data-ic="layers" data-size="13"></span><span>웨이퍼</span></button>
+            <button class="ll-emote good" type="button" data-emote="fullfab" aria-label="풀가동! 이모트"><span class="ll-emote-ic" data-ic="flame" data-size="13"></span><span>풀가동!</span></button>
+          </div>
+          <button class="ll-gauge" id="llGaugeBtn" type="button" aria-label="공동 수율 게이지 탭해서 채우기">
+            <span class="ll-gauge-head"><span class="ll-gauge-label">공동 수율 게이지</span><b id="llGaugePct">0%</b></span>
+            <span class="ll-gauge-track"><i id="llGaugeFill"></i></span>
+            <span class="ll-gauge-note" id="llGaugeNote">탭해서 채우기 · 100%에서 로컬 피버 10초</span>
+          </button>
+          <div class="ll-feed" id="llFeed" aria-live="polite">
+            <span class="ll-feed-tag">LIVE</span><span class="ll-feed-line" id="llFeedLine">실시간 전광판 — 서버 연결 시 다른 참가자의 익절·청산이 흐릅니다</span>
+          </div>
+        </section>
+
         <div class="lobby-controls">
           <div class="mode-pills" role="tablist" aria-label="게임 모드">
             <button class="mode-pill active" data-mode="official" type="button">공식 1판</button>
@@ -1125,6 +1343,8 @@ button{font-family:inherit}
               <div class="qm-quote-sub" id="quoteLev">10x · 청산 -10.0%</div>
             </div>
           </div>
+          <!-- v4.0 정규장 라이브 현장 스트립 (주가창과 차트 사이 1줄) -->
+          <div class="live-strip" id="liveStrip" aria-live="off"><span class="ls-dot" id="lsDot"></span><span class="ls-text" id="lsText">로컬 솔로 모드 · 서버 연결 대기</span></div>
           <div class="run-strip" id="runStrip"></div>
         </div>
         <div class="chart-wrap" id="chartWrap">
@@ -1345,7 +1565,7 @@ button{font-family:inherit}
 
   /* ---------- 1. Config & brand ---------- */
   const CFG = Object.freeze({
-    VERSION: '3.1.0',
+    VERSION: '4.0.0',
     TICKS: 300,
     TICK_MS: 50,
     DURATION_MS: 15000,
@@ -3246,6 +3466,414 @@ button{font-family:inherit}
     return '주말 스페셜 완료 (' + fmtSignedNum(w.scorePct, 1) + '%p · 시즌 집계 제외)';
   }
 
+  /* ---------- 8h. v4.0 실시간 소셜 로비 — 블록 아바타 · 파츠 해금 · 프로토콜 · 로비 상태 ---------- */
+  const SOCIAL = Object.freeze({
+    VERSION: '4.0.0',
+    ONLINE_THRESHOLD: 10,          // 접속 10명 미만 = '오늘 누적 N명 참여 · 모이는 중' / 이상 = '실시간 N명 접속 중 · 오늘 최고 M명'
+    MAX_ONLINE_SHOWN: 40,
+    MAX_GHOSTS: 20,
+    MAX_FEED: 15,
+    MAX_STAGE_AVATARS: 24,         // 무대에 동시에 그리는 아바타 상한(나 + 접속자 + 잔상)
+    EMOTE_COOLDOWN_MS: 1000,       // 서버 레이트 리밋과 동일
+    VOTE_COOLDOWN_MS: 250,
+    TAP_THROTTLE_MS: 80,
+    YIELD_PER_TAP: 2,
+    YIELD_THRESHOLD: 100,
+    FEVER_MS: 10000,
+    MAX_CLIENT_ID_LEN: 48
+  });
+  const AVATAR_FACTIONS = Object.freeze([
+    Object.freeze({ id: 'investor', name: '투자자 정장', short: '투자자', desc: '실적과 차트로 승부하는 정장 진영' }),
+    Object.freeze({ id: 'engineer', name: '엔지니어 방진복', short: '엔지니어', desc: '수율과 공정으로 승부하는 방진복 진영' })
+  ]);
+  const AVATAR_SLOTS = Object.freeze([
+    Object.freeze({ id: 'color', name: '컬러' }),
+    Object.freeze({ id: 'head', name: '헤드' }),
+    Object.freeze({ id: 'face', name: '표정' }),
+    Object.freeze({ id: 'prop', name: '소품' })
+  ]);
+  /* 파츠 ID는 worker/src/lobby-core.js AVATAR_OPTIONS와 1:1 (엔진 테스트가 교차 검증) */
+  const AVATAR_PARTS = Object.freeze({
+    color: Object.freeze([
+      Object.freeze({ id: 'ink', name: '잉크', rarity: 'common', rarityLabel: '일반', unlock: null }),
+      Object.freeze({ id: 'green', name: '딥 그린', rarity: 'common', rarityLabel: '일반', unlock: null }),
+      Object.freeze({ id: 'crimson', name: '딥 크림슨', rarity: 'common', rarityLabel: '일반', unlock: null }),
+      Object.freeze({ id: 'steel', name: '스틸', rarity: 'common', rarityLabel: '일반', unlock: null }),
+      Object.freeze({ id: 'white', name: '클린 화이트', rarity: 'rare', rarityLabel: '희귀', unlock: Object.freeze({ stat: 'gaugeTotal', min: 300, label: '공동 수율 게이지 누적 기여 300' }) })
+    ]),
+    head: Object.freeze([
+      Object.freeze({ id: 'short', name: '숏 헤어', rarity: 'common', rarityLabel: '일반', unlock: null }),
+      Object.freeze({ id: 'hood', name: '방진 후드', rarity: 'common', rarityLabel: '일반', unlock: null }),
+      Object.freeze({ id: 'cap', name: '트레이더 캡', rarity: 'rare', rarityLabel: '희귀', unlock: Object.freeze({ stat: 'streakDays', min: 3, label: '연승 3일' }) }),
+      Object.freeze({ id: 'visor', name: '전광 바이저', rarity: 'legend', rarityLabel: '전설', unlock: Object.freeze({ stat: 'weeklyPlayed', min: 5, label: '주간 5/5 완주' }) })
+    ]),
+    face: Object.freeze([
+      Object.freeze({ id: 'flat', name: '무표정', rarity: 'common', rarityLabel: '일반', unlock: null }),
+      Object.freeze({ id: 'smile', name: '미소', rarity: 'common', rarityLabel: '일반', unlock: null }),
+      Object.freeze({ id: 'shock', name: '충격', rarity: 'common', rarityLabel: '일반', unlock: null }),
+      Object.freeze({ id: 'cool', name: '냉정', rarity: 'rare', rarityLabel: '희귀', unlock: Object.freeze({ stat: 'streakDays', min: 1, label: '연승 1일' }) })
+    ]),
+    prop: Object.freeze([
+      Object.freeze({ id: 'none', name: '빈손', rarity: 'common', rarityLabel: '일반', unlock: null }),
+      Object.freeze({ id: 'wafer', name: '웨이퍼', rarity: 'common', rarityLabel: '일반', unlock: null }),
+      Object.freeze({ id: 'chart', name: '차트판', rarity: 'common', rarityLabel: '일반', unlock: null }),
+      Object.freeze({ id: 'coffee', name: '커피', rarity: 'common', rarityLabel: '일반', unlock: null }),
+      Object.freeze({ id: 'board', name: '불장 차트판', rarity: 'rare', rarityLabel: '희귀', unlock: Object.freeze({ stat: 'weeklyPlayed', min: 3, label: '주간 3일 참여' }) }),
+      Object.freeze({ id: 'core', name: '피버 웨이퍼', rarity: 'legend', rarityLabel: '전설', unlock: Object.freeze({ stat: 'feverCount', min: 1, label: '공동 게이지 피버 1회' }) })
+    ])
+  });
+  const AVATAR_DEFAULTS = Object.freeze({ color: 'ink', head: 'short', face: 'flat', prop: 'none' });
+  const LOBBY_EMOTES = Object.freeze([
+    Object.freeze({ kind: 'buy', label: '매수!', text: '매수!', tone: 'good' }),
+    Object.freeze({ kind: 'cut', label: '손절!', text: '손절!', tone: 'bad' }),
+    Object.freeze({ kind: 'clap', label: '박수', text: '박수', tone: 'good' }),
+    Object.freeze({ kind: 'boo', label: '야유', text: '야유', tone: 'bad' }),
+    Object.freeze({ kind: 'wafer', label: '웨이퍼', text: '웨이퍼', tone: 'neutral' }),
+    Object.freeze({ kind: 'fullfab', label: '풀가동!', text: '풀가동!', tone: 'good' })
+  ]);
+  const AVATAR_COMMON_OPTIONS = Object.keys(AVATAR_PARTS).reduce(function (acc, slot) {
+    acc[slot] = AVATAR_PARTS[slot].filter(function (p) { return !p.unlock; }).map(function (p) { return p.id; });
+    return acc;
+  }, {});
+  function lobbyEmoteByKind(kind) { for (let i = 0; i < LOBBY_EMOTES.length; i++) if (LOBBY_EMOTES[i].kind === kind) return LOBBY_EMOTES[i]; return null; }
+  function avatarSlotOptions(slot) { return AVATAR_PARTS[slot] || []; }
+  function avatarPartById(slot, id) {
+    const list = AVATAR_PARTS[slot];
+    if (!list) return null;
+    for (let i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function isKnownAvatarPartId(id) {
+    return Object.keys(AVATAR_PARTS).some(function (slot) { return !!avatarPartById(slot, id); });
+  }
+  function avatarFactionInfo(id) {
+    for (let i = 0; i < AVATAR_FACTIONS.length; i++) if (AVATAR_FACTIONS[i].id === id) return AVATAR_FACTIONS[i];
+    return AVATAR_FACTIONS[1];
+  }
+  function emptyAvatarStats() { return { streakDays: 0, weeklyPlayed: 0, feverCount: 0, gaugeTotal: 0 }; }
+  function normalizeAvatarStats(raw) {
+    const s = (raw && typeof raw === 'object') ? raw : {};
+    const num = function (v) { const n = Math.floor(Number(v)); return Number.isFinite(n) && n > 0 ? n : 0; };
+    return { streakDays: num(s.streakDays), weeklyPlayed: Math.min(5, num(s.weeklyPlayed)), feverCount: num(s.feverCount), gaugeTotal: num(s.gaugeTotal) };
+  }
+  function defaultAvatarState() {
+    return { v: 1, faction: 'engineer', parts: { color: AVATAR_DEFAULTS.color, head: AVATAR_DEFAULTS.head, face: AVATAR_DEFAULTS.face, prop: AVATAR_DEFAULTS.prop }, unlocked: [], stats: { feverCount: 0, gaugeTotal: 0 } };
+  }
+  /* 파츠별 해금 규칙(희귀 4 + 전설 2 = 총 6개) — 달성하면 unlocked에 영구 누적 */
+  function avatarUnlockRules(stats) {
+    const st = normalizeAvatarStats(stats);
+    const out = [];
+    Object.keys(AVATAR_PARTS).forEach(function (slot) {
+      AVATAR_PARTS[slot].forEach(function (p) {
+        if (!p.unlock) return;
+        const cur = st[p.unlock.stat] || 0;
+        out.push({
+          slot: slot, id: p.id, name: p.name, rarity: p.rarity, rarityLabel: p.rarityLabel,
+          stat: p.unlock.stat, min: p.unlock.min, label: p.unlock.label, current: cur,
+          unlocked: cur >= p.unlock.min
+        });
+      });
+    });
+    return out;
+  }
+  function avatarUnlockedPartIds(stats) {
+    return avatarUnlockRules(stats).filter(function (r) { return r.unlocked; }).map(function (r) { return r.id; });
+  }
+  function isAvatarPartAvailable(slot, id, stats, unlockedList) {
+    const p = avatarPartById(slot, id);
+    if (!p) return false;
+    if (!p.unlock) return true;
+    if (Array.isArray(unlockedList) && unlockedList.indexOf(id) !== -1) return true;
+    const st = normalizeAvatarStats(stats);
+    return (st[p.unlock.stat] || 0) >= p.unlock.min;
+  }
+  function normalizeAvatarState(av, stats) {
+    const src = (av && typeof av === 'object') ? av : {};
+    const st = normalizeAvatarStats(stats || src.stats);
+    const unlocked = [];
+    const pushU = function (id) { if (isKnownAvatarPartId(id) && unlocked.indexOf(id) === -1) unlocked.push(id); };
+    if (Array.isArray(src.unlocked)) src.unlocked.forEach(pushU);
+    avatarUnlockedPartIds(st).forEach(pushU);
+    const faction = AVATAR_FACTIONS.some(function (f) { return f.id === src.faction; }) ? src.faction : 'engineer';
+    const srcParts = (src.parts && typeof src.parts === 'object') ? src.parts : {};
+    const parts = {};
+    AVATAR_SLOTS.forEach(function (sl) {
+      const opt = avatarPartById(sl.id, srcParts[sl.id]);
+      parts[sl.id] = (opt && isAvatarPartAvailable(sl.id, opt.id, st, unlocked)) ? opt.id : AVATAR_DEFAULTS[sl.id];
+    });
+    const rs = (src.stats && typeof src.stats === 'object') ? src.stats : {};
+    return { v: 1, faction: faction, parts: parts, unlocked: unlocked, stats: { feverCount: normalizeAvatarStats(rs).feverCount, gaugeTotal: normalizeAvatarStats(rs).gaugeTotal } };
+  }
+  /* 해금 규칙 재평가: 새로 열린 파츠 목록과 갱신된 상태를 돌려준다 */
+  function syncAvatarUnlocks(avatarState, stats) {
+    const prev = (avatarState && Array.isArray(avatarState.unlocked)) ? avatarState.unlocked.slice() : [];
+    const next = normalizeAvatarState(avatarState, stats);
+    const newly = next.unlocked.filter(function (id) { return prev.indexOf(id) === -1; });
+    return { state: next, newly: newly };
+  }
+  /* 로컬 저장(save)에서 해금 판정용 통계를 모은다: 연승·주간 참여·피버·게이지 기여 */
+  function collectAvatarStats(save, todayDateStr) {
+    const today = /^\d{4}-\d{2}-\d{2}$/.test(String(todayDateStr || '')) ? String(todayDateStr) : kstDateStr(0);
+    const dates = (save && Array.isArray(save.collectedDates)) ? save.collectedDates : [];
+    const setC = {};
+    dates.forEach(function (d) { setC[d] = true; });
+    let cursor = today;
+    if (!setC[cursor]) cursor = addDaysStr(cursor, -1);
+    let streakDays = 0, guard = 0;
+    while (setC[cursor] && guard < 400) { streakDays++; cursor = addDaysStr(cursor, -1); guard++; }
+    let weeklyPlayed = 0;
+    try { weeklyPlayed = summarizeSeason(save && save.season, today).played; } catch (e) { weeklyPlayed = 0; }
+    const raw = (save && save.avatar && save.avatar.stats) ? save.avatar.stats : {};
+    const n = function (v) { const x = Math.floor(Number(v)); return Number.isFinite(x) && x > 0 ? x : 0; };
+    return { streakDays: streakDays, weeklyPlayed: Math.min(5, weeklyPlayed), feverCount: n(raw.feverCount), gaugeTotal: n(raw.gaugeTotal) };
+  }
+  function avatarPayload(raw, faction) {
+    const src = (raw && typeof raw === 'object') ? raw : {};
+    const partsSrc = (src.parts && typeof src.parts === 'object') ? src.parts : src;
+    const f = AVATAR_FACTIONS.some(function (x) { return x.id === faction; }) ? faction : (AVATAR_FACTIONS.some(function (x) { return x.id === src.faction; }) ? src.faction : 'engineer');
+    const out = { faction: f };
+    AVATAR_SLOTS.forEach(function (sl) {
+      const v = partsSrc[sl.id];
+      out[sl.id] = avatarPartById(sl.id, v) ? v : AVATAR_DEFAULTS[sl.id];
+    });
+    return out;
+  }
+  function avatarPayloadFromState(state) {
+    const st = normalizeAvatarState(state);
+    return { faction: st.faction, color: st.parts.color, head: st.parts.head, face: st.parts.face, prop: st.parts.prop };
+  }
+  function normalizePresenceEntry(entry) {
+    if (!entry || typeof entry !== 'object') return null;
+    const nick = String(entry.nickname || '').slice(0, 16);
+    if (!nick) return null;
+    const faction = entry.faction === 'investor' ? 'investor' : 'engineer';
+    const av = (entry.avatar && typeof entry.avatar === 'object') ? entry.avatar : {};
+    const avatar = {};
+    AVATAR_SLOTS.forEach(function (sl) {
+      avatar[sl.id] = avatarPartById(sl.id, av[sl.id]) ? av[sl.id] : AVATAR_DEFAULTS[sl.id];
+    });
+    return { nickname: nick, faction: faction, avatar: avatar, ghost: !!entry.ghost };
+  }
+  function normalizeFactionCounts(raw) {
+    const src = (raw && typeof raw === 'object') ? raw : {};
+    const n = function (v) { const x = Math.floor(Number(v)); return Number.isFinite(x) && x > 0 ? x : 0; };
+    return { investor: n(src.investor), engineer: n(src.engineer) };
+  }
+  function normalizeVotes(raw) {
+    const src = (raw && typeof raw === 'object') ? raw : {};
+    const n = function (v) { const x = Math.floor(Number(v)); return Number.isFinite(x) && x > 0 ? x : 0; };
+    return { long: n(src.long), short: n(src.short) };
+  }
+  function normalizeFeedItem(item) {
+    if (!item || typeof item !== 'object') return null;
+    if (['profit', 'liq', 'perfect'].indexOf(item.type) === -1) return null;
+    const nick = String(item.nickname || '').slice(0, 16);
+    if (!nick) return null;
+    const num = Number(item.pct);
+    return {
+      nickname: nick,
+      faction: item.faction === 'investor' ? 'investor' : 'engineer',
+      type: item.type,
+      pct: item.type === 'liq' ? -100 : (Number.isFinite(num) ? round1(num) : 0),
+      lev: Math.max(1, Math.round(Number(item.lev) || 1)),
+      dir: (item.dir === 'long' || item.dir === 'short') ? item.dir : null,
+      ts: Math.max(0, Number(item.ts) || 0)
+    };
+  }
+  function feedLine(item) {
+    const it = normalizeFeedItem(item);
+    if (!it) return '';
+    const dirKo = it.dir === 'long' ? '롱' : (it.dir === 'short' ? '숏' : '');
+    const pctTxt = it.type === 'liq' ? '-100%' : (fmtSignedNum(it.pct, 1) + '%');
+    const verb = it.type === 'perfect' ? '퍼펙트 익절' : (it.type === 'liq' ? '강제 청산' : '익절');
+    return it.nickname + ' · ' + it.lev + 'x' + (dirKo ? ' ' + dirKo : '') + ' ' + pctTxt + ' ' + verb;
+  }
+  function createLobbyState() {
+    return {
+      v: 4, mode: 'solo', room: '', nickname: '', online: [], ghosts: [],
+      onlineCount: 0, todayTotalCount: 0, peakCount: 0,
+      factionCounts: { investor: 0, engineer: 0 }, votes: { long: 0, short: 0 }, myVote: null,
+      yieldGauge: 0, feverUntil: 0, feverBy: '', recentFeed: [], serverTime: 0
+    };
+  }
+  function soloLobbyState(avatarState, base) {
+    const st = Object.assign(createLobbyState(), base || {});
+    st.mode = 'solo';
+    st.online = []; st.ghosts = [];
+    st.onlineCount = 0; st.todayTotalCount = 0; st.peakCount = 0;
+    const f = (avatarState && avatarState.faction === 'investor') ? 'investor' : 'engineer';
+    st.factionCounts = { investor: f === 'investor' ? 1 : 0, engineer: f === 'engineer' ? 1 : 0 };
+    return st;
+  }
+  function soloSetFaction(state, faction) {
+    const base = Object.assign({}, state || createLobbyState());
+    const f = faction === 'investor' ? 'investor' : 'engineer';
+    base.factionCounts = { investor: f === 'investor' ? 1 : 0, engineer: f === 'engineer' ? 1 : 0 };
+    return base;
+  }
+  function reduceLobbyState(state, msg, now) {
+    const base = Object.assign(createLobbyState(), state && typeof state === 'object' ? state : {});
+    if (!msg || typeof msg !== 'object' || typeof msg.type !== 'string') return base;
+    const t = (now === undefined) ? Date.now() : Number(now);
+    if (msg.type === 'init') {
+      base.mode = 'live';
+      base.room = typeof msg.room === 'string' ? msg.room : '';
+      if (msg.you && typeof msg.you.nickname === 'string') base.nickname = msg.you.nickname.slice(0, 16);
+      base.online = (Array.isArray(msg.online) ? msg.online : []).map(normalizePresenceEntry).filter(function (x) { return !!x; }).slice(0, SOCIAL.MAX_ONLINE_SHOWN);
+      base.ghosts = (Array.isArray(msg.ghosts) ? msg.ghosts : []).map(normalizePresenceEntry).filter(function (x) { return !!x; }).slice(0, SOCIAL.MAX_GHOSTS);
+      base.onlineCount = Math.max(0, Math.floor(Number(msg.onlineCount) || base.online.length));
+      base.todayTotalCount = Math.max(0, Math.floor(Number(msg.todayTotalCount) || 0));
+      base.peakCount = Math.max(base.onlineCount, Math.floor(Number(msg.peakCount) || 0));
+      base.factionCounts = normalizeFactionCounts(msg.factionCounts);
+      base.votes = normalizeVotes(msg.votes);
+      base.yieldGauge = clamp(Math.floor(Number(msg.yieldGauge) || 0), 0, SOCIAL.YIELD_THRESHOLD);
+      base.feverUntil = Number(msg.feverUntil) > t ? Number(msg.feverUntil) : 0;
+      base.recentFeed = (Array.isArray(msg.recentFeed) ? msg.recentFeed : []).map(normalizeFeedItem).filter(function (x) { return !!x; }).slice(0, SOCIAL.MAX_FEED);
+      base.serverTime = Number(msg.serverTime) || t;
+      return base;
+    }
+    if (msg.type === 'presence') {
+      if (base.mode !== 'live') return base;
+      base.online = (Array.isArray(msg.online) ? msg.online : []).map(normalizePresenceEntry).filter(function (x) { return !!x; }).slice(0, SOCIAL.MAX_ONLINE_SHOWN);
+      base.ghosts = (Array.isArray(msg.ghosts) ? msg.ghosts : []).map(normalizePresenceEntry).filter(function (x) { return !!x; }).slice(0, SOCIAL.MAX_GHOSTS);
+      base.onlineCount = Math.max(0, Math.floor(Number(msg.onlineCount) || base.online.length));
+      if (Number.isFinite(Number(msg.todayTotalCount))) base.todayTotalCount = Math.max(0, Math.floor(Number(msg.todayTotalCount)));
+      base.peakCount = Math.max(base.onlineCount, Math.floor(Number(msg.peakCount) || 0));
+      base.factionCounts = normalizeFactionCounts(msg.factionCounts);
+      base.serverTime = Number(msg.serverTime) || t;
+      return base;
+    }
+    if (msg.type === 'vote_update') { base.votes = normalizeVotes(msg.votes); return base; }
+    if (msg.type === 'yield_update') {
+      base.yieldGauge = clamp(Math.floor(Number(msg.yieldGauge) || 0), 0, SOCIAL.YIELD_THRESHOLD);
+      base.feverUntil = Number(msg.feverUntil) > t ? Number(msg.feverUntil) : 0;
+      return base;
+    }
+    if (msg.type === 'fever') {
+      base.feverUntil = Number(msg.feverUntil) > t ? Number(msg.feverUntil) : (t + SOCIAL.FEVER_MS);
+      base.yieldGauge = 0;
+      base.feverBy = String(msg.by || '').slice(0, 16);
+      return base;
+    }
+    if (msg.type === 'fever_end') { base.feverUntil = 0; return base; }
+    if (msg.type === 'feed') {
+      const it = normalizeFeedItem(msg.item);
+      if (it) base.recentFeed = [it].concat(base.recentFeed || []).slice(0, SOCIAL.MAX_FEED);
+      return base;
+    }
+    return base;
+  }
+  function soloCastVote(state, dir) {
+    const base = Object.assign({}, state || createLobbyState());
+    if (dir !== 'long' && dir !== 'short') return base;
+    base.myVote = dir;
+    base.votes = { long: dir === 'long' ? 1 : 0, short: dir === 'short' ? 1 : 0 };
+    return base;
+  }
+  function soloTapYield(state, now) {
+    const t = (now === undefined) ? Date.now() : Number(now);
+    const base = Object.assign({}, state || createLobbyState());
+    if (base.feverUntil && base.feverUntil > t) return { state: base, feverStarted: false, contributed: false };
+    const next = clamp((Number(base.yieldGauge) || 0) + SOCIAL.YIELD_PER_TAP, 0, SOCIAL.YIELD_THRESHOLD);
+    if (next >= SOCIAL.YIELD_THRESHOLD) {
+      base.yieldGauge = 0;
+      base.feverUntil = t + SOCIAL.FEVER_MS;
+      base.feverBy = '나';
+      return { state: base, feverStarted: true, contributed: true };
+    }
+    base.yieldGauge = next;
+    return { state: base, feverStarted: false, contributed: true };
+  }
+  function lobbyEndFever(state, now) {
+    const t = (now === undefined) ? Date.now() : Number(now);
+    const base = Object.assign({}, state || createLobbyState());
+    if (base.feverUntil && base.feverUntil <= t) base.feverUntil = 0;
+    return base;
+  }
+  function isFeverActive(state, now) {
+    const t = (now === undefined) ? Date.now() : Number(now);
+    return !!(state && Number(state.feverUntil) > t);
+  }
+  function feverRemainSec(state, now) {
+    const t = (now === undefined) ? Date.now() : Number(now);
+    if (!state || !(Number(state.feverUntil) > t)) return 0;
+    return Math.max(1, Math.ceil((Number(state.feverUntil) - t) / 1000));
+  }
+  function lobbyStatusInfo(state, opts) {
+    const o = opts || {};
+    const live = !!(state && state.mode === 'live');
+    if (!live) {
+      return { framing: 'solo', live: false, main: '로컬 솔로 모드 · 서버 연결 대기', onlineCount: 0, todayTotalCount: 0, peakCount: 0 };
+    }
+    const online = Math.max(0, Math.floor(Number(state.onlineCount) || 0));
+    const todayTotal = Math.max(0, Math.floor(Number(state.todayTotalCount) || 0));
+    const peak = Math.max(online, Math.floor(Number(state.peakCount) || 0));
+    if (online < SOCIAL.ONLINE_THRESHOLD) {
+      return { framing: 'crowd', live: true, main: '오늘 누적 ' + todayTotal + '명 참여 · 모이는 중', onlineCount: online, todayTotalCount: todayTotal, peakCount: peak };
+    }
+    return { framing: 'live', live: true, main: '실시간 ' + online + '명 접속 중 · 오늘 최고 ' + peak + '명', onlineCount: online, todayTotalCount: todayTotal, peakCount: peak };
+  }
+  function lobbyFactionBar(counts) {
+    const c = normalizeFactionCounts(counts);
+    const total = c.investor + c.engineer;
+    if (total <= 0) return { investor: 0, engineer: 0, total: 0, investorPct: 0, engineerPct: 0 };
+    const investorPct = Math.round(c.investor / total * 100);
+    return { investor: c.investor, engineer: c.engineer, total: total, investorPct: investorPct, engineerPct: 100 - investorPct };
+  }
+  function factionBarText(counts) {
+    const fb = lobbyFactionBar(counts);
+    return '투자자 정장 ' + fb.investorPct + '% vs 엔지니어 방진복 ' + fb.engineerPct + '%';
+  }
+  function liveStripText(state, now) {
+    if (!state || state.mode !== 'live') return '로컬 솔로 모드 · 서버 연결 대기';
+    const fb = lobbyFactionBar(state.factionCounts);
+    const first = (state.recentFeed && state.recentFeed[0]) ? feedLine(state.recentFeed[0]) : '';
+    return '투자자 ' + fb.investorPct + '% vs 엔지니어 ' + fb.engineerPct + '% · ' + (first ? '방금 ' + first : '라이브 로비 연결됨');
+  }
+  /* 내 절정/익절/청산 결과를 전광판 trade_event로 바꾼다 (관망·손실 종료는 전송 안 함) */
+  function tradeEventFromOutcome(outcome, meta) {
+    if (!outcome || outcome.valid === false) return null;
+    const m = meta || {};
+    const lev = Number(m.leverage);
+    if (!Number.isFinite(lev) || lev <= 0) return null;
+    const dir = normalizeDirection(m.direction);
+    const faction = m.faction === 'investor' ? 'investor' : 'engineer';
+    if (outcome.liquidated && !outcome.shielded) return { type: 'liq', pct: -100, lev: lev, dir: dir || 'long', faction: faction };
+    if (!outcome.bought || outcome.liquidated) return null;
+    if (!(Number(outcome.basePct) > 0)) return null;
+    return { type: outcome.perfectExit ? 'perfect' : 'profit', pct: round1(outcome.basePct), lev: lev, dir: dir || 'long', faction: faction };
+  }
+  function sanitizeClientId(raw) {
+    if (typeof raw !== 'string') return '';
+    const s = raw.trim();
+    if (!s || s.length > SOCIAL.MAX_CLIENT_ID_LEN) return '';
+    return /^[A-Za-z0-9_-]+$/.test(s) ? s : '';
+  }
+  /* 클라이언트 → 서버 프로토콜 메시지 빌더 */
+  function buildJoinMessage(avatarState, clientId) {
+    return { type: 'join', faction: avatarPayloadFromState(avatarState).faction, avatar: avatarPayloadFromState(avatarState), clientId: sanitizeClientId(clientId) };
+  }
+  function buildEmoteMessage(kind) { return lobbyEmoteByKind(kind) ? { type: 'emote', kind: kind } : null; }
+  function buildVoteMessage(dir) { return (dir === 'long' || dir === 'short') ? { type: 'vote', dir: dir } : null; }
+  function buildTapYieldMessage() { return { type: 'tap_yield' }; }
+  function buildTradeEventMessage(evt) {
+    if (!evt || ['profit', 'liq', 'perfect'].indexOf(evt.type) === -1) return null;
+    const lev = Math.round(Number(evt.lev));
+    if (!Number.isFinite(lev) || lev < 1) return null;
+    const msg = { type: 'trade_event', kind: evt.type, pct: Number(evt.pct) || 0, lev: lev };
+    if (evt.dir === 'long' || evt.dir === 'short') msg.dir = evt.dir;
+    if (evt.faction === 'investor' || evt.faction === 'engineer') msg.faction = evt.faction;
+    return msg;
+  }
+  /* 서버 메시지를 UI 이벤트로 분류 (리듀서와 별개로 이모트/피버 연출 트리거용) */
+  function lobbyEventOf(msg) {
+    if (!msg || typeof msg !== 'object' || typeof msg.type !== 'string') return null;
+    if (msg.type === 'emote' && lobbyEmoteByKind(msg.kind)) return { kind: 'emote', emote: lobbyEmoteByKind(msg.kind), nickname: String(msg.nickname || ''), faction: msg.faction === 'investor' ? 'investor' : 'engineer' };
+    if (msg.type === 'fever') return { kind: 'fever', by: String(msg.by || ''), feverUntil: Number(msg.feverUntil) || 0 };
+    if (msg.type === 'feed') return { kind: 'feed', item: normalizeFeedItem(msg.item) };
+    return null;
+  }
+
   /* ---------- 9. Export ---------- */
   const API = {
     CFG: CFG, BRAND: BRAND, THEMES: THEMES, GOOD_ALARMS: GOOD_ALARMS, BAD_ALARMS: BAD_ALARMS,
@@ -3286,7 +3914,24 @@ button{font-family:inherit}
     computeOptimal: computeOptimal, getOptimal: getOptimal, computeTrade: computeTrade,
     computeRoundOutcome: computeRoundOutcome, regretLineFor: regretLineFor, runGrade: runGrade,
     normalizeAction: normalizeAction, replayRun: replayRun, replayTrade: replayTrade, replayLog: replayLog,
-    verifyRunScore: verifyRunScore, verifyLogScore: verifyLogScore
+    verifyRunScore: verifyRunScore, verifyLogScore: verifyLogScore,
+    /* v4.0 실시간 소셜 로비 */
+    SOCIAL: SOCIAL, LOBBY_PROTOCOL_VERSION: 1,
+    AVATAR_FACTIONS: AVATAR_FACTIONS, AVATAR_SLOTS: AVATAR_SLOTS, AVATAR_PARTS: AVATAR_PARTS, AVATAR_DEFAULTS: AVATAR_DEFAULTS,
+    AVATAR_COMMON_OPTIONS: AVATAR_COMMON_OPTIONS, LOBBY_EMOTES: LOBBY_EMOTES,
+    lobbyEmoteByKind: lobbyEmoteByKind, avatarSlotOptions: avatarSlotOptions, avatarPartById: avatarPartById,
+    avatarFactionInfo: avatarFactionInfo, emptyAvatarStats: emptyAvatarStats, normalizeAvatarStats: normalizeAvatarStats,
+    defaultAvatarState: defaultAvatarState, avatarUnlockRules: avatarUnlockRules, avatarUnlockedPartIds: avatarUnlockedPartIds,
+    isAvatarPartAvailable: isAvatarPartAvailable, normalizeAvatarState: normalizeAvatarState, syncAvatarUnlocks: syncAvatarUnlocks,
+    collectAvatarStats: collectAvatarStats, avatarPayload: avatarPayload, avatarPayloadFromState: avatarPayloadFromState,
+    normalizePresenceEntry: normalizePresenceEntry, normalizeFeedItem: normalizeFeedItem, feedLine: feedLine,
+    createLobbyState: createLobbyState, soloLobbyState: soloLobbyState, soloSetFaction: soloSetFaction,
+    reduceLobbyState: reduceLobbyState, soloCastVote: soloCastVote, soloTapYield: soloTapYield, lobbyEndFever: lobbyEndFever,
+    isFeverActive: isFeverActive, feverRemainSec: feverRemainSec, lobbyStatusInfo: lobbyStatusInfo,
+    lobbyFactionBar: lobbyFactionBar, factionBarText: factionBarText, liveStripText: liveStripText,
+    tradeEventFromOutcome: tradeEventFromOutcome, sanitizeClientId: sanitizeClientId,
+    buildJoinMessage: buildJoinMessage, buildEmoteMessage: buildEmoteMessage, buildVoteMessage: buildVoteMessage,
+    buildTapYieldMessage: buildTapYieldMessage, buildTradeEventMessage: buildTradeEventMessage, lobbyEventOf: lobbyEventOf
   };
   root.ChartVsFab = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -3381,24 +4026,44 @@ button{font-family:inherit}
     return d.toISOString().slice(0, 10);
   }
   function shortDate(d) { return d.slice(5).replace('-', '.'); }
+  function escHtml(s) {
+    return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function makeClientId() {
+    return E.sanitizeClientId('c' + Date.now().toString(36) + Math.floor(Math.random() * 0xFFFFFF).toString(36)) || ('c' + Date.now().toString(36));
+  }
 
   /* ---------- persistence ---------- */
   const STORE_KEY = 'cvf_thermometer_v3';
   const SAVE_BUDGET_BYTES = 10240; // 저장 용량 상한 10KB
   function defaultSave() {
-    return { v: 3, sound: true, runsPlayed: 0, collectedDates: [], lastDailyDate: null, lastDailyRun: null, dailyStreak: 0, records: E.records.create(), season: null, weeklyRelics: null, weekend: null };
+    return { v: 3, sound: true, runsPlayed: 0, collectedDates: [], lastDailyDate: null, lastDailyRun: null, dailyStreak: 0, records: E.records.create(), season: null, weeklyRelics: null, weekend: null, clientId: '', avatar: null };
   }
   const Game = {
     save: null, mode: 'official', leverage: CFG.DEFAULT_LEVERAGE, soundOn: true,
     conf: { direction: 'long', leverage: null, relicPick: null },
     screen: 'lobby', run: null, session: null, active: null, prem: null, premRaf: 0, rafId: 0,
     coTimers: [], lastOutcome: null, lastSummary: null, lastShareText: '', lastShareLabel: '',
-    sheetOpen: false, sheetKind: '', relicOpts: [], toastTimer: 0
+    sheetOpen: false, sheetKind: '', relicOpts: [], toastTimer: 0,
+    /* v4.0 실시간 소셜 로비 */
+    lobby: null, pendingUnlocks: [],
+    net: {
+      ws: null, connectionState: 'solo', endpoint: '', timeoutMs: 3000, gotInit: false,
+      connectTimer: null, reconnectTimer: null, reconnectDelay: 2000, stageSig: '',
+      feverTimer: null, emoteTimer: null, lastFeverFor: 0, lastVoteAt: 0
+    }
   };
   function loadSave() {
     try {
       const raw = localStorage.getItem(STORE_KEY);
-      if (!raw) return defaultSave();
+      if (!raw) {
+        const fresh = defaultSave();
+        fresh.clientId = makeClientId();
+        fresh.avatar = E.normalizeAvatarState(null, E.collectAvatarStats(fresh, E.kstDateStr(0)));
+        return fresh;
+      }
       const data = JSON.parse(raw);
       const out = Object.assign(defaultSave(), data && typeof data === 'object' ? data : {});
       if (!Array.isArray(out.collectedDates)) out.collectedDates = [];
@@ -3407,8 +4072,15 @@ button{font-family:inherit}
       if (out.season) out.season = E.ensureSeason(out.season, today);
       out.weeklyRelics = E.normalizeRelicWeek(out.weeklyRelics, today);
       out.weekend = E.normalizeWeekendRecord(out.weekend);
+      out.clientId = E.sanitizeClientId(out.clientId) || makeClientId();
+      out.avatar = E.normalizeAvatarState(out.avatar, E.collectAvatarStats(out, today));
       return out;
-    } catch (e) { return defaultSave(); }
+    } catch (e) {
+      const fresh = defaultSave();
+      fresh.clientId = makeClientId();
+      fresh.avatar = E.normalizeAvatarState(null, E.emptyAvatarStats());
+      return fresh;
+    }
   }
   function persist() {
     try {
@@ -3798,7 +4470,8 @@ button{font-family:inherit}
     season: { kicker: 'WEEKLY SEASON', title: '주간 시즌 · 이번 주 성적표' },
     relics: { kicker: 'WEEKLY RELICS', title: '주간 유물 · 최대 3개' },
     rules: { kicker: 'HOW TO PLAY', title: '게임 규칙 · 45초 단판' },
-    portfolio: { kicker: '7-DAY PORTFOLIO', title: '요일별 코드네임 도감' }
+    portfolio: { kicker: '7-DAY PORTFOLIO', title: '요일별 코드네임 도감' },
+    avatar: { kicker: 'LIVE LOBBY AVATAR', title: '블록 캐릭터 꾸미기' }
   };
   function relicRowHtml(r, equipped) {
     return '<div class="relic-row rarity-' + r.rarity + '" data-relic="' + r.id + '">' +
@@ -3815,6 +4488,7 @@ button{font-family:inherit}
     const today = E.kstDateStr(0);
     const session = E.getSession(today);
     const weekendBadge = E.weekendBadgeText(Game.save.weekend, today);
+    if (kind === 'avatar') return avatarSheetHtml();
     if (kind === 'season') {
       const sum = E.summarizeSeason(Game.save.season, today);
       return '<div class="sheet-sub">월~금 공식 1판 스코어가 <b>가상 시드머니</b>에 복리로 쌓입니다. 연승 배율은 다음 참여일 스코어에 곱해집니다(최대 ×1.5).</div>' +
@@ -3962,6 +4636,8 @@ button{font-family:inherit}
     const streak = computeStreak(today);
     $('#lobbyPortfolioCaption').innerHTML = '<span>이번 주 <b>' + wp.count + '/7</b> 수집</span><span>' + (wp.count === 7 ? '<b>주간 풀콜렉션 달성</b>' : '연속 ' + streak + '일') + '</span>';
     updateTopbar();
+    renderBoardSpark();
+    renderLobby(false);
   }
 
   /* ---------- screen switching ---------- */
@@ -4232,6 +4908,8 @@ button{font-family:inherit}
       if (wk) Game.save.weekend = wk;
     }
     persist();
+    /* v4.0 연승·주간 참여에 따른 희귀 파츠 해금 재평가 (해금 알림은 로비 복귀 시 표시) */
+    checkAvatarUnlocks(false);
     return info;
   }
 
@@ -4589,6 +5267,7 @@ button{font-family:inherit}
 
     a.scale = null;
     updateGameHUD(a, 0);
+    renderLiveStrip();
   }
 
   function setActionButton(mode) {
@@ -4762,8 +5441,14 @@ button{font-family:inherit}
     if (a.bought) sellTick = opts.reason === 'timeout' ? CFG.TICKS : a.tick;
     const outcome = E.computeSessionOutcome(a.round, a.direction, a.leverage, buyTick, sellTick, a.relicIds || []);
     a.result = outcome;
+    /* v4.0 내 익절/청산/퍼펙트 결과는 라이브 연결 중일 때만 서버 전광판으로 자동 전송 (게임 판정·밸런스 무관) */
+    if (Game.lobby && Game.lobby.mode === 'live') {
+      const evt = E.tradeEventFromOutcome(outcome, { direction: a.direction, leverage: a.leverage, faction: Game.save.avatar.faction });
+      if (evt) { const msg = E.buildTradeEventMessage(evt); if (msg) lobbySend(msg); }
+    }
     const elapsed = Math.min(CFG.DURATION_MS, elapsedNow(a));
     updateGameHUD(a, elapsed);
+    renderLiveStrip();
 
     const exploded = outcome.liquidated;
     const impact = !exploded && (outcome.perfectExit || outcome.nearMiss);
@@ -5719,6 +6404,538 @@ button{font-family:inherit}
     copyShare(Game.lastShareText, $('#clCopyText'));
   }
 
+  /* ============================================================
+     v4.0 실시간 소셜 로비 — WebSocket 클라이언트 · 블록 아바타 무대 · 이모트 탄막
+     · 공동 수율 게이지 · 파츠 해금 · Graceful Fallback(로컬 솔로 모드)
+     ============================================================ */
+  const AVATAR_ACCENTS = { ink: '#8A93A3', green: '#1E8E5A', crimson: '#C93B42', steel: '#5E6878', white: '#F1F3F5' };
+  function avatarSvg(parts, faction, opts) {
+    const o = opts || {};
+    const cls = o.cls || 'll-av-svg';
+    const style = o.delay !== undefined ? ' style="animation-delay:' + o.delay + 's"' : '';
+    const p = parts || E.AVATAR_DEFAULTS;
+    const fac = faction === 'investor' ? 'investor' : 'engineer';
+    const accent = AVATAR_ACCENTS[p.color] || AVATAR_ACCENTS.ink;
+    let s = '<svg class="' + cls + '" viewBox="0 0 40 48" aria-hidden="true"' + style + '>';
+    if (fac === 'investor') {
+      s += '<rect x="9" y="27" width="22" height="19" rx="3" fill="#1E232D" stroke="#3A4250" stroke-width="1.2"/>';
+      s += '<path d="M15.5 27 L20 35 L24.5 27 Z" fill="#F1F3F5"/>';
+      s += '<path d="M19.2 29.6 L20.8 29.6 L21.5 38.5 L18.5 38.5 Z" fill="' + accent + '"/>';
+      s += '<rect x="9" y="39" width="22" height="2" fill="#303746"/>';
+    } else {
+      s += '<rect x="8" y="26" width="24" height="20" rx="5" fill="#D6DBE2" stroke="#5E6878" stroke-width="1.2"/>';
+      s += '<rect x="18.4" y="26" width="3.2" height="20" fill="' + accent + '" stroke="#5E6878" stroke-width=".5"/>';
+      s += '<rect x="8" y="38" width="24" height="2" fill="#8A93A3"/>';
+    }
+    s += '<rect x="12" y="9" width="16" height="15" rx="3" fill="#C6CCD6" stroke="#303746" stroke-width="1"/>';
+    const head = p.head;
+    if (head === 'hood') {
+      s += '<rect x="8.4" y="4.6" width="23.2" height="21.4" rx="6" fill="#E4E8EE" stroke="#5E6878" stroke-width="1.2"/>';
+      s += '<rect x="12" y="9" width="16" height="13.2" rx="3" fill="#C6CCD6" stroke="#303746" stroke-width="1"/>';
+      s += '<rect x="18.8" y="4.6" width="2.4" height="4.4" fill="' + accent + '" stroke="#5E6878" stroke-width=".5"/>';
+    } else if (head === 'cap') {
+      s += '<path d="M11.5 12 Q11.5 5.2 20 5.2 Q28.5 5.2 28.5 12 Z" fill="' + accent + '" stroke="#303746" stroke-width="1"/>';
+      s += '<rect x="8" y="11.6" width="25" height="2.6" rx="1.3" fill="#303746"/>';
+    } else if (head === 'visor') {
+      s += '<path d="M12 11 Q12 5.4 20 5.4 Q28 5.4 28 11 Z" fill="#303746"/>';
+      s += '<rect x="8.6" y="10.4" width="22.8" height="6.6" rx="2.4" fill="#0B0D10" stroke="' + accent + '" stroke-width="1.3"/>';
+      s += '<rect x="11.6" y="12.9" width="4" height="1.6" fill="' + accent + '"/><rect x="18" y="12.9" width="4" height="1.6" fill="#F1F3F5"/><rect x="24.4" y="12.9" width="4" height="1.6" fill="' + accent + '"/>';
+    } else {
+      s += '<path d="M11.5 12.4 Q11.5 5.8 20 5.8 Q28.5 5.8 28.5 12.4 L28.5 13.6 L26.2 13.6 L26.2 11.2 Q20 9 13.8 11.2 L13.8 13.6 L11.5 13.6 Z" fill="#303746"/>';
+    }
+    const face = p.face;
+    if (head !== 'visor') {
+      if (face === 'shock') s += '<rect x="14.6" y="14.8" width="3" height="3.4" fill="#0B0D10"/><rect x="22.4" y="14.8" width="3" height="3.4" fill="#0B0D10"/>';
+      else if (face === 'cool') s += '<path d="M14.4 16.8 L18 15.7 M22 15.7 L25.6 16.8" stroke="#0B0D10" stroke-width="1.7" stroke-linecap="round" fill="none"/>';
+      else s += '<rect x="15" y="15.5" width="2.4" height="2.6" fill="#0B0D10"/><rect x="22.6" y="15.5" width="2.4" height="2.6" fill="#0B0D10"/>';
+    }
+    if (face === 'smile') s += '<path d="M16 19.8 Q20 22.6 24 19.8" fill="none" stroke="#0B0D10" stroke-width="1.4" stroke-linecap="round"/>';
+    else if (face === 'shock') s += '<circle cx="20" cy="21" r="1.7" fill="#0B0D10"/>';
+    else if (face === 'cool') s += '<path d="M17.4 20.8 L22.6 20.3" stroke="#0B0D10" stroke-width="1.5" stroke-linecap="round" fill="none"/>';
+    else s += '<rect x="17.2" y="20.4" width="5.6" height="1.4" fill="#0B0D10"/>';
+    const prop = p.prop;
+    if (prop !== 'none') {
+      const sleeve = fac === 'investor' ? '#1E232D' : '#D6DBE2';
+      s += '<rect x="28.4" y="31" width="4.2" height="2.2" fill="' + sleeve + '"/>';
+      if (prop === 'wafer') s += '<circle cx="34" cy="34" r="5.4" fill="#8A93A3" stroke="#F1F3F5" stroke-width="1.2"/><path d="M30.4 32.2 h7.2 M30.4 34.6 h7.2 M32.6 29.6 v8.8 M35.4 29.6 v8.8" stroke="#303746" stroke-width=".7" fill="none"/>';
+      else if (prop === 'chart') s += '<rect x="30" y="28.6" width="9.4" height="11.4" rx="1.6" fill="#12151B" stroke="#8A93A3" stroke-width="1.2"/><path d="M31.8 37.6 L33.6 34.8 L35.4 36.2 L37.8 31.2" stroke="#1E8E5A" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+      else if (prop === 'coffee') s += '<rect x="30.6" y="30.6" width="6.4" height="8.2" rx="1.6" fill="#F1F3F5" stroke="#303746" stroke-width="1"/><rect x="30.6" y="30.6" width="6.4" height="2.2" fill="' + accent + '"/><path d="M37 33 h1.8 a2.1 2.1 0 0 1 0 4.2 h-1.8" fill="none" stroke="#F1F3F5" stroke-width="1.4"/>';
+      else if (prop === 'board') s += '<rect x="28.8" y="27.8" width="11.4" height="13.4" rx="1.6" fill="#12151B" stroke="' + accent + '" stroke-width="1.4"/><path d="M30.8 38.4 L33 34.6 L34.8 36.2 L37.8 30.4 M35.2 30.4 h2.6 v2.6" stroke="' + accent + '" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+      else if (prop === 'core') s += '<circle cx="34" cy="34" r="5.8" fill="#1E8E5A" stroke="#F1F3F5" stroke-width="1.3"/><path d="M29.4 34 h9.2 M34 29.4 v9.2" stroke="#F1F3F5" stroke-width="1" fill="none"/><circle cx="34" cy="34" r="1.7" fill="#F1F3F5"/>';
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function findAvatarPart(id) {
+    for (let i = 0; i < E.AVATAR_SLOTS.length; i++) {
+      const p = E.avatarPartById(E.AVATAR_SLOTS[i].id, id);
+      if (p) return p;
+    }
+    return null;
+  }
+
+  /* ---------- blok avatar stage render ---------- */
+  function currentLobbyEntries() {
+    const L = Game.lobby || E.soloLobbyState(Game.save.avatar);
+    const av = Game.save.avatar || E.defaultAvatarState();
+    const out = [];
+    if (L.mode === 'solo') {
+      out.push({ nickname: '나', faction: av.faction, avatar: av.parts, ghost: false, me: true });
+      return out;
+    }
+    out.push({ nickname: L.nickname || '나', faction: av.faction, avatar: av.parts, ghost: false, me: true });
+    const seen = {};
+    seen[out[0].nickname] = true;
+    const online = Array.isArray(L.online) ? L.online : [];
+    for (let i = 0; i < online.length; i++) {
+      if (out.length >= E.SOCIAL.MAX_STAGE_AVATARS) break;
+      const u = online[i];
+      if (!u || seen[u.nickname]) continue;
+      seen[u.nickname] = true;
+      out.push({ nickname: u.nickname, faction: u.faction, avatar: u.avatar, ghost: false, me: false });
+    }
+    const ghosts = Array.isArray(L.ghosts) ? L.ghosts : [];
+    for (let i = 0; i < ghosts.length; i++) {
+      if (out.length >= E.SOCIAL.MAX_STAGE_AVATARS) break;
+      const g = ghosts[i];
+      if (!g || seen[g.nickname]) continue;
+      seen[g.nickname] = true;
+      out.push({ nickname: g.nickname, faction: g.faction, avatar: g.avatar, ghost: true, me: false });
+    }
+    return out;
+  }
+  function avatarHtml(e) {
+    const delay = -(((E.hashString(e.nickname || 'x') % 100) / 100) * 1.4 + 0.1).toFixed(2);
+    const cls = 'll-av' + (e.me ? ' me' : '') + (e.ghost ? ' ghost' : '');
+    const title = e.me ? (((Game.lobby && Game.lobby.mode === 'live' && Game.lobby.nickname) ? Game.lobby.nickname + ' · ' : '') + '내 캐릭터 꾸미기') : (e.nickname + (e.ghost ? ' · 잔상' : ''));
+    const nick = e.me ? '나' : e.nickname;
+    const svg = avatarSvg(e.avatar, e.faction, { delay: delay });
+    if (e.me) return '<button class="' + cls + '" type="button" id="llMyAvatar" data-nick="' + escHtml(e.nickname) + '" title="' + escHtml(title) + '" aria-label="내 캐릭터 꾸미기">' + svg + '<span class="ll-av-nick">' + escHtml(nick) + '</span></button>';
+    return '<div class="' + cls + '" data-nick="' + escHtml(e.nickname) + '" title="' + escHtml(title) + '">' + svg + '<span class="ll-av-nick">' + escHtml(nick) + '</span></div>';
+  }
+  function renderStageAvatars(force) {
+    const entries = currentLobbyEntries();
+    const sig = entries.map(function (e) { return e.nickname + ':' + e.faction + ':' + e.avatar.color + ':' + e.avatar.head + ':' + e.avatar.face + ':' + e.avatar.prop + ':' + (e.ghost ? 1 : 0) + ':' + (e.me ? 1 : 0); }).join('|');
+    if (!force && sig === Game.net.stageSig) return;
+    Game.net.stageSig = sig;
+    const inv = entries.filter(function (e) { return e.faction === 'investor'; });
+    const eng = entries.filter(function (e) { return e.faction !== 'investor'; });
+    $('#llSideInv').innerHTML = inv.map(avatarHtml).join('');
+    $('#llSideEng').innerHTML = eng.map(avatarHtml).join('');
+  }
+
+  /* ---------- board sparkline (decorative, deterministic — no price spoilers) ---------- */
+  function renderBoardSpark() {
+    const el = $('#llBoardSpark');
+    if (!el) return;
+    const today = E.kstDateStr(0);
+    const rng = E.mulberry32(E.hashString('cvf-lobby-board-' + today));
+    const n = 22, pts = [];
+    let v = 0.45;
+    for (let i = 0; i < n; i++) { v = Math.max(0.08, Math.min(0.92, v + (rng() - 0.47) * 0.26)); pts.push(v); }
+    const up = pts[n - 1] >= pts[0];
+    const stroke = up ? '#1E8E5A' : '#C93B42';
+    const coords = pts.map(function (p, i) { return (2 + i * (92 / (n - 1))).toFixed(1) + ',' + (3 + (1 - p) * 28).toFixed(1); }).join(' ');
+    el.innerHTML = '<line x1="0" y1="17" x2="96" y2="17" stroke="#252A34" stroke-width="1"/><polyline points="' + coords + '" fill="none" stroke="' + stroke + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+
+  /* ---------- lobby render (status · faction bar · vote · fever · feed) ---------- */
+  function renderLiveStrip() {
+    const el = $('#liveStrip'), txt = $('#lsText');
+    if (!el || !txt) return;
+    const live = !!(Game.lobby && Game.lobby.mode === 'live');
+    el.classList.toggle('is-live', live);
+    txt.textContent = E.liveStripText(Game.lobby, Date.now());
+  }
+  function updateFeverUi(now) {
+    const L = Game.lobby || {};
+    const wrap = $('#liveLobby');
+    if (!wrap) return;
+    const fever = E.isFeverActive(L, now);
+    wrap.classList.toggle('fever', fever);
+    if (fever) {
+      const remain = E.feverRemainSec(L, now);
+      $('#llGaugePct').textContent = '피버 ' + remain + '초';
+      $('#llGaugeNote').textContent = '피버 타임! 희귀 파츠 해금 기여 중 · ' + remain + '초';
+    }
+  }
+  function ensureLobbyTicker() {
+    if (Game.net.feverTimer) return;
+    Game.net.feverTimer = setInterval(function () {
+      const now = Date.now();
+      if (E.isFeverActive(Game.lobby, now)) { updateFeverUi(now); return; }
+      clearInterval(Game.net.feverTimer);
+      Game.net.feverTimer = null;
+      if (Game.lobby && Game.lobby.feverUntil) Game.lobby = E.lobbyEndFever(Game.lobby, now);
+      renderLobby(false);
+    }, 250);
+  }
+  function renderLobby(rebuildStage) {
+    const L = Game.lobby;
+    if (!L) return;
+    const now = Date.now();
+    const live = L.mode === 'live';
+    const wrap = $('#liveLobby');
+    if (!wrap) return;
+    wrap.classList.toggle('is-live', live);
+    wrap.classList.toggle('is-solo', !live);
+    const status = E.lobbyStatusInfo(L);
+    $('#llStatusMain').textContent = status.main;
+    $('#llStatusSub').textContent = live ? (status.framing === 'crowd' ? '실시간 ' + status.onlineCount + '명 접속 중' : '') : '이모트·수율 게이지 체험 가능';
+    const fb = E.lobbyFactionBar(L.factionCounts);
+    $('#llInvPct').textContent = fb.investorPct + '%';
+    $('#llEngPct').textContent = fb.engineerPct + '%';
+    $('#llFbarInv').style.width = fb.investorPct + '%';
+    $('#llFbarEng').style.width = fb.engineerPct + '%';
+    $('#llVoteLongNum').textContent = String((L.votes && L.votes.long) || 0);
+    $('#llVoteShortNum').textContent = String((L.votes && L.votes.short) || 0);
+    $('#llVoteLong').classList.toggle('active', L.myVote === 'long');
+    $('#llVoteShort').classList.toggle('active', L.myVote === 'short');
+    $('#llVoteNote').textContent = live ? '실시간 집계' : '로컬 투표';
+    const fever = E.isFeverActive(L, now);
+    wrap.classList.toggle('fever', fever);
+    const gauge = Math.max(0, Math.min(100, Math.floor(Number(L.yieldGauge) || 0)));
+    $('#llGaugeFill').style.width = gauge + '%';
+    if (fever) {
+      const remain = E.feverRemainSec(L, now);
+      $('#llGaugePct').textContent = '피버 ' + remain + '초';
+      $('#llGaugeNote').textContent = '피버 타임! 희귀 파츠 해금 기여 중 · ' + remain + '초';
+      ensureLobbyTicker();
+    } else {
+      $('#llGaugePct').textContent = gauge + '%';
+      $('#llGaugeNote').textContent = live ? '탭해서 채우기 · 100%에서 피버 10초' : '탭해서 채우기 · 100%에서 로컬 피버 10초';
+    }
+    const feedEl = $('#llFeedLine');
+    const latest = (L.recentFeed && L.recentFeed[0]) ? L.recentFeed[0] : null;
+    const feedTxt = latest ? E.feedLine(latest) : (live ? '아직 오늘 전광판에 뜬 거래가 없습니다' : '실시간 전광판 — 서버 연결 시 다른 참가자의 익절·청산이 흐릅니다');
+    if (feedEl && feedEl.textContent !== feedTxt) {
+      feedEl.textContent = feedTxt;
+      feedEl.classList.remove('new');
+      void feedEl.offsetWidth;
+      feedEl.classList.add('new');
+    }
+    const today = E.kstDateStr(0);
+    const sess = E.getSession(today);
+    const bc = $('#llBoardCode'), bh = $('#llBoardHeadline');
+    if (bc) bc.textContent = sess.codeName;
+    if (bh) bh.textContent = sess.headline;
+    renderStageAvatars(!!rebuildStage);
+    updateEmoteButtons(now);
+    renderLiveStrip();
+  }
+
+  /* ---------- emote bubbles & barrage ---------- */
+  function showEmoteBubble(nickname, kind) {
+    const em = E.lobbyEmoteByKind(kind);
+    if (!em) return;
+    const avs = $$('#llStage .ll-av');
+    let el = null;
+    for (let i = 0; i < avs.length; i++) { if (avs[i].dataset.nick === nickname) { el = avs[i]; break; } }
+    if (!el) return;
+    const old = el.querySelector('.ll-bubble');
+    if (old) old.parentNode.removeChild(old);
+    el.classList.remove('emoting');
+    void el.offsetWidth;
+    el.classList.add('emoting');
+    const b = document.createElement('span');
+    b.className = 'll-bubble ' + (em.tone || 'neutral');
+    b.textContent = em.text;
+    el.appendChild(b);
+    setTimeout(function () {
+      if (b.parentNode) b.parentNode.removeChild(b);
+    }, 1650);
+  }
+  function addBarrage(text, tone) {
+    const layer = $('#llBarrage');
+    if (!layer) return;
+    const item = document.createElement('span');
+    item.className = 'll-barrage-item ' + (tone || 'neutral');
+    const lanes = [4, 26, 48, 70];
+    item.style.top = lanes[Math.floor(Math.random() * lanes.length)] + 'px';
+    item.textContent = text;
+    layer.appendChild(item);
+    while (layer.children.length > 8) layer.removeChild(layer.firstChild);
+    setTimeout(function () { if (item.parentNode) item.parentNode.removeChild(item); }, 2000);
+  }
+  function updateEmoteButtons(now) {
+    const L = Game.lobby;
+    const cooling = !!L && (now - (Number(L.lastEmoteAt) || 0) < E.SOCIAL.EMOTE_COOLDOWN_MS);
+    $$('#llEmotes .ll-emote').forEach(function (b) {
+      b.classList.toggle('cooling', cooling);
+      b.setAttribute('aria-disabled', cooling ? 'true' : 'false');
+    });
+  }
+  function doEmote(kind) {
+    const em = E.lobbyEmoteByKind(kind);
+    if (!em || !Game.lobby) return;
+    const now = Date.now();
+    if (now - (Number(Game.lobby.lastEmoteAt) || 0) < E.SOCIAL.EMOTE_COOLDOWN_MS) return;
+    Game.lobby = Object.assign({}, Game.lobby, { lastEmoteAt: now });
+    Sound.init(); Sound.ui();
+    try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+    const live = Game.lobby.mode === 'live';
+    const myNick = (live && Game.lobby.nickname) ? Game.lobby.nickname : '나';
+    showEmoteBubble(myNick, kind);
+    addBarrage(myNick + ' · ' + em.label, em.tone);
+    if (live) lobbySend(E.buildEmoteMessage(kind));
+    updateEmoteButtons(now);
+    if (Game.net.emoteTimer) clearTimeout(Game.net.emoteTimer);
+    Game.net.emoteTimer = setTimeout(function () { Game.net.emoteTimer = null; updateEmoteButtons(Date.now()); }, E.SOCIAL.EMOTE_COOLDOWN_MS + 10);
+  }
+
+  /* ---------- vote & joint yield gauge ---------- */
+  function voteLobby(dir) {
+    if (dir !== 'long' && dir !== 'short' || !Game.lobby) return;
+    const now = Date.now();
+    if (now - (Number(Game.net.lastVoteAt) || 0) < E.SOCIAL.VOTE_COOLDOWN_MS) return;
+    Game.net.lastVoteAt = now;
+    Sound.init(); Sound.ui();
+    if (Game.lobby.mode === 'live') {
+      Game.lobby = Object.assign({}, Game.lobby, { myVote: dir });
+      lobbySend(E.buildVoteMessage(dir));
+    } else {
+      Game.lobby = E.soloCastVote(Game.lobby, dir);
+    }
+    renderLobby(false);
+  }
+  function tapYield() {
+    if (!Game.lobby) return;
+    const now = Date.now();
+    if (E.isFeverActive(Game.lobby, now)) { updateFeverUi(now); return; }
+    if (now - (Number(Game.lobby.lastTapAt) || 0) < E.SOCIAL.TAP_THROTTLE_MS) return;
+    Game.lobby = Object.assign({}, Game.lobby, { lastTapAt: now });
+    if (Game.lobby.mode === 'live') {
+      if (lobbySend(E.buildTapYieldMessage())) registerGaugeContribution(false);
+    } else {
+      const r = E.soloTapYield(Game.lobby, now);
+      Game.lobby = r.state;
+      if (r.contributed) registerGaugeContribution(false);
+      if (r.feverStarted) handleFeverStarted(r.state.feverUntil, '나', now);
+      renderLobby(false);
+    }
+  }
+  function registerGaugeContribution(isFever) {
+    const av = Game.save.avatar;
+    if (!av || !av.stats) return;
+    if (isFever) av.stats.feverCount = Math.max(0, Math.floor(Number(av.stats.feverCount) || 0)) + 1;
+    else av.stats.gaugeTotal = Math.max(0, Math.floor(Number(av.stats.gaugeTotal) || 0)) + E.SOCIAL.YIELD_PER_TAP;
+    persist();
+    checkAvatarUnlocks(true);
+  }
+  function handleFeverStarted(feverUntil, by, now) {
+    const net = Game.net;
+    if (!feverUntil || net.lastFeverFor === feverUntil) return;
+    net.lastFeverFor = feverUntil;
+    showToast('수율 게이지 피버! 10초간 팹이 풀가동됩니다' + ((by && by !== '나') ? ' (' + by + ')' : ''), 1800);
+    registerGaugeContribution(true);
+    ensureLobbyTicker();
+    updateFeverUi(now);
+  }
+
+  /* ---------- avatar unlocks ---------- */
+  function checkAvatarUnlocks(announce) {
+    const today = E.kstDateStr(0);
+    const stats = E.collectAvatarStats(Game.save, today);
+    const res = E.syncAvatarUnlocks(Game.save.avatar, stats);
+    Game.save.avatar = res.state;
+    if (res.newly.length) {
+      persist();
+      if (announce) {
+        const names = res.newly.map(function (id) { const p = findAvatarPart(id); return p ? p.name : id; }).join(', ');
+        showToast('새 파츠 해금 · ' + names, 2400);
+        Game.net.stageSig = '';
+      } else {
+        res.newly.forEach(function (id) { if (Game.pendingUnlocks.indexOf(id) === -1) Game.pendingUnlocks.push(id); });
+      }
+    }
+    return res.newly;
+  }
+  function announcePendingUnlocks() {
+    if (!Game.pendingUnlocks || !Game.pendingUnlocks.length) return;
+    const names = Game.pendingUnlocks.map(function (id) { const p = findAvatarPart(id); return p ? p.name : id; }).join(', ');
+    Game.pendingUnlocks = [];
+    showToast('새 파츠 해금 · ' + names, 2400);
+  }
+
+  /* ---------- avatar custom sheet ---------- */
+  function avatarSheetHtml() {
+    const today = E.kstDateStr(0);
+    const stats = E.collectAvatarStats(Game.save, today);
+    const av = E.normalizeAvatarState(Game.save.avatar, stats);
+    const fac = E.avatarFactionInfo(av.faction);
+    const rules = E.avatarUnlockRules(stats);
+    const live = Game.lobby && Game.lobby.mode === 'live';
+    const nick = live && Game.lobby.nickname ? Game.lobby.nickname : '나';
+    let html = '<div class="av-sheet">';
+    html += '<div class="av-preview"><div class="av-preview-svg">' + avatarSvg(av.parts, av.faction, { cls: 'av-preview-avatar' }) + '</div>' +
+      '<div class="av-preview-info"><div class="av-preview-name">' + escHtml(nick) + '</div>' +
+      '<div class="av-preview-meta">' + escHtml(fac.name) + ' · ' + (live ? '라이브 로비 접속 중' : '로컬 솔로 모드') + '<br>' + escHtml(fac.desc) + '</div></div></div>';
+    html += '<div class="av-stats">' +
+      '<span class="av-stat">연승 <b>' + stats.streakDays + '일</b></span>' +
+      '<span class="av-stat">주간 참여 <b>' + stats.weeklyPlayed + '/5</b></span>' +
+      '<span class="av-stat">피버 <b>' + stats.feverCount + '회</b></span>' +
+      '<span class="av-stat">게이지 기여 <b>' + stats.gaugeTotal + '</b></span></div>';
+    html += '<div class="av-section-label">진영 선택</div><div class="av-factions">' + E.AVATAR_FACTIONS.map(function (f) {
+      const on = f.id === av.faction;
+      return '<button class="av-faction' + (on ? ' active' : '') + '" type="button" data-av-faction="' + f.id + '" aria-pressed="' + (on ? 'true' : 'false') + '"><b>' + f.name + '</b><span>' + f.desc + '</span></button>';
+    }).join('') + '</div>';
+    E.AVATAR_SLOTS.forEach(function (sl) {
+      const cur = E.avatarPartById(sl.id, av.parts[sl.id]);
+      html += '<div class="av-slot"><div class="av-slot-head"><span class="av-slot-name">' + sl.name + '</span><span class="av-slot-cur">' + (cur ? cur.name : '') + '</span></div><div class="av-opts">';
+      E.avatarSlotOptions(sl.id).forEach(function (p) {
+        const available = E.isAvatarPartAvailable(sl.id, p.id, stats, av.unlocked);
+        const active = av.parts[sl.id] === p.id;
+        const rar = p.unlock ? '<span class="av-rar">' + p.rarityLabel + '</span>' : '';
+        const lock = available ? (active ? ICON('check', 10) : '') : ICON('lock', 10);
+        html += '<button class="av-opt' + (active ? ' active' : '') + (available ? '' : ' locked') + ' rarity-' + p.rarity + '" type="button" data-av-slot="' + sl.id + '" data-av-opt="' + p.id + '"' + (available ? '' : ' disabled') + ' aria-pressed="' + (active ? 'true' : 'false') + '" title="' + (available ? p.name : ('잠김 · ' + p.unlock.label)) + '">' + rar + '<span>' + p.name + '</span>' + lock + '</button>';
+      });
+      html += '</div></div>';
+    });
+    html += '<div class="av-section-label">희귀 파츠 해금 조건</div><div class="av-unlock-list">' + rules.map(function (r) {
+      return '<div class="av-unlock-row' + (r.unlocked ? ' done' : '') + '"><span><b>' + r.name + '</b> · ' + r.rarityLabel + ' · ' + r.label + '</span><span>' + (r.unlocked ? '해금됨' : Math.min(r.current, r.min) + '/' + r.min) + '</span></div>';
+    }).join('') + '</div>';
+    html += '<div class="sheet-note">연승 1일·3일, 주간 참여 3일·5일, 공동 게이지 피버 1회, 누적 기여 300으로 희귀 파츠가 자동 해금됩니다. 해금된 파츠는 이 기기에 저장됩니다.</div>';
+    html += '</div>';
+    return html;
+  }
+  function refreshAvatarSheet() {
+    const body = $('#sheetBody');
+    if (!body) return;
+    const sc = body.closest('.sheet');
+    const top = sc ? sc.scrollTop : 0;
+    body.innerHTML = avatarSheetHtml();
+    if (sc) sc.scrollTop = top;
+  }
+  function setAvatarFaction(id) {
+    if (!E.AVATAR_FACTIONS.some(function (f) { return f.id === id; })) return;
+    if (!Game.save.avatar || Game.save.avatar.faction === id) return;
+    Sound.init(); Sound.ui();
+    Game.save.avatar.faction = id;
+    persist();
+    afterAvatarChanged();
+  }
+  function setAvatarPart(slot, optId) {
+    if (!Game.save.avatar) return;
+    const stats = E.collectAvatarStats(Game.save, E.kstDateStr(0));
+    if (!E.isAvatarPartAvailable(slot, optId, stats, Game.save.avatar.unlocked)) return;
+    if (Game.save.avatar.parts[slot] === optId) return;
+    Sound.init(); Sound.ui();
+    Game.save.avatar.parts[slot] = optId;
+    persist();
+    afterAvatarChanged();
+  }
+  function afterAvatarChanged() {
+    const av = Game.save.avatar;
+    if (Game.lobby && Game.lobby.mode !== 'live') Game.lobby = E.soloSetFaction(Game.lobby, av.faction);
+    if (Game.lobby && Game.lobby.mode === 'live') lobbySend(E.buildJoinMessage(av, Game.save.clientId));
+    Game.net.stageSig = '';
+    renderLobby(true);
+    if (Game.sheetOpen && Game.sheetKind === 'avatar') refreshAvatarSheet();
+  }
+
+  /* ---------- WebSocket client with graceful fallback ---------- */
+  function lobbySend(msg) {
+    const net = Game.net;
+    if (!msg || net.connectionState !== 'live' || !net.ws || net.ws.readyState !== 1) return false;
+    try { net.ws.send(JSON.stringify(msg)); return true; } catch (e) { return false; }
+  }
+  function enterSoloLobby() {
+    const net = Game.net;
+    net.connectionState = 'solo';
+    net.ws = null;
+    net.gotInit = false;
+    const carry = (Game.lobby && Game.lobby.mode === 'solo') ? Game.lobby : null;
+    Game.lobby = E.soloLobbyState(Game.save.avatar, carry);
+    net.stageSig = '';
+    renderLobby(true);
+  }
+  function scheduleLobbyReconnect() {
+    const net = Game.net;
+    if (!net.endpoint || net.reconnectTimer) return;
+    const delay = net.reconnectDelay;
+    net.reconnectDelay = Math.min(30000, Math.max(2000, delay * 2));
+    net.reconnectTimer = setTimeout(function () {
+      net.reconnectTimer = null;
+      if (Game.net.connectionState === 'solo') attemptConnect();
+    }, delay);
+  }
+  function attemptConnect() {
+    const net = Game.net;
+    if (!net.endpoint || net.connectionState === 'live' || net.connectionState === 'connecting') return;
+    if (typeof WebSocket === 'undefined') { enterSoloLobby(); return; }
+    net.connectionState = 'connecting';
+    net.gotInit = false;
+    let ws = null;
+    try { ws = new WebSocket(net.endpoint); } catch (e) {
+      net.connectionState = 'solo';
+      enterSoloLobby();
+      scheduleLobbyReconnect();
+      return;
+    }
+    net.ws = ws;
+    net.connectTimer = setTimeout(function () {
+      if (net.ws !== ws || net.gotInit) return;
+      net.connectTimer = null;
+      net.ws = null;
+      try { ws.close(); } catch (e) {}
+      net.connectionState = 'solo';
+      enterSoloLobby();
+      scheduleLobbyReconnect();
+    }, net.timeoutMs);
+    ws.onopen = function () {
+      if (net.ws !== ws) return;
+      try { ws.send(JSON.stringify(E.buildJoinMessage(Game.save.avatar, Game.save.clientId))); } catch (e) {}
+    };
+    ws.onmessage = function (ev) {
+      if (net.ws !== ws) return;
+      let msg = null;
+      try { msg = JSON.parse(String(ev.data)); } catch (e) { return; }
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'init') {
+        net.gotInit = true;
+        if (net.connectTimer) { clearTimeout(net.connectTimer); net.connectTimer = null; }
+        net.connectionState = 'live';
+        net.reconnectDelay = 2000;
+        onLobbyMessage(msg, true);
+        return;
+      }
+      if (net.connectionState === 'live') onLobbyMessage(msg, false);
+    };
+    ws.onerror = function () { /* 조용한 폴백: 에러 팝업 없음. onclose/타임아웃에서 솔로 전환 */ };
+    ws.onclose = function () {
+      if (net.ws !== ws) return;
+      net.ws = null;
+      if (net.connectTimer) { clearTimeout(net.connectTimer); net.connectTimer = null; }
+      net.connectionState = 'solo';
+      net.gotInit = false;
+      enterSoloLobby();
+      if (net.endpoint) scheduleLobbyReconnect();
+    };
+  }
+  function initLobbyNet() {
+    const cfg = (window.CVF_CONFIG && typeof window.CVF_CONFIG === 'object') ? window.CVF_CONFIG : {};
+    const ep = typeof cfg.wsEndpoint === 'string' ? cfg.wsEndpoint.trim() : '';
+    const timeoutMs = Math.max(200, Math.min(15000, Number(cfg.wsTimeoutMs) || 3000));
+    Game.net.endpoint = ep;
+    Game.net.timeoutMs = timeoutMs;
+    if (!ep) { enterSoloLobby(); return; }  // 엔드포인트 미설정 → 네트워크 시도 없이 솔로
+    attemptConnect();
+  }
+  function onLobbyMessage(msg, isInit) {
+    const now = Date.now();
+    Game.lobby = E.reduceLobbyState(Game.lobby, msg, now);
+    const ev = E.lobbyEventOf(msg);
+    if (msg.type === 'emote' && ev && ev.kind === 'emote') {
+      if (!Game.lobby.nickname || ev.nickname !== Game.lobby.nickname) {
+        showEmoteBubble(ev.nickname, ev.emote.kind);
+        addBarrage(ev.nickname + ' · ' + ev.emote.label, ev.emote.tone);
+      }
+    }
+    if (msg.type === 'fever') handleFeverStarted(Number(msg.feverUntil) || 0, String(msg.by || ''), now);
+    renderLobby(msg.type === 'init' || msg.type === 'presence');
+  }
+
   /* ---------- navigation & input ---------- */
   function goLobby() {
     clearCoTimers();
@@ -5730,6 +6947,7 @@ button{font-family:inherit}
     FX.clear();
     refreshLobby();
     setScreen('lobby');
+    announcePendingUnlocks();
   }
 
   function selectLeverage(lev, silent) {
@@ -5765,6 +6983,38 @@ button{font-family:inherit}
 
   function bindEvents() {
     $('#soundBtn').addEventListener('click', toggleSound);
+
+    /* v4.0 라이브 팹 로비 — 이모트 · 수율 게이지 · 투표 · 아바타 커스텀 */
+    $('#llEmotes').addEventListener('click', function (e) {
+      const b = e.target && e.target.closest ? e.target.closest('.ll-emote[data-emote]') : null;
+      if (!b) return;
+      doEmote(b.dataset.emote);
+    });
+    const gaugeBtn = $('#llGaugeBtn');
+    let lastYieldPointer = 0;
+    const fireYield = function () { lastYieldPointer = Date.now(); tapYield(); };
+    gaugeBtn.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      e.preventDefault();
+      fireYield();
+    });
+    gaugeBtn.addEventListener('click', function () { if (Date.now() - lastYieldPointer < 350) return; fireYield(); });
+    $('#llVoteLong').addEventListener('click', function () { voteLobby('long'); });
+    $('#llVoteShort').addEventListener('click', function () { voteLobby('short'); });
+    $('#llCustomBtn').addEventListener('click', function () { Sound.init(); Sound.ui(); openSheet('avatar'); });
+    $('#llStage').addEventListener('click', function (e) {
+      const my = e.target && e.target.closest ? e.target.closest('#llMyAvatar') : null;
+      if (!my) return;
+      Sound.init(); Sound.ui();
+      openSheet('avatar');
+    });
+    $('#sheetBody').addEventListener('click', function (e) {
+      if (Game.sheetKind !== 'avatar') return;
+      const fb = e.target && e.target.closest ? e.target.closest('[data-av-faction]') : null;
+      if (fb) { setAvatarFaction(fb.dataset.avFaction); return; }
+      const opt = e.target && e.target.closest ? e.target.closest('.av-opt[data-av-slot]') : null;
+      if (opt && !opt.disabled) setAvatarPart(opt.dataset.avSlot, opt.dataset.avOpt);
+    });
 
     $$('.mode-pill').forEach(function (b) {
       b.addEventListener('click', function () { Sound.init(); Sound.ui(); Game.mode = b.dataset.mode === 'practice' ? 'practice' : 'official'; refreshLobby(); });
@@ -5884,10 +7134,12 @@ button{font-family:inherit}
   function init() {
     hydrateIcons(document);
     Sound.setEnabled(Game.soundOn);
+    Game.lobby = E.soloLobbyState(Game.save.avatar);
     bindEvents();
     refreshLobby();
     updateTopbar();
     setScreen('lobby');
+    initLobbyNet();
   }
   init();
 
@@ -5905,7 +7157,17 @@ button{font-family:inherit}
     openSheet: openSheet, closeSheet: closeSheet, toggleSound: toggleSound, selectLeverage: selectLeverage,
     goLobby: goLobby, settleRunEarly: settleRunEarly, tryEndRunHere: tryEndRunHere, renderRecords: renderRecords,
     seasonPanelHtml: seasonPanelHtml, sheetBodyHtml: sheetBodyHtml, relicRowHtml: relicRowHtml,
-    leveragesOfSession: leveragesOfSession
+    leveragesOfSession: leveragesOfSession,
+    /* v4.0 라이브 소셜 로비 hooks */
+    v4: {
+      openAvatarSheet: function () { openSheet('avatar'); },
+      doEmote: doEmote, tapYield: tapYield, voteLobby: voteLobby,
+      setAvatarPart: setAvatarPart, setAvatarFaction: setAvatarFaction,
+      attemptConnect: attemptConnect, initLobbyNet: initLobbyNet,
+      renderLobby: renderLobby, renderLiveStrip: renderLiveStrip, renderBoardSpark: renderBoardSpark,
+      avatarSvg: avatarSvg, avatarSheetHtml: avatarSheetHtml, checkAvatarUnlocks: checkAvatarUnlocks,
+      enterSoloLobby: enterSoloLobby
+    }
   };
 })();
 </script>
