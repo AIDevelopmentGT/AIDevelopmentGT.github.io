@@ -719,6 +719,218 @@ button{font-family:inherit}
 .pf-tile.collected.today .pf-name .pf-code{color:#D8EEE2}
 .pf-tile.lg .pf-name .pf-code{font-size:9px}
 .pf-tile.lg .pf-name .pf-ctx{font-size:8px}
+
+/* ============================================================
+   v3.1 additions — 토스식 주가창 · 컴팩트 요약 바 · 모달/바텀시트 · 주간 유물 · 도파민 임팩트
+   same refined terminal tokens: flat surfaces, 4~6px radius, no glow
+   ============================================================ */
+.lobby-badges{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.lobby-badges .lobby-market{margin-top:0}
+.lobby-vol{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--text);background:var(--panel2);border:1px solid var(--line2);border-radius:var(--radius-sm);padding:4px 8px;font-variant-numeric:tabular-nums;line-height:1.3}
+.lobby-vol .lv-dot{width:6px;height:6px;border-radius:1px;background:var(--muted);flex:0 0 auto}
+.lobby-vol.vol-ultra .lv-dot{background:var(--red)}
+.lobby-vol.vol-high .lv-dot{background:var(--bright)}
+.lobby-vol.vol-standard .lv-dot{background:var(--green)}
+.lobby-vol.vol-stable .lv-dot{background:var(--muted)}
+
+/* ---- compact summary bars (lobby) ---- */
+.summary-bars{display:flex;flex-direction:column;gap:6px}
+.summary-bar{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:var(--panel);border:1px solid var(--line2);border-radius:var(--radius);padding:9px 11px;color:var(--text);cursor:pointer;font-family:inherit;transition:border-color .12s, background .12s}
+.summary-bar:hover{border-color:var(--line-strong)}
+.summary-bar:active{transform:scale(.995)}
+.summary-bar .sb-icon{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:0 0 auto;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel2);color:var(--muted)}
+.summary-bar .sb-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.summary-bar .sb-row1{display:flex;align-items:baseline;gap:7px;min-width:0;flex-wrap:wrap}
+.summary-bar .sb-label{font-size:9.5px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.summary-bar .sb-row1 b{font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--bright);font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
+.summary-bar .sb-ret{font-size:13px;font-weight:800;font-family:var(--num);font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.summary-bar .sb-ret.pos{color:var(--green)}
+.summary-bar .sb-ret.neg{color:var(--red)}
+.summary-bar .sb-row2{font-size:10px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.summary-bar .sb-chevron{display:flex;color:var(--dim);flex:0 0 auto}
+.summary-bar .sb-relic-count{font-size:11px;font-weight:800;color:var(--bright);font-family:var(--num);font-variant-numeric:tabular-nums}
+.sb-relic-chips{display:inline-flex;gap:4px;flex-wrap:wrap;min-width:0}
+.sb-relic-chip{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:2px;border:1px solid var(--line2);background:var(--panel2);color:var(--muted);white-space:nowrap}
+.sb-relic-chip.rare{color:var(--text);border-color:var(--line-strong)}
+.sb-relic-chip.legendary{color:var(--bright);border-color:var(--bright);background:var(--surface)}
+.sb-relic-chip.common{color:var(--muted)}
+.weekend-badge{display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:var(--radius-sm);border:1px solid var(--green);background:var(--green-tint);color:#D8EEE2;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.weekend-badge::before{content:'';width:6px;height:6px;border-radius:1px;background:var(--green);flex:0 0 auto}
+.lobby-links{display:flex;gap:6px}
+.link-btn{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--panel3);color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;transition:border-color .12s,color .12s}
+.link-btn:hover{border-color:var(--line2);color:var(--text)}
+.link-btn .ic{color:var(--dim)}
+#officialPanel{display:flex;flex-direction:column;gap:8px}
+.portfolio-more{height:24px;padding:0 8px;border-radius:2px;border:1px solid var(--line2);background:var(--panel2);color:var(--muted);font-size:9.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.portfolio-more:hover{color:var(--text);border-color:var(--line-strong)}
+.portfolio-strip.compact .pf-tile{flex-direction:row;justify-content:center;gap:4px;padding:7px 2px}
+.portfolio-strip.compact .pf-icon{height:14px}
+.portfolio-strip.compact .pf-icon svg{width:13px;height:13px}
+.portfolio-strip.compact .pf-name{display:none}
+
+/* ---- premarket: vol profile + weekly relic pick ---- */
+.prem-vol{display:inline-flex;align-items:center;gap:6px;margin-top:5px;font-size:10.5px;font-weight:700;color:var(--text);background:var(--panel2);border:1px solid var(--line2);border-radius:var(--radius-sm);padding:3px 8px;font-variant-numeric:tabular-nums}
+.prem-vol.vol-ultra{color:#F0D9DB;border-color:var(--red-deep)}
+.prem-vol.vol-high{color:var(--bright);border-color:var(--line-strong)}
+.prem-vol.vol-standard{color:#D8EEE2;border-color:var(--green-deep)}
+.prem-vol.vol-stable{color:#C6CDD8}
+.relic-pick .section-note{white-space:normal;text-align:right}
+.relic-owned{display:flex;flex-wrap:wrap;gap:4px;min-height:0}
+.relic-owned:empty{display:none}
+.owned-relic-chip{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:3px 7px;border-radius:2px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font-family:inherit;cursor:default}
+.owned-relic-chip.rarity-common{color:var(--muted);border-color:var(--line)}
+.owned-relic-chip.rarity-legendary{border-color:var(--bright);color:var(--bright)}
+.owned-relic-chip.pick-target{cursor:pointer;border-style:dashed}
+.owned-relic-chip.pick-target.active{border-style:solid;border-color:var(--bright);background:var(--surface);color:var(--bright)}
+.relic-cards{display:flex;flex-direction:column;gap:5px}
+.relic-card{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:8px 9px;border-radius:var(--radius-sm);border:1px solid var(--line2);background:var(--panel);color:var(--text);cursor:pointer;font-family:inherit;transition:border-color .12s, background .12s}
+.relic-card:hover{border-color:var(--line-strong)}
+.relic-card .rc-ico{width:30px;height:30px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-sm);border:1px solid var(--line2);background:var(--panel2);color:var(--muted)}
+.relic-card.rarity-legendary .rc-ico{border-color:var(--bright);color:var(--bright)}
+.relic-card.rarity-rare .rc-ico{color:var(--text)}
+.relic-card .rc-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.relic-card .rc-1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.relic-card .rc-name{font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:var(--bright)}
+.relic-card .rc-rarity{font-size:8.5px;font-weight:700;letter-spacing:.05em;padding:1px 4px;border-radius:2px;border:1px solid var(--line2);color:var(--muted)}
+.relic-card.rarity-legendary .rc-rarity{border-color:var(--bright);color:var(--bright)}
+.relic-card .rc-spec{font-size:8.5px;font-weight:700;color:var(--dim)}
+.relic-card .rc-effect{font-size:10.5px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.relic-card .rc-pick-mark{font-size:9px;font-weight:700;color:var(--bg);background:var(--bright);padding:2px 5px;border-radius:2px;flex:0 0 auto;visibility:hidden}
+.relic-card.active{border-color:var(--bright);background:var(--surface)}
+.relic-card.active .rc-pick-mark{visibility:visible}
+.relic-card.dimmed{opacity:.45}
+.relic-keep-row{display:flex}
+.relic-keep-btn{flex:1 1 auto;height:32px;border-radius:var(--radius-sm);border:1px dashed var(--line2);background:var(--panel3);color:var(--muted);font-size:10.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.relic-keep-btn.active{border-style:solid;border-color:var(--bright);color:var(--bright);background:var(--surface)}
+
+/* ---- Toss-style quote window (regular session) ---- */
+.game-grid{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px}
+.game-side{display:flex;flex-direction:column;gap:6px;min-height:0}
+.quote-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:1px 2px 0}
+.quote-head .hud-theme{font-size:16px;max-width:220px;margin-top:2px}
+.quote-head .hud-timer{text-align:right}
+.qh-vol{font-size:9.5px;font-weight:700;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.progress-bar{height:3px;width:100%;background:var(--surface);border-radius:1px;overflow:hidden}
+.progress-bar i{display:block;height:100%;width:100%;background:var(--bright);transition:width .06s linear}
+.progress-bar i.warn{background:var(--muted)}
+.progress-bar i.danger{background:var(--red)}
+.quote-main{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;background:var(--panel);border:1px solid var(--line2);border-left:3px solid var(--line-strong);border-radius:var(--radius);padding:8px 12px 9px;position:relative;overflow:hidden}
+.quote-main.pos{border-left-color:var(--green)}
+.quote-main.neg{border-left-color:var(--red)}
+.quote-main.danger{animation:dangerBlink .34s steps(1,end) infinite alternate}
+.qm-left{min-width:0;display:flex;flex-direction:column;gap:0}
+.qm-label{font-size:10px;font-weight:700;letter-spacing:.03em;color:var(--muted)}
+.qm-value{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.035em;line-height:1.04;color:var(--bright);font-family:var(--num);transform-origin:left center;will-change:transform}
+.quote-main.pos .qm-value{color:var(--green)}
+.quote-main.neg .qm-value{color:var(--red)}
+.qm-sub{font-size:10px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
+.qm-right{flex:0 0 auto;text-align:right;display:flex;flex-direction:column;gap:0;padding-bottom:2px}
+.qm-quote-label{font-size:9px;font-weight:700;color:var(--dim);letter-spacing:.06em}
+.qm-quote-val{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--bright);font-family:var(--num)}
+.qm-quote-val.up{color:var(--green)}
+.qm-quote-val.down{color:var(--red)}
+.qm-quote-sub{font-size:9px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.alarm-history{position:static;display:flex;gap:5px;align-items:center;flex-wrap:wrap;min-height:20px;pointer-events:none;top:auto;left:auto}
+.alarm-history .ah-slot{font-size:9.5px}
+.game-side .thermo{padding:5px 10px 8px}
+.game-side .run-strip{min-height:20px}
+
+@media (min-width:900px){
+  .game-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:18px;row-gap:0;height:100%;min-height:0}
+  .game-grid .chart-wrap{grid-column:1;grid-row:1;min-height:0;height:100%}
+  .game-grid .game-side{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:9px;min-height:0;overflow-y:auto}
+  .quote-head .hud-theme{font-size:18px;max-width:270px}
+  .qm-value{font-size:46px}
+  .qm-quote-val{font-size:20px}
+  .game-side .desk-panel{display:flex;flex-direction:column;gap:8px;min-height:0}
+  .game-side .desk-panel .dp-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:9px 12px;min-height:0}
+  .game-side .desk-panel .dp-title{font-size:9px;font-weight:700;letter-spacing:.15em;color:var(--dim);margin-bottom:6px}
+  .game-side .desk-panel .dp-build{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;color:var(--muted);line-height:1.45}
+  .game-side .desk-panel .dp-build .dp-perk{display:flex;align-items:center;gap:6px;color:var(--text);font-weight:700}
+  .game-side .desk-panel .dp-build .dp-perk .ic{color:var(--bright)}
+  .game-side .desk-panel .dp-note{color:var(--dim);font-size:10px}
+  .game-side .desk-panel .dp-keys{display:flex;flex-direction:column;gap:5px;font-size:10.5px;font-weight:600;color:var(--muted)}
+  .game-side .desk-panel .dp-keys > div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .game-side .desk-panel .dp-keys span{margin-left:4px}
+  .game-side .action-zone{margin-top:auto}
+  .game-side .action-btn{height:66px;font-size:22px}
+}
+
+/* ---- floating alarm banner at chart top (not covering the chart center) ---- */
+.alarm-layer{align-items:flex-start;justify-content:center;padding-top:10px}
+.alarm-banner{display:flex;flex-direction:row;align-items:center;gap:8px;max-width:calc(100% - 20px);animation:alarmFloat 1.7s cubic-bezier(.16,1,.3,1) forwards}
+.alarm-banner .ab-pill{display:flex;align-items:center;gap:8px;padding:8px 15px;border-radius:var(--radius);font-size:20px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;border:1px solid transparent}
+.alarm-banner .ab-sub{font-size:10.5px;font-weight:700;color:var(--text);background:var(--panel3);padding:4px 9px;border-radius:2px;border:1px solid var(--line2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alarm-banner .ab-pill .led{width:7px;height:7px}
+@keyframes alarmFloat{0%{opacity:0;transform:translateY(-14px) scale(.94)}10%{opacity:1;transform:translateY(0) scale(1.03)}18%{transform:scale(.99)}26%{transform:scale(1.01)}34%{transform:scale(1)}74%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-10px) scale(.97)}}
+@media (max-width:420px){
+  .alarm-banner{flex-direction:column;gap:3px}
+  .alarm-banner .ab-pill{font-size:19px;padding:7px 13px}
+  .alarm-banner .ab-sub{max-width:100%}
+}
+@media (min-width:900px){ .alarm-banner .ab-pill{font-size:24px;padding:9px 18px} }
+
+/* ---- dopamine impact popup: PERFECT EXIT / NEAR MISS ---- */
+.impact-overlay{position:absolute;inset:0;z-index:62;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;background:rgba(11,13,16,.42)}
+.impact-overlay.show{animation:impactFade 1.2s ease-out forwards}
+.impact-box{display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 18px 13px;border-radius:var(--radius);background:var(--bg);border:2px solid var(--bright);transform:scale(.9);opacity:0;box-sizing:border-box;max-width:calc(100% - 16px)}
+.impact-overlay.show .impact-box{animation:impactPop 1.2s cubic-bezier(.16,1,.3,1) forwards}
+.impact-tag{font-size:12px;font-weight:800;letter-spacing:.22em;padding:3px 10px;border-radius:2px;background:var(--bright);color:var(--bg)}
+.impact-title{font-size:32px;font-weight:800;letter-spacing:-.03em;color:var(--bright);line-height:1.1;white-space:nowrap}
+.impact-sub{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;text-align:center;line-height:1.45;max-width:290px;white-space:normal}
+.impact-overlay.perfect .impact-box{border-color:var(--green);background:var(--green-tint)}
+.impact-overlay.perfect .impact-tag{background:var(--green);color:var(--bright)}
+.impact-overlay.perfect .impact-title{color:#D8EEE2}
+.impact-overlay.nearmiss .impact-box{border-color:var(--bright);background:var(--panel2)}
+.impact-overlay.nearmiss .impact-tag{background:var(--bright);color:var(--bg)}
+.impact-overlay.nearmiss .impact-title{color:var(--bright)}
+.impact-overlay.liquidated .impact-box{border-color:var(--red);background:var(--red-tint)}
+.impact-overlay.liquidated .impact-tag{background:var(--red);color:var(--bright)}
+.impact-overlay.liquidated .impact-title{color:#F0D9DB}
+@keyframes impactFade{0%{opacity:0}8%{opacity:1}78%{opacity:1}100%{opacity:0}}
+@keyframes impactPop{0%{opacity:0;transform:scale(.78)}14%{opacity:1;transform:scale(1.08)}24%{transform:scale(.98)}32%{transform:scale(1.02)}40%{transform:scale(1)}82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.96)}}
+@media (prefers-reduced-motion: reduce){ .impact-overlay.show, .impact-overlay.show .impact-box{animation:none;opacity:1} }
+
+/* ---- generic modal / bottom sheet ---- */
+.sheet-body{display:flex;flex-direction:column;gap:0}
+@media (min-width:900px){
+  .sheet-backdrop{align-items:center;padding:24px}
+  .sheet{border-radius:var(--radius);border-bottom:1px solid var(--line2);max-height:86%;max-width:600px;padding:16px 20px 20px}
+  .sheet-handle{display:none}
+}
+
+/* weekly relic detail list (sheets) */
+.relic-list{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.relic-row{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--panel3)}
+.relic-row .rr-ico{width:32px;height:32px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-sm);border:1px solid var(--line2);background:var(--panel2);color:var(--muted)}
+.relic-row.rarity-legendary{border-color:var(--bright)}
+.relic-row.rarity-legendary .rr-ico{border-color:var(--bright);color:var(--bright)}
+.relic-row .rr-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.relic-row .rr-name-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.relic-row .rr-name{font-size:12.5px;font-weight:800;color:var(--bright)}
+.relic-row .rr-tag{font-size:8.5px;font-weight:700;padding:1px 5px;border-radius:2px;border:1px solid var(--line2);color:var(--muted)}
+.relic-row .rr-effect{font-size:11px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.relic-row .rr-desc{font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.45}
+.relic-empty{padding:12px;border:1px dashed var(--line2);border-radius:var(--radius-sm);text-align:center;font-size:11px;font-weight:600;color:var(--muted)}
+.sheet-rules{display:flex;flex-direction:column;gap:6px}
+.rule-item{display:flex;gap:9px;padding:9px 10px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--panel3)}
+.rule-num{flex:0 0 auto;width:20px;height:20px;border-radius:2px;border:1px solid var(--line2);background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:var(--text);font-family:var(--num)}
+.rule-body{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.5}
+.rule-body b{color:var(--text);font-weight:700}
+.sheet-note{font-size:10px;font-weight:600;color:var(--dim);line-height:1.5;margin-top:8px;text-align:center}
+
+/* v3.1 game screen: 모바일 = 주가창 상단 → 차트 주연 → 하단 게이지/버튼 */
+.game-top{display:flex;flex-direction:column;gap:6px;min-height:0}
+.game-top .run-strip{flex-wrap:wrap;overflow:visible;max-height:none;row-gap:4px}
+.game-bottom{display:flex;flex-direction:column;gap:6px;min-height:0}
+@media (min-width:900px){
+  .game-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto 1fr;column-gap:18px;row-gap:9px;height:100%;min-height:0}
+  .game-grid .chart-wrap{grid-column:1;grid-row:1 / span 2;min-height:0;height:100%}
+  .game-grid .game-top{grid-column:2;grid-row:1}
+  .game-grid .game-bottom{grid-column:2;grid-row:2;gap:8px}
+  .game-top .quote-head .hud-theme{font-size:18px;max-width:260px}
+  .game-top .qm-value{font-size:46px}
+}
 </style>
 </head>
 <body>
@@ -739,13 +951,16 @@ button{font-family:inherit}
 
   <div id="stage">
 
-    <!-- ===== LOBBY (v3: 공식 1판 / 무제한 연습 · 주간 시즌 프레임) ===== -->
+    <!-- ===== LOBBY (v3.1: 컴팩트 요약 바 + 모달/바텀시트 · 토스식 주가창) ===== -->
     <section id="screen-lobby" class="screen active">
       <div class="lobby-wrap">
         <div class="hero-card">
           <div class="hero-kicker"><span class="live-dot"></span><span id="lobbyKicker">오늘의 공식 1판 · 2026-12-20 (일) KST</span></div>
           <h1 class="theme-title" id="lobbyTheme">FAB-A · 메모리 선두권</h1>
-          <div class="lobby-market" id="lobbyMarket">주말 스페셜 매치 (주간 시즌 집계 제외)</div>
+          <div class="lobby-badges">
+            <div class="lobby-market" id="lobbyMarket">주말 스페셜 매치 (주간 시즌 집계 제외)</div>
+            <div class="lobby-vol" id="lobbyVolProfile"><span class="lv-dot"></span><span id="lobbyVolText">고변동 업종 · 레버리지 3x / 8x / 15x</span></div>
+          </div>
           <p class="theme-hook" id="lobbyHeadline">HBM 완판 선언, 그런데 주가는 하락 중</p>
           <p class="lobby-hook" id="lobbyHook">프리장 판단 20초 + 정규장 15초 + 장마감 — 총 45초 단판.</p>
           <p class="lobby-disclaimer" id="lobbyDisclaimer">가상 시뮬레이션 수치 · 투자 권유 아님</p>
@@ -757,7 +972,30 @@ button{font-family:inherit}
           </div>
           <div id="officialPanel">
             <button id="startBtn" class="cta" type="button"><span data-ic="play" data-size="22"></span><span id="startText">오늘의 공식 1판 시작</span></button>
-            <div class="season-panel" id="lobbySeason"></div>
+            <div class="summary-bars">
+              <button id="lobbySeasonBar" class="summary-bar season-bar" type="button" aria-label="주간 시즌 상세 보기">
+                <span class="sb-icon"><span data-ic="trophy" data-size="14"></span></span>
+                <span class="sb-body">
+                  <span class="sb-row1"><span class="sb-label">주간 시즌</span><b id="sbCapital">1,000,000원</b><span id="sbReturn" class="sb-ret">+0.00%</span></span>
+                  <span class="sb-row2" id="sbMeta">참여 0/5일 · 연승 0일 · 다음 판 ×1.0</span>
+                </span>
+                <span class="sb-chevron" data-ic="arrowRight" data-size="14"></span>
+              </button>
+              <div class="weekend-badge" id="lobbyWeekendBadge" hidden></div>
+              <button id="lobbyRelicBar" class="summary-bar relic-bar" type="button" aria-label="주간 유물 상세 보기">
+                <span class="sb-icon"><span data-ic="gem" data-size="14"></span></span>
+                <span class="sb-body">
+                  <span class="sb-row1"><span class="sb-label">주간 유물</span><span class="sb-relic-count" id="sbRelicCount">0/3</span><span class="sb-relic-chips" id="sbRelicChips"></span></span>
+                  <span class="sb-row2" id="sbRelicNote">오늘 프리장에서 3택 1</span>
+                </span>
+                <span class="sb-chevron" data-ic="arrowRight" data-size="14"></span>
+              </button>
+            </div>
+            <div class="lobby-links">
+              <button class="link-btn" type="button" data-sheet="rules"><span data-ic="flag" data-size="13"></span>게임 규칙</button>
+              <button class="link-btn" type="button" data-sheet="relics"><span data-ic="gem" data-size="13"></span>유물 안내</button>
+              <button class="link-btn" type="button" data-sheet="portfolio"><span data-ic="box" data-size="13"></span>7일 도감</button>
+            </div>
           </div>
           <div id="practicePanel" hidden>
             <section class="lev-section">
@@ -784,9 +1022,9 @@ button{font-family:inherit}
             <button id="practiceStartBtn" class="cta" type="button"><span data-ic="play" data-size="22"></span><span>연습 런 시작</span></button>
           </div>
         </div>
-        <div class="portfolio-block">
-          <div class="portfolio-head"><span class="portfolio-title"><span data-ic="box"></span>7-DAY PORTFOLIO · 요일별 코드네임 도감</span></div>
-          <div class="portfolio-strip" id="lobbyPortfolio"></div>
+        <div class="portfolio-block compact">
+          <div class="portfolio-head"><span class="portfolio-title"><span data-ic="box"></span>7-DAY PORTFOLIO · 요일별 코드네임 도감</span><button class="portfolio-more" id="lobbyMorePortfolio" type="button">전체 보기</button></div>
+          <div class="portfolio-strip compact" id="lobbyPortfolio"></div>
           <div class="portfolio-caption" id="lobbyPortfolioCaption"></div>
         </div>
       </div>
@@ -800,6 +1038,7 @@ button{font-family:inherit}
             <div class="prem-kicker"><span class="live-dot"></span>1단계 · 프리장 — 생각하는 구간</div>
             <h2 class="prem-code" id="premCode">FAB-A · 메모리 선두권</h2>
             <div class="prem-date" id="premMeta">2026-12-20 (일) KST · 주말 스페셜 매치 (주간 시즌 집계 제외)</div>
+            <div class="prem-vol" id="premVolProfile"></div>
           </div>
           <div class="prem-timer">
             <div class="prem-timer-num"><span id="premTimer">20</span><span class="prem-timer-unit">s</span></div>
@@ -826,6 +1065,14 @@ button{font-family:inherit}
           </div>
         </div>
         <div class="prem-right">
+          <div class="prem-section relic-pick" id="premRelicSection">
+            <div class="section-head"><span class="section-label" id="premRelicTitle">주간 유물 3택 1</span><span class="section-note" id="premRelicNote">최대 3개 누적</span></div>
+            <div class="relic-owned" id="premRelicOwned"></div>
+            <div class="relic-cards" id="premRelicCards"></div>
+            <div class="relic-keep-row" id="premRelicKeepRow" hidden>
+              <button class="relic-keep-btn" id="relicKeepBtn" type="button">유지 (오늘은 교체 안 함)</button>
+            </div>
+          </div>
           <div class="prem-section">
             <div class="section-head"><span class="section-label">방향 선택</span><span class="section-note">정규장 15초는 이 방향으로 승부</span></div>
             <div class="dir-grid">
@@ -843,17 +1090,7 @@ button{font-family:inherit}
           </div>
           <div class="prem-section">
             <div class="section-head"><span class="section-label">확신도 (= 레버리지)</span><span class="section-note">확신이 클수록 청산 문턱이 가까움</span></div>
-            <div class="lev-grid" id="premLevGrid">
-              <button class="lev-card" data-lev="3" type="button" aria-pressed="false">
-                <span class="lev-mult">3x</span><span class="lev-name">신중</span><span class="lev-liq">청산 -33.3%</span>
-              </button>
-              <button class="lev-card active" data-lev="10" type="button" aria-pressed="true">
-                <span class="lev-mult">10x</span><span class="lev-name">표준</span><span class="lev-liq">청산 -10%</span>
-              </button>
-              <button class="lev-card" data-lev="25" type="button" aria-pressed="false">
-                <span class="lev-mult">25x</span><span class="lev-name">강한 확신</span><span class="lev-liq">청산 -4%</span>
-              </button>
-            </div>
+            <div class="lev-grid" id="premLevGrid"></div>
           </div>
           <button id="premConfirm" class="cta prem-confirm" type="button"><span data-ic="play" data-size="20"></span><span id="premConfirmText">프리장 확정 → 정규장 시작</span></button>
           <div class="prem-note" id="premNote"></div>
@@ -861,69 +1098,74 @@ button{font-family:inherit}
       </div>
     </section>
 
-    <!-- ===== 2단계 · 정규장 (15초 · 단일 버튼) / 연습 모드 라운드 ===== -->
+    <!-- ===== 2단계 · 정규장 (v3.1 토스식 주가창 · 15초 · 단일 버튼) / 연습 모드 라운드 ===== -->
     <section id="screen-game" class="screen">
       <div class="game-grid">
-        <div class="game-hud">
-          <div class="hud-left">
-            <div class="hud-kicker" id="gKicker">2단계 · 정규장 · 롱 10x</div>
-            <div class="hud-theme" id="gTheme">FAB-A · 메모리 선두권</div>
+        <div class="game-top">
+          <div class="quote-head">
+            <div class="hud-left">
+              <div class="hud-kicker" id="gKicker">2단계 · 정규장 · 롱 10x</div>
+              <div class="hud-theme" id="gTheme">FAB-A · 메모리 선두권</div>
+            </div>
+            <div class="hud-timer">
+              <div class="timer-digits"><span id="gTimer">15.0</span><span class="timer-unit">s</span></div>
+              <div class="qh-vol" id="gVolProfile"></div>
+            </div>
           </div>
-          <div class="hud-timer">
-            <div class="timer-digits"><span id="gTimer">15.0</span><span class="timer-unit">s</span></div>
-            <div class="timer-bar"><i id="gTimerFill"></i></div>
+          <div class="progress-bar"><i id="gTimerFill"></i></div>
+          <div class="quote-main" id="pnlBadge">
+            <div class="qm-left">
+              <div class="qm-label" id="pnlTop">관망 중</div>
+              <div class="qm-value" id="pnlValue">0.0%</div>
+              <div class="qm-sub" id="pnlSub">버튼을 누르면 포지션 진입</div>
+            </div>
+            <div class="qm-right">
+              <div class="qm-quote-label">기초자산</div>
+              <div class="qm-quote-val" id="quotePct">+0.00%</div>
+              <div class="qm-quote-sub" id="quoteLev">10x · 청산 -10.0%</div>
+            </div>
           </div>
-        </div>
-        <div class="run-strip" id="runStrip"></div>
-        <div class="pnl-strip">
-          <div class="pnl-badge" id="pnlBadge">
-            <div class="pnl-top" id="pnlTop">관망 중</div>
-            <div class="pnl-main" id="pnlValue">0.0%</div>
-            <div class="pnl-sub" id="pnlSub">버튼을 누르면 포지션 진입</div>
-          </div>
-          <div class="quote-box">
-            <div class="quote-label">기초자산</div>
-            <div class="quote-val" id="quotePct">+0.00%</div>
-            <div class="quote-sub" id="quoteLev">10x · 청산 -10.0%</div>
-          </div>
-        </div>
-        <div class="thermo" id="thermo">
-          <div class="thermo-labels"><span class="t-left">청산 -100%</span><span class="t-right" id="thermoMax">이론 최고 +0%</span></div>
-          <div class="thermo-track">
-            <div class="thermo-danger-zone" id="thermoDanger"></div>
-            <div class="thermo-zero" id="thermoZero"></div>
-            <div class="thermo-fill" id="thermoFill"></div>
-            <div class="thermo-marker" id="thermoMarker"></div>
-          </div>
+          <div class="run-strip" id="runStrip"></div>
         </div>
         <div class="chart-wrap" id="chartWrap">
           <canvas id="chart" role="img" aria-label="15초 가격 차트 — 장중 속보 2회가 추세를 바꿉니다"></canvas>
-          <div class="alarm-history" id="alarmHistory"><span class="ah-slot" id="ah0"><i class="led"></i>1차</span><span class="ah-slot" id="ah1"><i class="led"></i>2차</span></div>
           <div class="alarm-layer" id="alarmLayer"></div>
           <div class="flash-layer" id="flashLayer"></div>
           <div class="countdown" id="countdown"></div>
           <div class="pause-overlay" id="pauseOverlay"><span data-ic="pause" data-size="34"></span><span>탭으로 돌아오면 이어서 진행돼요</span></div>
         </div>
-        <div class="desk-panel" id="deskPanel">
-          <div class="dp-card">
-            <div class="dp-title">RUN LOADOUT</div>
-            <div class="dp-build" id="deskBuild"></div>
-          </div>
-          <div class="dp-card">
-            <div class="dp-title">KEYBOARD</div>
-            <div class="dp-keys">
-              <div><kbd>SPACE</kbd><kbd>ENTER</kbd><span>포지션 진입 / 익절 확정</span></div>
-              <div><kbd>UP</kbd><kbd>DOWN</kbd><span>프리장 방향 · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 확신도</span></div>
-              <div><kbd>M</kbd><span>사운드 켜기 / 끄기</span></div>
-              <div><kbd>R</kbd><span>연습 결과에서 빠른 재도전</span></div>
+        <div class="game-bottom game-side">
+          <div class="alarm-history" id="alarmHistory"><span class="ah-slot" id="ah0"><i class="led"></i>1차</span><span class="ah-slot" id="ah1"><i class="led"></i>2차</span></div>
+          <div class="thermo" id="thermo">
+            <div class="thermo-labels"><span class="t-left">청산 -100%</span><span class="t-right" id="thermoMax">이론 최고 +0%</span></div>
+            <div class="thermo-track">
+              <div class="thermo-danger-zone" id="thermoDanger"></div>
+              <div class="thermo-zero" id="thermoZero"></div>
+              <div class="thermo-fill" id="thermoFill"></div>
+              <div class="thermo-marker" id="thermoMarker"></div>
             </div>
           </div>
-        </div>
-        <div class="action-zone">
-          <div class="action-hint" id="actionHint">잠시 후 시작합니다</div>
-          <button class="action-btn buy" id="actionBtn" type="button">
-            <span class="ab-ico" id="actionIcon"></span><span class="ab-text" id="actionText">포지션 진입</span><span class="ab-key">SPACE</span>
-          </button>
+          <div class="desk-panel" id="deskPanel">
+            <div class="dp-card">
+              <div class="dp-title">RUN LOADOUT</div>
+              <div class="dp-build" id="deskBuild"></div>
+            </div>
+            <div class="dp-card">
+              <div class="dp-title">KEYBOARD</div>
+              <div class="dp-keys">
+                <div><kbd>SPACE</kbd><kbd>ENTER</kbd><span>포지션 진입 / 익절 확정</span></div>
+                <div><kbd>UP</kbd><kbd>DOWN</kbd><span>프리장 방향 · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 확신도</span></div>
+                <div><kbd>M</kbd><span>사운드 켜기 / 끄기</span></div>
+                <div><kbd>R</kbd><span>연습 결과에서 빠른 재도전</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="action-zone">
+            <div class="action-hint" id="actionHint">잠시 후 시작합니다</div>
+            <button class="action-btn buy" id="actionBtn" type="button">
+              <span class="ab-ico" id="actionIcon"></span><span class="ab-text" id="actionText">포지션 진입</span><span class="ab-key">SPACE</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -1069,24 +1311,24 @@ button{font-family:inherit}
   </div>
   <div id="floatLayer" class="float-layer"></div>
 
-  <div id="portfolioSheet" class="sheet-backdrop" hidden>
-    <div class="sheet" role="dialog" aria-modal="true" aria-label="요일별 코드네임 도감">
+  <!-- v3.1 도파민 임팩트 팝업: 퍼펙트 익절 / 니어미스 회피 -->
+  <div id="impactOverlay" class="impact-overlay" aria-hidden="true">
+    <div class="impact-box" id="impactBox">
+      <div class="impact-tag" id="impactTag">PERFECT EXIT</div>
+      <div class="impact-title" id="impactTitle">퍼펙트 익절!</div>
+      <div class="impact-sub" id="impactSub"></div>
+    </div>
+  </div>
+
+  <!-- v3.1 공통 모달 / 바텀시트 (모바일=바텀시트, 데스크톱=센터 모달) -->
+  <div id="sheetRoot" class="sheet-backdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
-        <div><div class="sheet-kicker">7-DAY PORTFOLIO</div><h3 class="sheet-title">요일별 코드네임 도감</h3></div>
+        <div><div class="sheet-kicker" id="sheetKicker">7-DAY PORTFOLIO</div><h3 class="sheet-title" id="sheetTitle">요일별 코드네임 도감</h3></div>
         <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기"><span data-ic="x" data-size="15"></span></button>
       </div>
-      <div class="sheet-sub">매일 <b>오늘의 공식 1판</b>을 완료하면 그 요일의 코드네임이 도감에 수집돼요. 월~일 7개를 모두 모으면 <b>주간 풀콜렉션</b> 달성.</div>
-      <div class="sheet-strip portfolio-strip" id="sheetStrip"></div>
-      <div class="sheet-stats" id="sheetStats"></div>
-      <div class="sheet-day-grid" id="sheetDayGrid"></div>
-      <div class="rec-section-label"><span data-ic="trophy" data-size="12"></span>주간 시즌 · 월~금 누적</div>
-      <div class="season-panel" id="sheetSeason"></div>
-      <div class="rec-section-label"><span data-ic="trophy" data-size="12"></span>내 누적 기록 · 공식 1판 기준</div>
-      <div class="rec-grid" id="sheetRecords"></div>
-      <div class="rec-total" id="sheetRecordsTotal"></div>
-      <div class="rec-note" id="sheetRecordsNote">이 기기·브라우저에만 저장되며, 기기를 바꾸면 초기화됩니다.</div>
-      <div class="sheet-tip" id="sheetTip"></div>
+      <div class="sheet-body" id="sheetBody"></div>
     </div>
   </div>
 
@@ -1103,7 +1345,7 @@ button{font-family:inherit}
 
   /* ---------- 1. Config & brand ---------- */
   const CFG = Object.freeze({
-    VERSION: '3.0.0',
+    VERSION: '3.1.0',
     TICKS: 300,
     TICK_MS: 50,
     DURATION_MS: 15000,
@@ -1144,6 +1386,25 @@ button{font-family:inherit}
     SEASON_START_CAPITAL: 1000000,
     STREAK_STEP: 0.1,
     STREAK_CAP: 5,
+    /* ---- v3.1 밸런스 (표준 종목 beta=1 · 10x 중간 단계 기준 1,000시드 몬테카를로) ----
+       10x 기본 승률 ~48% · 청산율 ~25% 목표로 튜닝: VOL_TARGET/AMP 로 아키타입 골격을 키우고
+       WHIP_AMP 사인 휩쏘가 종가·알람 경계를 건드리지 않으면서 -10% 청산 위협을 만든다. */
+    VOL_TARGET: 1.35,
+    VOL_AMP: 1.12,
+    WHIP_AMP: 5.0,
+    WHIP_CYCLES: Object.freeze([2, 3]),
+    WHIP_RANGE_DAMP: 0.08,
+    WHIP_RAMP_TICKS: 24,
+    /* ---- v3.1 도파민 장치 ---- */
+    PERFECT_EXIT_RATIO: 0.9,
+    PERFECT_EXIT_MULT: 1.25,
+    SNIPER_EXIT_MULT: 1.75,
+    NEAR_MISS_PNL: -85,
+    NEAR_MISS_BONUS_PCT: 15,
+    SHIELD_FLOOR_PCT: -99,
+    /* ---- v3.1 주간 누적 유물 ---- */
+    WEEKLY_RELIC_CAP: 3,
+    CATCHUP_MAX: 2,
     STAGES: Object.freeze([
       Object.freeze({ index: 0, key: 'seed', name: '시드', label: '1라운드 · 시드', short: 'R1', scale: 1.0, boss: false }),
       Object.freeze({ index: 1, key: 'expand', name: '증설', label: '2라운드 · 증설', short: 'R2', scale: 1.2, boss: false }),
@@ -1163,6 +1424,24 @@ button{font-family:inherit}
     long: Object.freeze({ id: 'long', label: '상승 베팅 (롱)', short: '롱', pctLabel: '상승', sign: 1 }),
     short: Object.freeze({ id: 'short', label: '하락 베팅 (숏)', short: '숏', pctLabel: '하락', sign: -1 })
   });
+
+  /* v3.1 종목별 변동성 프로필 — 업종 성격에 따라 beta(차트 변동성)와 허용 레버리지 3단계가 다르다.
+     표준(standard) 종목의 중간 단계 10x가 밸런스 기준(승률 ~48% · 청산율 ~25%). */
+  const VOL_PROFILES = Object.freeze({
+    ultra: Object.freeze({ key: 'ultra', label: '초고변동', maxLev: 10, beta: 1.35, leverages: Object.freeze([2, 5, 10]), text: '초고변동 · 최대 10x' }),
+    high: Object.freeze({ key: 'high', label: '고변동', maxLev: 15, beta: 1.20, leverages: Object.freeze([3, 8, 15]), text: '고변동 · 최대 15x' }),
+    standard: Object.freeze({ key: 'standard', label: '표준', maxLev: 25, beta: 1.00, leverages: Object.freeze([3, 10, 25]), text: '표준 · 최대 25x' }),
+    stable: Object.freeze({ key: 'stable', label: '안정', maxLev: 30, beta: 0.85, leverages: Object.freeze([5, 15, 30]), text: '안정 · 최대 30x' })
+  });
+  /* 시즌·저장 검증에 쓰는 허용 레버리지 합집합 (프로파일별 leverages + 연습 기본값) */
+  const ALL_KNOWN_LEVERAGES = (function () {
+    const seen = [];
+    const add = function (v) { const n = Number(v); if (Number.isFinite(n) && seen.indexOf(n) === -1) seen.push(n); };
+    CFG.LEVERAGES.forEach(add);
+    Object.keys(VOL_PROFILES).forEach(function (k) { VOL_PROFILES[k].leverages.forEach(add); });
+    return Object.freeze(seen.sort(function (a, b) { return a - b; }));
+  })();
+  function isKnownLeverage(v) { return ALL_KNOWN_LEVERAGES.indexOf(Number(v)) !== -1; }
 
   const BRAND = Object.freeze({
     title: '차트 vs 팹 — 15초 온도계',
@@ -1184,7 +1463,11 @@ button{font-family:inherit}
       overheat: 82,
       utilization: 94,
       postUrl: 'https://www.threads.com/@chart_vs_fab/post/DhJhE0ME-pY',
-      isEventDay: false
+      isEventDay: false,
+      volKey: 'high',
+      volProfile: '고변동 · 최대 15x',
+      beta: 1.20,
+      leverages: Object.freeze([3, 8, 15])
     })
   });
   function issueForDate(dateStr) {
@@ -1195,16 +1478,16 @@ button{font-family:inherit}
   }
 
   const THEMES = Object.freeze([
-    Object.freeze({ id: 'fab-a-memory', name: 'FAB-A · 메모리 선두권', tagline: '완판 선언까지 나왔는데, 주가는 먼저 꺾였다.', postUrl: BRAND.postUrl }),
-    Object.freeze({ id: 'fab-b-foundry', name: 'FAB-B · 파운드리 2나노', tagline: '첫 웨이퍼가 나왔다. 수율표가 주가를 가른다.', postUrl: BRAND.postUrl }),
-    Object.freeze({ id: 'fab-c-equip', name: 'FAB-C · 전공정 장비', tagline: '장비 발주가 먼저 움직인다. 리드타임은 18개월.', postUrl: BRAND.postUrl }),
-    Object.freeze({ id: 'fab-d-bonding', name: 'FAB-D · 웨이퍼 본딩', tagline: '적층 수율이 흔들리면 출하가 멈춘다.', postUrl: BRAND.postUrl }),
-    Object.freeze({ id: 'fab-e-utility', name: 'FAB-E · 클린룸 유틸', tagline: '크레인 24대가 동시에 돈다. 전력과 초순수가 병목이다.', postUrl: BRAND.postUrl }),
-    Object.freeze({ id: 'fab-f-accelerator', name: 'FAB-F · AI 가속기', tagline: '가이던스 상향 한 줄에 전공정이 들썩인다.', postUrl: BRAND.postUrl }),
-    Object.freeze({ id: 'fab-g-package', name: 'FAB-G · 후공정 패키징', tagline: '패키징 병목이 풀리면 출하가 튄다.', postUrl: BRAND.postUrl }),
-    Object.freeze({ id: 'fab-h-advmem', name: 'FAB-H · 메모리 어드밴스드', tagline: '첨단 패키징 라인 풀가동 선언, 관건은 수율.', postUrl: BRAND.postUrl }),
-    Object.freeze({ id: 'fab-i-euv', name: 'FAB-I · 노광 장비', tagline: '장비 문이 열리면 판이 바뀐다.', postUrl: BRAND.postUrl }),
-    Object.freeze({ id: 'fab-j-test', name: 'FAB-J · 테스트 장비', tagline: '출하 직전 마지막 관문, 테스트 리드타임이 줄었다.', postUrl: BRAND.postUrl })
+    Object.freeze({ id: 'fab-a-memory', name: 'FAB-A · 메모리 선두권', tagline: '완판 선언까지 나왔는데, 주가는 먼저 꺾였다.', postUrl: BRAND.postUrl, volKey: 'high', volProfile: '고변동 · 최대 15x', beta: 1.20, leverages: Object.freeze([3, 8, 15]) }),
+    Object.freeze({ id: 'fab-b-foundry', name: 'FAB-B · 파운드리 2나노', tagline: '첫 웨이퍼가 나왔다. 수율표가 주가를 가른다.', postUrl: BRAND.postUrl, volKey: 'stable', volProfile: '안정 · 최대 30x', beta: 0.85, leverages: Object.freeze([5, 15, 30]) }),
+    Object.freeze({ id: 'fab-c-equip', name: 'FAB-C · 전공정 장비', tagline: '장비 발주가 먼저 움직인다. 리드타임은 18개월.', postUrl: BRAND.postUrl, volKey: 'high', volProfile: '고변동 · 최대 15x', beta: 1.20, leverages: Object.freeze([2, 5, 15]) }),
+    Object.freeze({ id: 'fab-d-bonding', name: 'FAB-D · 웨이퍼 본딩', tagline: '적층 수율이 흔들리면 출하가 멈춘다.', postUrl: BRAND.postUrl, volKey: 'standard', volProfile: '표준 · 최대 25x', beta: 1.00, leverages: Object.freeze([3, 10, 25]) }),
+    Object.freeze({ id: 'fab-e-utility', name: 'FAB-E · 클린룸 유틸', tagline: '크레인 24대가 동시에 돈다. 전력과 초순수가 병목이다.', postUrl: BRAND.postUrl, volKey: 'stable', volProfile: '안정 · 최대 30x', beta: 0.85, leverages: Object.freeze([5, 15, 30]) }),
+    Object.freeze({ id: 'fab-f-accelerator', name: 'FAB-F · AI 가속기', tagline: '가이던스 상향 한 줄에 전공정이 들썩인다.', postUrl: BRAND.postUrl, volKey: 'ultra', volProfile: '초고변동 · 최대 10x', beta: 1.35, leverages: Object.freeze([2, 5, 10]) }),
+    Object.freeze({ id: 'fab-g-package', name: 'FAB-G · 후공정 패키징', tagline: '패키징 병목이 풀리면 출하가 튄다.', postUrl: BRAND.postUrl, volKey: 'standard', volProfile: '표준 · 최대 25x', beta: 1.00, leverages: Object.freeze([3, 10, 25]) }),
+    Object.freeze({ id: 'fab-h-advmem', name: 'FAB-H · 메모리 어드밴스드', tagline: '첨단 패키징 라인 풀가동 선언, 관건은 수율.', postUrl: BRAND.postUrl, volKey: 'high', volProfile: '고변동 · 최대 15x', beta: 1.20, leverages: Object.freeze([3, 8, 15]) }),
+    Object.freeze({ id: 'fab-i-euv', name: 'FAB-I · 노광 장비', tagline: '장비 문이 열리면 판이 바뀐다.', postUrl: BRAND.postUrl, volKey: 'ultra', volProfile: '초고변동 · 최대 10x', beta: 1.35, leverages: Object.freeze([2, 5, 10]) }),
+    Object.freeze({ id: 'fab-j-test', name: 'FAB-J · 테스트 장비', tagline: '출하 직전 마지막 관문, 테스트 리드타임이 줄었다.', postUrl: BRAND.postUrl, volKey: 'standard', volProfile: '표준 · 최대 25x', beta: 1.00, leverages: Object.freeze([3, 10, 25]) })
   ]);
 
   const GOOD_ALARMS = Object.freeze([
@@ -1236,13 +1519,13 @@ button{font-family:inherit}
   const PERK_IDS = Object.freeze(PERKS.map(p => p.id));
 
   const DOW_TICKERS = Object.freeze([
-    Object.freeze({ dow: 0, key: 'sun', day: '일', name: 'FAB-G · 후공정 패키징', icon: 'package', headline: '패키징 병목 해소, 출하량이 튀었다' }),
-    Object.freeze({ dow: 1, key: 'mon', day: '월', name: 'FAB-B · 파운드리 2나노', icon: 'cpu', headline: '2나노 수율 공개, 첫 고객 인증 임박' }),
-    Object.freeze({ dow: 2, key: 'tue', day: '화', name: 'FAB-C · 전공정 장비', icon: 'light', headline: '장비 발주 재개, 리드타임 18개월' }),
-    Object.freeze({ dow: 3, key: 'wed', day: '수', name: 'FAB-D · 웨이퍼 본딩', icon: 'layers', headline: '하이브리드 본딩 수율, 양산 기준 돌파' }),
-    Object.freeze({ dow: 4, key: 'thu', day: '목', name: 'FAB-E · 클린룸 유틸', icon: 'wind', headline: '클린룸 증설 발주, 전력·초순수 병목' }),
-    Object.freeze({ dow: 5, key: 'fri', day: '금', name: 'FAB-F · AI 가속기', icon: 'rocket', headline: '차세대 가속기 출하 가이던스 상향' }),
-    Object.freeze({ dow: 6, key: 'sat', day: '토', name: 'FAB-H · 메모리 어드밴스드', icon: 'box', headline: '첨단 패키징 라인 풀가동 선언' })
+    Object.freeze({ dow: 0, key: 'sun', day: '일', name: 'FAB-G · 후공정 패키징', icon: 'package', headline: '패키징 병목 해소, 출하량이 튀었다', volKey: 'standard', volProfile: '표준 · 최대 25x', beta: 1.00, leverages: Object.freeze([3, 10, 25]) }),
+    Object.freeze({ dow: 1, key: 'mon', day: '월', name: 'FAB-B · 파운드리 2나노', icon: 'cpu', headline: '2나노 수율 공개, 첫 고객 인증 임박', volKey: 'stable', volProfile: '안정 · 최대 30x', beta: 0.85, leverages: Object.freeze([5, 15, 30]) }),
+    Object.freeze({ dow: 2, key: 'tue', day: '화', name: 'FAB-C · 전공정 장비', icon: 'light', headline: '장비 발주 재개, 리드타임 18개월', volKey: 'high', volProfile: '고변동 · 최대 15x', beta: 1.20, leverages: Object.freeze([2, 5, 15]) }),
+    Object.freeze({ dow: 3, key: 'wed', day: '수', name: 'FAB-D · 웨이퍼 본딩', icon: 'layers', headline: '하이브리드 본딩 수율, 양산 기준 돌파', volKey: 'standard', volProfile: '표준 · 최대 25x', beta: 1.00, leverages: Object.freeze([3, 10, 25]) }),
+    Object.freeze({ dow: 4, key: 'thu', day: '목', name: 'FAB-E · 클린룸 유틸', icon: 'wind', headline: '클린룸 증설 발주, 전력·초순수 병목', volKey: 'stable', volProfile: '안정 · 최대 30x', beta: 0.85, leverages: Object.freeze([5, 15, 30]) }),
+    Object.freeze({ dow: 5, key: 'fri', day: '금', name: 'FAB-F · AI 가속기', icon: 'rocket', headline: '차세대 가속기 출하 가이던스 상향', volKey: 'ultra', volProfile: '초고변동 · 최대 10x', beta: 1.35, leverages: Object.freeze([2, 5, 10]) }),
+    Object.freeze({ dow: 6, key: 'sat', day: '토', name: 'FAB-H · 메모리 어드밴스드', icon: 'box', headline: '첨단 패키징 라인 풀가동 선언', volKey: 'high', volProfile: '고변동 · 최대 15x', beta: 1.20, leverages: Object.freeze([3, 8, 15]) })
   ]);
 
   /* 차트 원형 5종 — 매 시드/라운드마다 시드 기반으로 하나가 선택된다 */
@@ -1310,12 +1593,38 @@ button{font-family:inherit}
     return new Date(base + (offsetDays || 0) * 86400000 + 9 * 3600000).toISOString().slice(0, 10);
   }
   function dateToDow(dateStr) { return new Date(dateStr + 'T00:00:00Z').getUTCDay(); }   // 0 Sun .. 6 Sat
+  /* v3.1 종목별 변동성 프로필 해석 — DAILY_ISSUES · DOW_TICKERS · THEMES 공통 */
+  function normalizeProfileFields(entry, fallback) {
+    const base = fallback || VOL_PROFILES.standard;
+    let leverages = base.leverages.slice();
+    if (entry && Array.isArray(entry.leverages) && entry.leverages.length === 3) {
+      const lv = entry.leverages.map(Number);
+      if (lv.every(function (v) { return Number.isFinite(v) && v > 0; })) leverages = lv;
+    }
+    const beta = Number(entry && entry.beta) > 0 ? Number(entry.beta) : base.beta;
+    const volKey = (entry && entry.volKey) || base.key;
+    const volProfile = (entry && entry.volProfile) || (VOL_PROFILES[volKey] ? VOL_PROFILES[volKey].text : base.text);
+    const volLabel = (VOL_PROFILES[volKey] && VOL_PROFILES[volKey].label) || base.label;
+    return { leverages: leverages, beta: beta, volKey: volKey, volProfile: volProfile, volLabel: volLabel };
+  }
+  function profileForDate(dateStr) {
+    const base = normalizeProfileFields(DOW_TICKERS[dateToDow(dateStr)], VOL_PROFILES.standard);
+    const issue = issueForDate(dateStr);
+    return issue ? normalizeProfileFields(issue, base) : base;
+  }
+  function leveragesForDate(dateStr) { return profileForDate(dateStr).leverages.slice(); }
+  function volProfileForDate(dateStr) {
+    const p = profileForDate(dateStr);
+    return { key: p.volKey, label: p.volLabel, text: p.volProfile, beta: p.beta, leverages: p.leverages.slice() };
+  }
   /* 요일별 기본 종목 풀 + 당일 스레드 이슈(DAILY_ISSUES) 우선 적용. 이슈가 없는 날짜는 전날 종목을 쓰지 않는다. */
   function tickerForDate(dateStr) {
     const base = DOW_TICKERS[dateToDow(dateStr)];
     const issue = issueForDate(dateStr);
-    if (!issue) return { dow: base.dow, key: base.key, day: base.day, name: base.name, icon: base.icon, isIssue: false, issueName: null, headline: base.headline };
-    return { dow: base.dow, key: base.key, day: base.day, name: issue.codeName, icon: base.icon, isIssue: true, issueName: issue.codeName, headline: issue.headline };
+    const prof = profileForDate(dateStr);
+    const profFields = { leverages: prof.leverages.slice(), volProfile: prof.volProfile, volKey: prof.volKey, volLabel: prof.volLabel, beta: prof.beta };
+    if (!issue) return { dow: base.dow, key: base.key, day: base.day, name: base.name, icon: base.icon, isIssue: false, issueName: null, headline: base.headline, leverages: profFields.leverages, volProfile: profFields.volProfile, volKey: profFields.volKey, volLabel: profFields.volLabel, beta: profFields.beta };
+    return { dow: base.dow, key: base.key, day: base.day, name: issue.codeName, icon: base.icon, isIssue: true, issueName: issue.codeName, headline: issue.headline, leverages: profFields.leverages, volProfile: profFields.volProfile, volKey: profFields.volKey, volLabel: profFields.volLabel, beta: profFields.beta };
   }
   function weekDatesOf(dateStr) {
     const dow = dateToDow(dateStr);
@@ -1394,6 +1703,8 @@ button{font-family:inherit}
     const stage = CFG.STAGES[stageIndex];
     const scale = stage.scale;
     const theme = opts.theme || themeForSeed(s);
+    const themeBeta = theme && Number(theme.beta) > 0 ? Number(theme.beta) : 1;
+    const beta = Number(opts.beta) > 0 ? Number(opts.beta) : themeBeta;
     const seedHash = hashString(s + '|chart');
     const rng = mulberry32(seedHash);
     const gauss = makeGauss(rng);
@@ -1410,7 +1721,9 @@ button{font-family:inherit}
     if (alarmTicks[1] <= alarmTicks[0] + 24) alarmTicks[1] = Math.min(CFG.ALARM_WINDOWS[1].maxTick, alarmTicks[0] + 24);
     const t1 = alarmTicks[0], t2 = alarmTicks[1];
     const n0 = t1, n1 = t2 - t1, n2 = CFG.TICKS - t2;
-    const seg = function (n, target, amp, o) { return makeSegmentMoves(rng, gauss, Math.max(1, n), target, amp, o || {}); };
+    const vTarget = CFG.VOL_TARGET * beta;
+    const vAmp = CFG.VOL_AMP * beta;
+    const seg = function (n, target, amp, o) { return makeSegmentMoves(rng, gauss, Math.max(1, n), target * vTarget, amp * vAmp, o || {}); };
 
     // 3) 원형별 가격 반응 골격 → r1/r2 = 각 알람 직후의 '가격 반응 방향'(+1 상승 / -1 하락)
     let r1 = 1, r2 = -1;
@@ -1464,6 +1777,30 @@ button{font-family:inherit}
       );
     }
     if (moves.length !== CFG.TICKS) moves = moves.slice(0, CFG.TICKS);
+
+    // v3.1 아키타입 골격 경로(휩쏘 제외) 스냅샷 — 시그니처 검증용
+    const skelPct = new Array(CFG.TICKS + 1);
+    skelPct[0] = 0;
+    let skelPrice = 100;
+    for (let k = 0; k < CFG.TICKS; k++) { skelPrice = skelPrice * (1 + moves[k] / 100); skelPct[k + 1] = (skelPrice / 100 - 1) * 100; }
+
+    // v3.1 종목 변동성(beta)을 반영한 휩쏘 파동 — 정수 사이클이라 종가·알람 경계의 골격 값은 그대로 두고 경로만 흔든다.
+    // 박스형(range)은 알람 2 이전 감쇠(0.08) 후 알람 2부터 24틱에 걸쳐 복원된다.
+    const whipAmp = CFG.WHIP_AMP * beta;
+    const whipFreq = CFG.WHIP_CYCLES[Math.floor(rng() * CFG.WHIP_CYCLES.length)];
+    const whipSign = rng() < 0.5 ? -1 : 1;
+    if (whipAmp > 0) {
+      const dev = new Array(CFG.TICKS + 1);
+      for (let k = 0; k <= CFG.TICKS; k++) {
+        let w = 1;
+        if (arch.id === 'range') {
+          if (k < t2) w = CFG.WHIP_RANGE_DAMP;
+          else w = CFG.WHIP_RANGE_DAMP + (1 - CFG.WHIP_RANGE_DAMP) * Math.min(1, (k - t2) / CFG.WHIP_RAMP_TICKS);
+        }
+        dev[k] = whipAmp * whipSign * Math.sin(2 * Math.PI * whipFreq * (k / CFG.TICKS)) * w;
+      }
+      for (let k = 0; k < CFG.TICKS; k++) moves[k] += dev[k + 1] - dev[k];
+    }
 
     // 4) 알람 뉴스 방향 + 역반응(선반영 매도 / 악재 해소 반등) — 시드 기반 확률 REVERSAL_RATE
     const news = [];
@@ -1522,12 +1859,15 @@ button{font-family:inherit}
       stage: { index: stage.index, key: stage.key, name: stage.name, label: stage.label, short: stage.short, boss: !!stage.boss, scale: stage.scale },
       theme: theme,
       postUrl: theme.postUrl || BRAND.profileUrl,
+      beta: beta,
+      whipAmp: whipAmp,
       archetype: arch.id,
       archetypeName: arch.name,
       archetypeDesc: arch.desc,
       alarms: alarms,
       prices: prices,
       pct: pct,
+      skelPct: skelPct,
       moves: moves,
       _optCache: {},
       optimal: {}
@@ -2183,6 +2523,13 @@ button{font-family:inherit}
       guard = 0;
       while (guard++ < 12 && utf8Length(JSON.stringify(save)) > limit && sd.length > 0) delete save.season.days[sd.shift()];
     }
+    if (save.weeklyRelics && save.weeklyRelics.picks && typeof save.weeklyRelics.picks === 'object') {
+      const rp = Object.keys(save.weeklyRelics.picks).sort();
+      guard = 0;
+      while (guard++ < 12 && utf8Length(JSON.stringify(save)) > limit && rp.length > 0) delete save.weeklyRelics.picks[rp.shift()];
+    }
+    if (save.weeklyRelics && utf8Length(JSON.stringify(save)) > limit) save.weeklyRelics = null;
+    if (save.weekend && utf8Length(JSON.stringify(save)) > limit) save.weekend = null;
     return utf8Length(JSON.stringify(save)) <= limit;
   }
 
@@ -2301,7 +2648,15 @@ button{font-family:inherit}
     opts = opts || {};
     const s = String(seed);
     const isDate = /^\d{4}-\d{2}-\d{2}$/.test(s);
-    const round = generateRound(s, { stageIndex: 0 });
+    let profile;
+    if (isDate) {
+      profile = profileForDate(s);
+    } else {
+      const th = themeForSeed(s);
+      const fb = normalizeProfileFields(th, VOL_PROFILES.standard);
+      profile = { leverages: fb.leverages, beta: fb.beta, volKey: fb.volKey, volProfile: fb.volProfile, volLabel: fb.volLabel };
+    }
+    const round = generateRound(s, { stageIndex: 0, beta: profile.beta });
     const theme = round.theme;
     let codeName, headline, hints, postUrl, isEventDay = false, market;
     if (isDate) {
@@ -2324,6 +2679,7 @@ button{font-family:inherit}
     return {
       seed: s, date: isDate ? s : null, isDate: isDate,
       codeName: codeName, headline: headline,
+      leverages: profile.leverages.slice(), volProfile: profile.volProfile, volKey: profile.volKey, volLabel: profile.volLabel, beta: profile.beta,
       overheat: hints.overheat, utilization: hints.utilization, hints: hints, hintReadings: hintReadings(hints),
       postUrl: postUrl, isEventDay: isEventDay,
       dow: market.dow, marketType: market.id, marketLabel: market.label, marketNote: market.note,
@@ -2348,12 +2704,15 @@ button{font-family:inherit}
     return s;
   }
 
-  /* ---------- 8e. v3 롱/숏 트레이드 · 최적 · 정산 ---------- */
-  function computeSessionTrade(session, direction, leverage, buyTick, sellTick) {
+  /* ---------- 8e. v3.1 롱/숏 트레이드 · 최적 · 정산 ---------- */
+  function computeSessionTrade(session, direction, leverage, buyTick, sellTick, opts) {
     const dir = normalizeDirection(direction) || 'long';
     const lev = Number(leverage);
     const L = session.prices;
     const n = CFG.TICKS;
+    opts = opts || {};
+    const shieldCharges = Math.max(0, Math.floor(Number(opts.shieldCharges) || 0));
+    const shieldFloor = Number.isFinite(Number(opts.shieldFloorPct)) ? Number(opts.shieldFloorPct) : CFG.SHIELD_FLOOR_PCT;
     let bt = (buyTick === null || buyTick === undefined || buyTick === '' || !Number.isFinite(Number(buyTick)) || Number(buyTick) < 0) ? -1 : Math.floor(Number(buyTick));
     const noTrade = bt < 0;
     let st = -1;
@@ -2363,23 +2722,36 @@ button{font-family:inherit}
       st = clamp(st, bt, n);
     }
     let liquidated = false, liquidationTick = -1, exitTick = st;
-    let entryPrice = null, exitPrice = null, raw = 0;
+    let shielded = false, shieldTick = -1;
+    let entryPrice = null, exitPrice = null, raw = 0, minPnl = 0;
     if (!noTrade) {
       entryPrice = L[bt];
+      let firstLiqTick = -1;
       for (let k = bt + 1; k <= st; k++) {
+        const pnl = dir === 'long' ? lev * (L[k] / entryPrice - 1) * 100 : lev * (entryPrice - L[k]) / entryPrice * 100;
+        if (pnl < minPnl) minPnl = pnl;
         const adverse = dir === 'long' ? (entryPrice - L[k]) : (L[k] - entryPrice);
-        if (lev * adverse >= entryPrice) { liquidated = true; liquidationTick = k; exitTick = k; exitPrice = L[k]; break; }
+        if (lev * adverse >= entryPrice) {
+          if (firstLiqTick < 0) firstLiqTick = k;
+          if (shieldCharges <= 0) { liquidated = true; liquidationTick = k; exitTick = k; exitPrice = L[k]; break; }
+          /* v3.1 인터락 실드: 첫 청산 위기 1회 방어 → 체력 1%로 계속 보유 */
+        }
       }
       if (!liquidated) {
+        if (firstLiqTick >= 0) { shielded = true; shieldTick = firstLiqTick; }
         exitPrice = L[st]; exitTick = st;
         raw = dir === 'long' ? lev * (exitPrice / entryPrice - 1) * 100 : lev * (entryPrice - exitPrice) / entryPrice * 100;
+        if (shielded && raw < shieldFloor) raw = shieldFloor;
       } else raw = -100;
+      if (shielded && minPnl < shieldFloor) minPnl = shieldFloor;
     }
     const achievedPct = noTrade ? 0 : (liquidated ? -100 : round1(raw));
     return {
       direction: dir, leverage: lev,
       buyTick: noTrade ? -1 : bt, sellTick: noTrade ? -1 : st, exitTick: noTrade ? -1 : exitTick,
       bought: !noTrade, liquidated: liquidated, liquidationTick: liquidationTick, survived: !liquidated,
+      shielded: shielded, shieldTick: shieldTick, wouldLiquidate: shielded,
+      minPnlPct: round1(minPnl),
       entryPrice: entryPrice === null ? null : round2(entryPrice), exitPrice: exitPrice === null ? null : round2(exitPrice),
       entryPct: noTrade ? null : round2(session.pct[bt]), exitPct: noTrade ? null : round2(session.pct[exitTick]),
       holdTicks: noTrade ? 0 : exitTick - bt,
@@ -2455,11 +2827,14 @@ button{font-family:inherit}
     return dirTxt + ' · 이론 최고 ' + fmt(maxI) + ' 중 ' + action + ' · 놓친 수익 ' + missed + '%p';
   }
 
-  function computeSessionOutcome(sessionOrSeed, direction, leverage, buyTick, sellTick) {
+  function computeSessionOutcome(sessionOrSeed, direction, leverage, buyTick, sellTick, relicIds) {
     const sess = (typeof sessionOrSeed === 'string') ? getSession(sessionOrSeed) : sessionOrSeed;
     const dir = normalizeDirection(direction) || 'long';
     const lev = Number(leverage);
-    const trade = computeSessionTrade(sess, dir, lev, buyTick, sellTick);
+    const relics = (Array.isArray(relicIds) ? relicIds : []).map(weeklyRelicById).filter(function (r) { return !!r; });
+    const relicIdsClean = relics.map(function (r) { return r.id; });
+    const hasShield = relicIdsClean.indexOf('interlock_shield') !== -1;
+    const trade = computeSessionTrade(sess, dir, lev, buyTick, sellTick, { shieldCharges: hasShield ? 1 : 0, shieldFloorPct: CFG.SHIELD_FLOOR_PCT });
     const opt = getSessionOptimal(sess, dir, lev);
     const maxReturnPct = opt.maxReturnPct;
     const g = gradeFromAchievement(trade.achievedPct, maxReturnPct, trade.liquidated);
@@ -2485,7 +2860,36 @@ button{font-family:inherit}
       }
     }
     const frontRunBonusPct = frontRunHit ? CFG.FRONTRUN_BONUS_PCT : 0;
-    const finalScorePct = round1(trade.achievedPct + directionBonusPct + frontRunBonusPct);
+    /* 하락 급강하 등 숏 특화 유물: 선반영 판정 보너스 추가 */
+    let frontRunRelicPct = 0;
+    if (frontRunHit && dir === 'short') {
+      relics.forEach(function (r) { if (r.frontRunBonus) frontRunRelicPct += r.frontRunBonus; });
+    }
+
+    /* 도파민 장치 1 — 퍼펙트 익절: 이론 최고의 90% 이상 구간에서 익절하면 추가 배율 */
+    const perfectExit = !!(trade.bought && !trade.liquidated && trade.achievedPct > 0 && maxReturnPct > 0.05 && (trade.achievedPct / maxReturnPct) >= CFG.PERFECT_EXIT_RATIO - 1e-9);
+    const sniperExit = relicIdsClean.indexOf('sniper_exit') !== -1;
+    const perfectExitMult = perfectExit ? (sniperExit ? CFG.SNIPER_EXIT_MULT : CFG.PERFECT_EXIT_MULT) : 1;
+    /* 도파민 장치 2 — 니어미스: 청산선 코앞(PnL -85% 이하, 여유 15% 이내)을 겪고 살아남아 수익 익절 */
+    const nearMiss = !!(trade.bought && !trade.liquidated && trade.achievedPct > 0 && trade.minPnlPct <= CFG.NEAR_MISS_PNL);
+    const nearMissBonusPct = nearMiss ? CFG.NEAR_MISS_BONUS_PCT : 0;
+
+    /* 주간 유물 배율 — 방향이 맞는 롱/숏 특화 유물만, 수익(+) 마감에만 곱연산 */
+    let relicMult = 1;
+    const relicMults = [];
+    if (trade.bought && !trade.liquidated && trade.achievedPct > 0) {
+      relics.forEach(function (r) {
+        if (!r.mult) return;
+        if ((r.specialty === 'long' && dir === 'long') || (r.specialty === 'short' && dir === 'short')) {
+          relicMult *= r.mult;
+          relicMults.push({ id: r.id, name: r.name, icon: r.icon, value: r.mult, specialty: r.specialty });
+        }
+      });
+    }
+    relicMult = round2(relicMult);
+    const scoredBasePct = (trade.achievedPct > 0 && relicMult !== 1) ? round1(trade.achievedPct * relicMult) : trade.achievedPct;
+    const baseAfterPerfectPct = (perfectExit && scoredBasePct > 0) ? round1(scoredBasePct * perfectExitMult) : scoredBasePct;
+    const finalScorePct = trade.liquidated ? -100 : round1(baseAfterPerfectPct + nearMissBonusPct + directionBonusPct + frontRunBonusPct + frontRunRelicPct);
     const outcome = {
       seed: sess.seed, date: sess.date, isDate: sess.isDate,
       codeName: sess.codeName, headline: sess.headline,
@@ -2497,9 +2901,13 @@ button{font-family:inherit}
       bought: trade.bought, buyTick: trade.buyTick, sellTick: trade.sellTick, exitTick: trade.exitTick,
       entryPrice: trade.entryPrice, exitPrice: trade.exitPrice, entryPct: trade.entryPct, exitPct: trade.exitPct,
       liquidated: trade.liquidated, liquidationTick: trade.liquidationTick, survived: trade.survived, holdTicks: trade.holdTicks,
+      shielded: trade.shielded, shieldTick: trade.shieldTick, minPnlPct: trade.minPnlPct,
       basePct: trade.achievedPct,
+      relics: relicIdsClean, relicMult: relicMult, relicMults: relicMults, scoredBasePct: scoredBasePct,
+      perfectExit: perfectExit, perfectExitMult: perfectExitMult, sniperExit: sniperExit,
+      nearMiss: nearMiss, nearMissBonusPct: nearMissBonusPct,
       directionHit: directionHit, directionBonusPct: directionBonusPct, directionBonus: directionBonusPct,
-      frontRunHit: frontRunHit, frontRunReason: frontRunReason, frontRunBonusPct: frontRunBonusPct,
+      frontRunHit: frontRunHit, frontRunReason: frontRunReason, frontRunBonusPct: frontRunBonusPct, frontRunRelicPct: frontRunRelicPct,
       finalScorePct: finalScorePct,
       grade: g.grade, achievementPct: g.achievementPct, maxReturnPct: maxReturnPct, missedPct: missedPct,
       sessionDir: sess.sessionDir, closePct: sess.closePct,
@@ -2515,22 +2923,36 @@ button{font-family:inherit}
     return outcome;
   }
 
-  function replaySession(seed, direction, leverage, buyTick, sellTick) {
+  function sessionLeveragesOf(sess) {
+    return (sess && Array.isArray(sess.leverages) && sess.leverages.length) ? sess.leverages : CFG.LEVERAGES;
+  }
+  function replaySession(seed, direction, leverage, buyTick, sellTick, relicIds) {
     const s = String(seed === undefined || seed === null ? '' : seed).trim();
     if (!s || s.length > 64) return { valid: false, error: 'invalid_seed' };
     const dir = normalizeDirection(direction);
     if (!dir) return { valid: false, error: 'invalid_direction' };
     const lev = Number(leverage);
-    if (CFG.LEVERAGES.indexOf(lev) === -1) return { valid: false, error: 'invalid_leverage' };
+    const sess = getSession(s);
+    const allowed = sessionLeveragesOf(sess);
+    if (allowed.indexOf(lev) === -1) return { valid: false, error: 'invalid_leverage' };
+    let relics = [];
+    if (relicIds !== undefined && relicIds !== null) {
+      if (!Array.isArray(relicIds)) return { valid: false, error: 'invalid_relics' };
+      if (relicIds.length > CFG.WEEKLY_RELIC_CAP) return { valid: false, error: 'too_many_relics' };
+      for (let i = 0; i < relicIds.length; i++) {
+        if (!weeklyRelicById(relicIds[i])) return { valid: false, error: 'invalid_relic' };
+      }
+      relics = relicIds.slice();
+    }
     const bad = function (v) { return v !== undefined && v !== null && v !== '' && !(Number.isFinite(Number(v)) && Number(v) >= -1); };
     if (bad(buyTick) || bad(sellTick)) return { valid: false, error: 'invalid_action' };
-    const o = computeSessionOutcome(getSession(s), dir, lev, buyTick, sellTick);
+    const o = computeSessionOutcome(sess, dir, lev, buyTick, sellTick, relics);
     o.valid = true;
     o.replayLog = [s, dir, lev, o.bought ? o.buyTick : -1, o.bought ? o.sellTick : -1];
     return o;
   }
-  function verifySessionScore(seed, direction, leverage, buyTick, sellTick, claimedScorePct, tolerancePct) {
-    const res = replaySession(seed, direction, leverage, buyTick, sellTick);
+  function verifySessionScore(seed, direction, leverage, buyTick, sellTick, claimedScorePct, tolerancePct, relicIds) {
+    const res = replaySession(seed, direction, leverage, buyTick, sellTick, relicIds);
     if (!res.valid) return { ok: false, error: res.error };
     const tol = tolerancePct === undefined ? 0.05 : tolerancePct;
     const diff = Math.abs(res.finalScorePct - Number(claimedScorePct));
@@ -2568,7 +2990,7 @@ button{font-family:inherit}
           a: round1(Number.isFinite(Number(r.a)) ? Number(r.a) : Number(r.s)),
           g: validGrades.indexOf(r.g) !== -1 ? r.g : 'C',
           d: r.d === 'short' ? 'short' : 'long',
-          l: CFG.LEVERAGES.indexOf(Number(r.l)) !== -1 ? Number(r.l) : 10
+          l: isKnownLeverage(r.l) ? Number(r.l) : 10
         };
       });
     }
@@ -2628,9 +3050,200 @@ button{font-family:inherit}
       s: score, m: mult, a: applied,
       g: ['X', 'C', 'B', 'A', 'S'].indexOf(grade) !== -1 ? grade : 'C',
       d: normalizeDirection(info && info.direction) || 'long',
-      l: CFG.LEVERAGES.indexOf(Number(info && info.leverage)) !== -1 ? Number(info.leverage) : 10
+      l: isKnownLeverage(info && info.leverage) ? Number(info.leverage) : 10
     };
     return { season: s0, recorded: true, reason: null, appliedPct: applied, mult: mult, priorStreak: priorStreak, summary: summarizeSeason(s0, d) };
+  }
+
+  /* ---------- 8g. v3.1 주간 누적 유물 (공식 1판 · 롱/숏 특화 · 캐치업 기본 유물) ---------- */
+  const WEEKLY_RELICS = Object.freeze([
+    Object.freeze({ id: 'bull_boost', name: '강세장 부스터', icon: 'trendUp', rarity: 'rare', rarityLabel: '희귀', specialty: 'long', specialtyLabel: '롱 특화', effectShort: '롱 진입 수익 ×1.20', desc: '롱 포지션이 수익으로 마감되면 기본 수익에 ×1.20 배율이 붙는다.', mult: 1.20, draftable: true }),
+    Object.freeze({ id: 'bull_fury', name: '강세장 질주', icon: 'rocket', rarity: 'legendary', rarityLabel: '전설', specialty: 'long', specialtyLabel: '롱 특화', effectShort: '롱 진입 수익 ×1.35', desc: '롱 포지션 수익 마감 시 기본 수익에 ×1.35 배율. 상승 추세에 올라타면 폭이 커진다.', mult: 1.35, draftable: true }),
+    Object.freeze({ id: 'bear_accel', name: '하락 가속기', icon: 'arrowDown', rarity: 'rare', rarityLabel: '희귀', specialty: 'short', specialtyLabel: '숏 특화', effectShort: '숏 진입 수익 ×1.20', desc: '숏 포지션이 수익으로 마감되면 기본 수익에 ×1.20 배율이 붙는다.', mult: 1.20, draftable: true }),
+    Object.freeze({ id: 'bear_plunge', name: '하락 급강하', icon: 'bolt', rarity: 'legendary', rarityLabel: '전설', specialty: 'short', specialtyLabel: '숏 특화', effectShort: '숏 수익 ×1.35 · 선반영 +10%p', desc: '숏 수익 마감 시 ×1.35 배율, 선반영 판정 보너스에 +10%p가 더해진다.', mult: 1.35, frontRunBonus: 10, draftable: true }),
+    Object.freeze({ id: 'interlock_shield', name: '인터락 실드', icon: 'shield', rarity: 'rare', rarityLabel: '희귀', specialty: 'defense', specialtyLabel: '리스크 방어', effectShort: '첫 청산 위기 1회 방어 · 1% 생존', desc: '청산 위기가 오면 1회 방어하고 체력 1%로 버틴다. 그 뒤 가격이 회복해 수익으로 마감하면 니어미스 보너스까지 붙는다.', draftable: true }),
+    Object.freeze({ id: 'fair_foresight', name: '공정 예지', icon: 'eye', rarity: 'rare', rarityLabel: '희귀', specialty: 'timing', specialtyLabel: '타이밍 특화', effectShort: '1차 속보 1.5초 전 예고', desc: '1차 속보의 호재/악재와 이름을 1.5초 먼저 보여준다.', draftable: true }),
+    Object.freeze({ id: 'sniper_exit', name: '스나이퍼 익절', icon: 'target', rarity: 'legendary', rarityLabel: '전설', specialty: 'timing', specialtyLabel: '타이밍 특화', effectShort: '퍼펙트 익절 ×1.25 → ×1.75', desc: '퍼펙트 익절 배율이 ×1.25에서 ×1.75로 증폭된다.', draftable: true }),
+    /* 캐치업 기본 유물 (Common) — 빠진 평일 수만큼(최대 2개) 자동 지급 */
+    Object.freeze({ id: 'seed_bull', name: '강세장 씨앗', icon: 'trendUp', rarity: 'common', rarityLabel: '일반', specialty: 'long', specialtyLabel: '롱 특화', effectShort: '롱 진입 수익 ×1.08', desc: '캐치업 기본 유물. 롱 포지션 수익 마감 시 기본 수익 ×1.08.', mult: 1.08, draftable: false }),
+    Object.freeze({ id: 'seed_bear', name: '하락 씨앗', icon: 'arrowDown', rarity: 'common', rarityLabel: '일반', specialty: 'short', specialtyLabel: '숏 특화', effectShort: '숏 진입 수익 ×1.08', desc: '캐치업 기본 유물. 숏 포지션 수익 마감 시 기본 수익 ×1.08.', mult: 1.08, draftable: false })
+  ]);
+  const WEEKLY_RELIC_IDS = Object.freeze(WEEKLY_RELICS.map(function (r) { return r.id; }));
+  const W_RELIC_SLOTS = Object.freeze({
+    long: Object.freeze(['bull_boost', 'bull_fury']),
+    short: Object.freeze(['bear_accel', 'bear_plunge']),
+    flex: Object.freeze(['interlock_shield', 'fair_foresight', 'sniper_exit'])
+  });
+  const W_RELIC_COMMON = Object.freeze(['seed_bull', 'seed_bear']);
+  function weeklyRelicById(id) {
+    for (let i = 0; i < WEEKLY_RELICS.length; i++) if (WEEKLY_RELICS[i].id === id) return WEEKLY_RELICS[i];
+    return null;
+  }
+  /* 날짜 시드로 결정되는 오늘의 3택 1: [롱 특화, 숏 특화, 유연(방어/타이밍)] — 이미 보유한 유물은 가능한 한 피한다 */
+  function weeklyRelicOptionsFor(dateStr, ownedIds) {
+    const d = String(dateStr || '');
+    const owned = Array.isArray(ownedIds) ? ownedIds : [];
+    const rng = mulberry32(hashString(d + '|wrelicopt'));
+    const rLongLeg = rng() < 0.30;
+    const rShortLeg = rng() < 0.30;
+    const rFlex = rng();
+    const rFlexLeg = rng() < 0.25;
+    const pick = function (slot, legendary, r) {
+      const pool = W_RELIC_SLOTS[slot];
+      let cands;
+      if (slot === 'flex') {
+        const leg = legendary ? 'sniper_exit' : (r < 0.5 ? 'interlock_shield' : 'fair_foresight');
+        cands = [leg].concat(pool.filter(function (id) { return id !== leg; }));
+      } else {
+        cands = legendary ? [pool[1], pool[0]] : [pool[0], pool[1]];
+      }
+      for (let i = 0; i < cands.length; i++) if (owned.indexOf(cands[i]) === -1) return weeklyRelicById(cands[i]);
+      return weeklyRelicById(cands[0]);
+    };
+    return [
+      pick('long', rLongLeg, 0),
+      pick('short', rShortLeg, 0),
+      pick('flex', rFlexLeg, rFlex)
+    ];
+  }
+  function createRelicWeek(weekStartDate) {
+    return { v: 1, weekStart: mondayOfDateStr(weekStartDate === undefined ? kstDateStr(0) : weekStartDate), items: [], picks: {}, catchup: [] };
+  }
+  function normalizeRelicWeek(rw, dateStr) {
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || '')) ? String(dateStr) : kstDateStr(0);
+    const ws = mondayOfDateStr(d);
+    if (!rw || typeof rw !== 'object' || rw.weekStart !== ws) return createRelicWeek(ws);
+    const out = createRelicWeek(ws);
+    const weekdays = seasonWeekdays(ws);
+    if (Array.isArray(rw.items)) {
+      for (let i = 0; i < rw.items.length && out.items.length < CFG.WEEKLY_RELIC_CAP; i++) {
+        const r = weeklyRelicById(rw.items[i]);
+        if (r && out.items.indexOf(r.id) === -1) out.items.push(r.id);
+      }
+    }
+    if (Array.isArray(rw.catchup)) {
+      rw.catchup.forEach(function (id) { if (weeklyRelicById(id) && out.catchup.length < CFG.CATCHUP_MAX) out.catchup.push(id); });
+    }
+    if (rw.picks && typeof rw.picks === 'object') {
+      Object.keys(rw.picks).forEach(function (pd) {
+        if (weekdays.indexOf(pd) === -1) return;
+        const p = rw.picks[pd];
+        if (!p || typeof p !== 'object') return;
+        const mode = (p.mode === 'replace' || p.mode === 'keep') ? p.mode : 'pick';
+        const rid = p.relicId && weeklyRelicById(p.relicId) ? p.relicId : null;
+        const rep = p.replaceId && weeklyRelicById(p.replaceId) ? p.replaceId : null;
+        out.picks[pd] = { relicId: rid, mode: mode, replaceId: rep };
+      });
+    }
+    return out;
+  }
+  function weekdaysBefore(dateStr) {
+    const dow = dateToDow(dateStr);
+    const ws = mondayOfDateStr(dateStr);
+    const out = [];
+    for (let i = 1; i < dow; i++) out.push(addDaysStr(ws, i - 1));
+    return out;
+  }
+  /* 캐치업: 이번 주 첫 공식 런이 화~금이면 빠진 평일 수만큼(최대 2개) Common 기본 유물을 자동 지급 */
+  function weeklyCatchupFor(dateStr, state) {
+    const d = String(dateStr || '');
+    const dow = dateToDow(d);
+    if (!(dow >= 1 && dow <= 5)) return [];
+    const s = normalizeRelicWeek(state, d);
+    if (Object.keys(s.picks).length > 0 || s.items.length > 0) return [];
+    const missed = weekdaysBefore(d);
+    const n = Math.min(missed.length, CFG.CATCHUP_MAX);
+    if (n <= 0) return [];
+    const first = hashString(d + '|catchup') % 2;
+    const out = [];
+    for (let i = 0; i < n; i++) out.push(W_RELIC_COMMON[(first + i) % 2]);
+    return out;
+  }
+  /* 오늘의 유물 선택을 주간 빌드에 반영한다. 3개가 차면 교체(replaceId) 또는 유지(keep) —
+     주말(토·일)은 주간 누적에서 제외하고 단판용 1개만 체험한다. */
+  function resolveRelicRun(relicWeek, dateStr, choice, opts) {
+    opts = opts || {};
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || '')) ? String(dateStr) : kstDateStr(0);
+    const dow = dateToDow(d);
+    const isWeekend = dow === 0 || dow === 6;
+    const ch = (choice && typeof choice === 'object') ? choice : {};
+    const chosen = ch.relicId && weeklyRelicById(ch.relicId) && weeklyRelicById(ch.relicId).draftable ? ch.relicId : null;
+    if (isWeekend || opts.weekendOnly) {
+      const st0 = normalizeRelicWeek(relicWeek, d);
+      return { state: st0, applied: false, mode: 'weekend', relicIds: (chosen ? [chosen] : []), catchup: [], replaced: null, relicId: chosen };
+    }
+    const st = normalizeRelicWeek(relicWeek, d);
+    if (st.picks[d]) {
+      return { state: st, applied: false, mode: 'already', relicIds: st.items.slice(), catchup: [], replaced: null, relicId: null };
+    }
+    let catchup = [];
+    if (Object.keys(st.picks).length === 0 && st.items.length === 0) {
+      catchup = weeklyCatchupFor(d, st);
+      catchup.forEach(function (id) {
+        if (st.items.length < CFG.WEEKLY_RELIC_CAP && st.items.indexOf(id) === -1) st.items.push(id);
+      });
+      st.catchup = st.catchup.concat(catchup);
+    }
+    let mode = 'keep', relicId = null, replaceId = null;
+    if (chosen) {
+      if (st.items.length < CFG.WEEKLY_RELIC_CAP) {
+        if (st.items.indexOf(chosen) === -1) st.items.push(chosen);
+        mode = 'pick'; relicId = chosen;
+      } else if (ch.keep === true || st.items.indexOf(chosen) !== -1) {
+        /* 유지 또는 이미 보유한 유물을 다시 고른 경우 — 중복 없이 그대로 유지 */
+        mode = 'keep'; relicId = null;
+      } else {
+        const target = (ch.replaceId && st.items.indexOf(ch.replaceId) !== -1) ? ch.replaceId : st.items[0];
+        if (target === chosen) {
+          mode = 'keep'; relicId = null;
+        } else {
+          const idx = st.items.indexOf(target);
+          if (idx !== -1) st.items.splice(idx, 1, chosen);
+          for (let i = st.items.length - 1; i >= 0; i--) if (i !== idx && st.items[i] === chosen) st.items.splice(i, 1);
+          mode = 'replace'; relicId = chosen; replaceId = target;
+        }
+      }
+    }
+    st.picks[d] = { relicId: relicId, mode: mode, replaceId: replaceId };
+    return { state: st, applied: true, mode: mode, relicIds: st.items.slice(), catchup: catchup, replaced: replaceId, relicId: relicId };
+  }
+  function relicWeekSummary(rw, dateStr) {
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || '')) ? String(dateStr) : kstDateStr(0);
+    const s = normalizeRelicWeek(rw, d);
+    const dow = dateToDow(d);
+    const isWeekend = dow === 0 || dow === 6;
+    return {
+      weekStart: s.weekStart, items: s.items.slice(), count: s.items.length, cap: CFG.WEEKLY_RELIC_CAP,
+      isWeekend: isWeekend, todayPicked: !!s.picks[d], picks: Object.keys(s.picks),
+      catchup: s.catchup.slice(), catchupPending: isWeekend ? [] : weeklyCatchupFor(d, s),
+      full: s.items.length >= CFG.WEEKLY_RELIC_CAP,
+      relics: s.items.map(weeklyRelicById).filter(Boolean)
+    };
+  }
+
+  /* ---------- 8h. v3.1 주말 스페셜 완료 배지 ---------- */
+  function normalizeWeekendRecord(rec) {
+    if (!rec || typeof rec !== 'object') return null;
+    const d = String(rec.date || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return null;
+    const dow = dateToDow(d);
+    if (!(dow === 0 || dow === 6)) return null;
+    const grades = ['X', 'C', 'B', 'A', 'S'];
+    return { v: 1, weekStart: mondayOfDateStr(d), date: d, scorePct: round1(Number(rec.scorePct) || 0), grade: grades.indexOf(rec.grade) !== -1 ? rec.grade : 'C' };
+  }
+  function weekendRecordFor(dateStr, scorePct, grade) {
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || '')) ? String(dateStr) : null;
+    if (!d) return null;
+    const dow = dateToDow(d);
+    if (!(dow === 0 || dow === 6)) return null;
+    return normalizeWeekendRecord({ date: d, scorePct: scorePct, grade: grade });
+  }
+  function weekendBadgeText(rec, todayDateStr) {
+    const w = normalizeWeekendRecord(rec);
+    if (!w) return '';
+    const today = /^\d{4}-\d{2}-\d{2}$/.test(String(todayDateStr || '')) ? String(todayDateStr) : kstDateStr(0);
+    if (w.weekStart !== mondayOfDateStr(today)) return '';
+    return '주말 스페셜 완료 (' + fmtSignedNum(w.scorePct, 1) + '%p · 시즌 집계 제외)';
   }
 
   /* ---------- 9. Export ---------- */
@@ -2638,6 +3251,13 @@ button{font-family:inherit}
     CFG: CFG, BRAND: BRAND, THEMES: THEMES, GOOD_ALARMS: GOOD_ALARMS, BAD_ALARMS: BAD_ALARMS,
     DAILY_ISSUES: DAILY_ISSUES, issueForDate: issueForDate, issueThemeForDate: issueThemeForDate,
     MARKET_TYPES: MARKET_TYPES, DIRECTIONS: DIRECTIONS, ARCH_CLOSE_LINES: ARCH_CLOSE_LINES,
+    VOL_PROFILES: VOL_PROFILES, ALL_KNOWN_LEVERAGES: ALL_KNOWN_LEVERAGES, isKnownLeverage: isKnownLeverage,
+    normalizeProfileFields: normalizeProfileFields, profileForDate: profileForDate,
+    leveragesForDate: leveragesForDate, volProfileForDate: volProfileForDate, sessionLeveragesOf: sessionLeveragesOf,
+    WEEKLY_RELICS: WEEKLY_RELICS, WEEKLY_RELIC_IDS: WEEKLY_RELIC_IDS, weeklyRelicById: weeklyRelicById,
+    weeklyRelicOptionsFor: weeklyRelicOptionsFor, createRelicWeek: createRelicWeek, normalizeRelicWeek: normalizeRelicWeek,
+    weekdaysBefore: weekdaysBefore, weeklyCatchupFor: weeklyCatchupFor, resolveRelicRun: resolveRelicRun, relicWeekSummary: relicWeekSummary,
+    normalizeWeekendRecord: normalizeWeekendRecord, weekendRecordFor: weekendRecordFor, weekendBadgeText: weekendBadgeText,
     ARCHETYPES: ARCHETYPES, archetypeById: archetypeById,
     PERKS: PERKS, PERK_IDS: PERK_IDS, DOW_TICKERS: DOW_TICKERS,
     deriveHints: deriveHints, hintsForDate: hintsForDate, hintReadings: hintReadings,
@@ -2766,14 +3386,14 @@ button{font-family:inherit}
   const STORE_KEY = 'cvf_thermometer_v3';
   const SAVE_BUDGET_BYTES = 10240; // 저장 용량 상한 10KB
   function defaultSave() {
-    return { v: 3, sound: true, runsPlayed: 0, collectedDates: [], lastDailyDate: null, lastDailyRun: null, dailyStreak: 0, records: E.records.create(), season: null };
+    return { v: 3, sound: true, runsPlayed: 0, collectedDates: [], lastDailyDate: null, lastDailyRun: null, dailyStreak: 0, records: E.records.create(), season: null, weeklyRelics: null, weekend: null };
   }
   const Game = {
     save: null, mode: 'official', leverage: CFG.DEFAULT_LEVERAGE, soundOn: true,
-    conf: { direction: 'long', leverage: CFG.DEFAULT_LEVERAGE },
+    conf: { direction: 'long', leverage: null, relicPick: null },
     screen: 'lobby', run: null, session: null, active: null, prem: null, premRaf: 0, rafId: 0,
     coTimers: [], lastOutcome: null, lastSummary: null, lastShareText: '', lastShareLabel: '',
-    sheetOpen: false, toastTimer: 0
+    sheetOpen: false, sheetKind: '', relicOpts: [], toastTimer: 0
   };
   function loadSave() {
     try {
@@ -2782,8 +3402,11 @@ button{font-family:inherit}
       const data = JSON.parse(raw);
       const out = Object.assign(defaultSave(), data && typeof data === 'object' ? data : {});
       if (!Array.isArray(out.collectedDates)) out.collectedDates = [];
-      out.records = E.records.prune(out.records, E.kstDateStr(0));
-      if (out.season) out.season = E.ensureSeason(out.season, E.kstDateStr(0));
+      const today = E.kstDateStr(0);
+      out.records = E.records.prune(out.records, today);
+      if (out.season) out.season = E.ensureSeason(out.season, today);
+      out.weeklyRelics = E.normalizeRelicWeek(out.weeklyRelics, today);
+      out.weekend = E.normalizeWeekendRecord(out.weekend);
       return out;
     } catch (e) { return defaultSave(); }
   }
@@ -2792,6 +3415,8 @@ button{font-family:inherit}
       const today = E.kstDateStr(0);
       Game.save.records = E.records.prune(Game.save.records, today);
       Game.save.season = E.ensureSeason(Game.save.season, today);
+      Game.save.weeklyRelics = E.normalizeRelicWeek(Game.save.weeklyRelics, today);
+      Game.save.weekend = E.normalizeWeekendRecord(Game.save.weekend);
       E.records.fitSave(Game.save, SAVE_BUDGET_BYTES);
       localStorage.setItem(STORE_KEY, JSON.stringify(Game.save));
     } catch (e) {}
@@ -2799,6 +3424,7 @@ button{font-family:inherit}
   Game.save = loadSave();
   Game.soundOn = Game.save.sound !== false;
   Game.save.season = E.ensureSeason(Game.save.season, E.kstDateStr(0));
+  Game.save.weeklyRelics = E.normalizeRelicWeek(Game.save.weeklyRelics, E.kstDateStr(0));
   persist();
 
   function collectedSet() { return new Set(Game.save.collectedDates || []); }
@@ -2847,6 +3473,7 @@ button{font-family:inherit}
       const best = sum.bestDay ? (DOW_KO[E.dateToDow(sum.bestDay.date)] + '요일 ' + fmtSigned(sum.bestDay.s, 1, '%p')) : '아직 없음';
       html += '<div class="sp-report"><span class="sp-report-tag">주간 성적표</span><span>최고의 하루 <b>' + best + '</b></span><span>최고 연승 <b>' + sum.bestStreak + '일</b></span></div>';
     }
+    if (opts.weekendBadge) html += '<div class="weekend-badge" id="seasonWeekendBadge">' + opts.weekendBadge + '</div>';
     html += '<div class="sp-note">빠진 평일은 자동 관망(페널티 0) · 연승 배율은 다음 참여일 스코어에 곱해집니다 · 이 기기·브라우저에만 저장</div>';
     return html;
   }
@@ -2964,6 +3591,18 @@ button{font-family:inherit}
         } else {
           tone(220, 0.3, { type: 'sawtooth', vol: 0.09, freqEnd: 110 });
         }
+      },
+      /* v3.1 도파민 사운드: 퍼펙트 익절 / 니어미스 회피 */
+      perfect: function () {
+        arp([659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093], 0.055, 0.2, 'triangle', 0.15);
+        tone(2093, 0.45, { type: 'sine', vol: 0.09, when: 0.36 });
+        noise(0.35, { vol: 0.07, freq: 7000, type: 'highpass', when: 0.04 });
+      },
+      nearMiss: function () {
+        tone(880, 0.09, { type: 'sine', vol: 0.12 });
+        tone(1174.66, 0.14, { type: 'triangle', vol: 0.13, when: 0.08 });
+        tone(1567.98, 0.22, { type: 'sine', vol: 0.1, when: 0.18 });
+        noise(0.3, { vol: 0.08, freq: 1800, type: 'bandpass', sweepTo: 400 });
       },
       runFanfare: function (grade, busted) {
         if (busted || grade === 'X') { tone(196, 0.4, { type: 'sawtooth', vol: 0.1, freqEnd: 82 }); return; }
@@ -3093,6 +3732,7 @@ button{font-family:inherit}
   function renderPortfolioStrip(el, opts) {
     opts = opts || {};
     el.classList.add('portfolio-strip');
+    if (opts.compact) el.classList.add('compact');
     const today = E.kstDateStr(0);
     const dates = E.weekDatesOf(today);
     const set = collectedSet();
@@ -3106,7 +3746,7 @@ button{font-family:inherit}
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'pf-tile' + (opts.large ? ' lg' : '') + (collected ? ' collected' : '') + (isToday ? ' today' : '') + (isFuture ? ' future' : '') + (isPast && !collected ? ' missed' : '');
-      btn.title = tk.day + '요일 · ' + tk.name + (collected ? ' (수집 완료)' : (isToday ? ' (오늘의 코드네임)' : ' (미수집)'));
+      btn.title = tk.day + '요일 · ' + tk.name + ' · ' + tk.volProfile + ' · 레버리지 ' + (tk.leverages || []).join('/') + (collected ? ' (수집 완료)' : (isToday ? ' (오늘의 코드네임)' : ' (미수집)'));
       const nmParts = tk.name.split(' · ');
       const nmHtml = (collected || isToday)
         ? '<span class="pf-name"><span class="pf-code">' + nmParts[0] + '</span>' + (nmParts[1] ? '<span class="pf-ctx">' + nmParts[1] + '</span>' : '') + '</span>'
@@ -3114,6 +3754,7 @@ button{font-family:inherit}
       btn.innerHTML = '<span class="pf-day">' + tk.day + '</span><span class="pf-icon">' + ICON(tk.icon, opts.large ? 24 : 19) + '</span>' + nmHtml;
       btn.addEventListener('click', function () {
         Sound.init(); Sound.ui();
+        if (opts.compact) { openSheet('portfolio'); return; }
         if (collected) showToast(tk.day + '요일 코드네임 「' + tk.name + '」 수집 완료', 1700);
         else if (isToday) showToast('오늘의 공식 1판을 완료하면 「' + tk.name + '」을 수집해요', 2000);
         else if (isFuture) showToast(tk.day + '요일 코드네임 「' + tk.name + '」 — 그날 공식 1판으로 수집', 1800);
@@ -3152,16 +3793,65 @@ button{font-family:inherit}
     }
   }
 
-  function openSheet() {
-    Sound.init(); Sound.ui();
+  /* ---------- v3.1 공통 모달 / 바텀시트 (시즌 · 유물 · 규칙 · 도감) ---------- */
+  const SHEET_META = {
+    season: { kicker: 'WEEKLY SEASON', title: '주간 시즌 · 이번 주 성적표' },
+    relics: { kicker: 'WEEKLY RELICS', title: '주간 유물 · 최대 3개' },
+    rules: { kicker: 'HOW TO PLAY', title: '게임 규칙 · 45초 단판' },
+    portfolio: { kicker: '7-DAY PORTFOLIO', title: '요일별 코드네임 도감' }
+  };
+  function relicRowHtml(r, equipped) {
+    return '<div class="relic-row rarity-' + r.rarity + '" data-relic="' + r.id + '">' +
+      '<span class="rr-ico">' + ICON(r.icon, 18) + '</span>' +
+      '<span class="rr-main">' +
+        '<span class="rr-name-line"><span class="rr-name">' + r.name + '</span>' +
+          '<span class="rr-tag">' + r.rarityLabel + '</span><span class="rr-tag">' + r.specialtyLabel + '</span>' +
+          (equipped ? '<span class="rr-tag">장착 중</span>' : '') + '</span>' +
+        '<span class="rr-effect">' + r.effectShort + '</span>' +
+        '<span class="rr-desc">' + r.desc + '</span>' +
+      '</span></div>';
+  }
+  function sheetBodyHtml(kind) {
     const today = E.kstDateStr(0);
+    const session = E.getSession(today);
+    const weekendBadge = E.weekendBadgeText(Game.save.weekend, today);
+    if (kind === 'season') {
+      const sum = E.summarizeSeason(Game.save.season, today);
+      return '<div class="sheet-sub">월~금 공식 1판 스코어가 <b>가상 시드머니</b>에 복리로 쌓입니다. 연승 배율은 다음 참여일 스코어에 곱해집니다(최대 ×1.5).</div>' +
+        seasonPanelHtml(sum, { title: '주간 시즌', weekendBadge: weekendBadge }) +
+        '<div class="sheet-note">토·일 주말 스페셜 매치는 시즌 집계 제외</div>';
+    }
+    if (kind === 'relics') {
+      const rw = E.relicWeekSummary(Game.save.weeklyRelics, today);
+      let html = '<div class="sheet-sub">월~금 <b>공식 1판 프리장</b>에서 매일 <b>유물 3택 1</b>로 주간 빌드를 쌓습니다. <b>최대 3개</b>까지 누적되고, 4일차부터는 교체하거나 유지할 수 있어요. 방향(롱/숏) 판단과 맞는 특화 유물을 고르면 수익 배율이 커집니다.</div>';
+      html += '<div class="rec-section-label">이번 주 장착 유물 ' + rw.count + '/' + rw.cap + (rw.catchup.length ? ' · 캐치업 기본 유물 ' + rw.catchup.length + '개' : '') + '</div>';
+      if (!rw.relics.length) html += '<div class="relic-empty">아직 장착한 주간 유물이 없어요. 프리장에서 3택 1로 첫 유물을 고르세요.</div>';
+      else html += '<div class="relic-list">' + rw.relics.map(function (r) { return relicRowHtml(r, true); }).join('') + '</div>';
+      html += '<div class="rec-section-label">오늘의 3택 1 미리보기 · ' + session.codeName + '</div>';
+      html += '<div class="relic-list">' + E.weeklyRelicOptionsFor(today, rw.isWeekend ? [] : rw.items).map(function (r) { return relicRowHtml(r, false); }).join('') + '</div>';
+      html += '<div class="rec-section-label">캐치업 보정</div><div class="rule-item"><span class="rule-num">C</span><div class="rule-body">수요일·목요일 등에 <b>처음</b> 들어온 유저는 빠진 평일 수만큼(최대 2개) 한 단계 약한 <b>기본 유물(일반 등급)</b>을 자동으로 받습니다 — 매일 온 사람이 더 강한 유물을 고를 수 있어요.</div></div>';
+      html += '<div class="rec-section-label">주말 스페셜</div><div class="rule-item"><span class="rule-num">W</span><div class="rule-body">토·일은 주간 누적에 포함되지 않지만 <b>단판용 유물 1개</b>를 골라 그 경기에만 써볼 수 있습니다.</div></div>';
+      html += '<div class="sheet-note">유물은 주간(월~일)마다 초기화됩니다 · 이 기기·브라우저에만 저장</div>';
+      return html;
+    }
+    if (kind === 'rules') {
+      return '<div class="sheet-rules">' +
+        '<div class="rule-item"><span class="rule-num">1</span><div class="rule-body"><b>프리장 20초</b> — 기사 1장과 힌트 게이지 2개(과열도·가동률), 유물 3택 1을 보고 <b>방향(롱/숏)</b>과 <b>확신도(종목별 레버리지 3단계)</b>를 정합니다. 20초가 지나면 현재 선택으로 자동 확정.</div></div>' +
+        '<div class="rule-item"><span class="rule-num">2</span><div class="rule-body"><b>정규장 15초</b> — 단일 버튼으로 <b>포지션 진입 → 익절 확정</b>. 장중 속보 2회가 차트를 흔들고, 기초자산이 <b>100/레버리지 %</b> 역행하면 청산(-100%).</div></div>' +
+        '<div class="rule-item"><span class="rule-num">3</span><div class="rule-body"><b>장마감 복기</b> — 기본 수익 + 방향 적중(+25%p) + 선반영(+30%p) + 도파민 보너스로 스코어 확정. 월~금 스코어는 주간 시즌 시드머니에 복리로 반영됩니다.</div></div>' +
+        '<div class="rule-item"><span class="rule-num">4</span><div class="rule-body"><b>퍼펙트 익절</b> — 이론 최고의 90% 이상 구간에서 익절하면 <b>PERFECT EXIT</b> 배지와 추가 배율 ×1.25.</div></div>' +
+        '<div class="rule-item"><span class="rule-num">5</span><div class="rule-body"><b>니어미스 회피</b> — 청산선 코앞(여유 15% 이내, 수익률 -85% 이하)을 겪고 살아남아 수익 익절하면 <b>NEAR MISS</b> 배지와 생존 보너스 +15%p.</div></div>' +
+        '<div class="rule-item"><span class="rule-num">6</span><div class="rule-body"><b>연승 배율</b> — 수익(+) 마감이 이어지면 다음 판 스코어에 배율이 누적됩니다(최대 ×1.5). 손실이 나오면 연승은 초기화.</div></div>' +
+        '<div class="rule-item"><span class="rule-num">7</span><div class="rule-body"><b>종목별 변동성</b> — 업종마다 변동성 등급과 허용 레버리지가 다릅니다. 예: 고변동 3x/8x/15x, 안정 5x/15x/30x. 표준·중간 단계(10x) 기준 무유물 승률 약 48% · 청산율 약 25%.</div></div>' +
+        '</div><div class="sheet-note">모든 수치는 가상 시뮬레이션 · 투자 권유 아님 · 이 기기·브라우저에만 저장</div>';
+    }
+    /* portfolio */
     const wp = weekProgress(today);
     const set = collectedSet();
     const total = Game.save.collectedDates ? Game.save.collectedDates.length : 0;
-    renderPortfolioStrip($('#sheetStrip'), { large: true });
     const todayDow = E.dateToDow(today);
-    let rows = '';
     const order = [1, 2, 3, 4, 5, 6, 0];
+    let rows = '';
     for (let i = 0; i < order.length; i++) {
       const dowTk = DOW_TICKERS[order[i]];
       const dates = (Game.save.collectedDates || []).filter(function (d) { return E.dateToDow(d) === dowTk.dow; });
@@ -3171,21 +3861,38 @@ button{font-family:inherit}
       const status = gotThisWeek ? '이번 주 수집' : (dowTk.dow === todayDow ? '오늘 도전' : '미수집');
       rows += '<div class="sheet-day-row' + (gotThisWeek ? ' this-week collected' : '') + '"><span class="sd-icon">' + ICON(tk.icon, 17) + '</span><span class="sd-name">' + tk.day + '요일 · ' + tk.name + '</span><span class="sd-count">' + status + ' · 누적 ' + dates.length + '회</span></div>';
     }
-    $('#sheetStats').innerHTML = '<div class="stat-box"><b>' + wp.count + '/7</b><span>이번 주 수집</span></div><div class="stat-box"><b>' + computeStreak(today) + '일</b><span>연속 수집</span></div><div class="stat-box"><b>' + total + '</b><span>누적 수집</span></div>';
-    $('#sheetDayGrid').innerHTML = rows;
-    $('#sheetTip').innerHTML = wp.count === 7 ? '이번 주 <b>7/7 주간 풀콜렉션</b> 달성!' : '월~일 7개 코드네임을 모두 모으면 <b>주간 풀콜렉션</b> 달성. 수집은 공식 1판 완료 시 반영돼요.';
-    const sheetSeason = $('#sheetSeason');
-    if (sheetSeason) sheetSeason.innerHTML = seasonPanelHtml(E.summarizeSeason(Game.save.season, today), { title: '주간 시즌' });
-    renderRecords($('#sheetRecords'), $('#sheetRecordsTotal'));
-    const bd = $('#portfolioSheet');
+    return '<div class="sheet-sub">매일 <b>오늘의 공식 1판</b>을 완료하면 그 요일의 코드네임이 도감에 수집돼요. 월~일 7개를 모두 모으면 <b>주간 풀콜렉션</b> 달성.</div>' +
+      '<div class="sheet-strip portfolio-strip" id="sheetStrip"></div>' +
+      '<div class="sheet-stats" id="sheetStats"><div class="stat-box"><b>' + wp.count + '/7</b><span>이번 주 수집</span></div><div class="stat-box"><b>' + computeStreak(today) + '일</b><span>연속 수집</span></div><div class="stat-box"><b>' + total + '</b><span>누적 수집</span></div></div>' +
+      '<div class="sheet-day-grid" id="sheetDayGrid">' + rows + '</div>' +
+      '<div class="rec-section-label">내 누적 기록 · 공식 1판 기준</div>' +
+      '<div class="rec-grid" id="sheetRecords"></div><div class="rec-total" id="sheetRecordsTotal"></div>' +
+      '<div class="rec-note" id="sheetRecordsNote">이 기기·브라우저에만 저장되며, 기기를 바꾸면 초기화됩니다.</div>' +
+      '<div class="sheet-tip" id="sheetTip">' + (wp.count === 7 ? '이번 주 <b>7/7 주간 풀콜렉션</b> 달성!' : '월~일 7개 코드네임을 모두 모으면 <b>주간 풀콜렉션</b> 달성. 수집은 공식 1판 완료 시 반영돼요.') + '</div>';
+  }
+  function openSheet(kind) {
+    kind = SHEET_META[kind] ? kind : 'portfolio';
+    Sound.init(); Sound.ui();
+    const meta = SHEET_META[kind];
+    $('#sheetKicker').textContent = meta.kicker;
+    $('#sheetTitle').textContent = meta.title;
+    $('#sheetBody').innerHTML = sheetBodyHtml(kind);
+    if (kind === 'portfolio') {
+      renderPortfolioStrip($('#sheetStrip'), { large: true });
+      renderRecords($('#sheetRecords'), $('#sheetRecordsTotal'));
+    }
+    const bd = $('#sheetRoot');
     bd.hidden = false;
     Game.sheetOpen = true;
+    Game.sheetKind = kind;
     requestAnimationFrame(function () { bd.classList.add('open'); });
   }
   function closeSheet() {
-    const bd = $('#portfolioSheet');
+    const bd = $('#sheetRoot');
+    if (!bd) return;
     bd.classList.remove('open');
     Game.sheetOpen = false;
+    Game.sheetKind = '';
     setTimeout(function () { if (!Game.sheetOpen) bd.hidden = true; }, 220);
   }
 
@@ -3201,6 +3908,9 @@ button{font-family:inherit}
     $('#lobbyMarket').textContent = session.marketBanner;
     $('#lobbyHeadline').textContent = session.headline;
     $('#lobbyHook').textContent = LOBBY_HOOK;
+    const volEl = $('#lobbyVolProfile');
+    volEl.className = 'lobby-vol vol-' + (session.volKey || 'standard');
+    $('#lobbyVolText').textContent = (session.volLabel || '표준') + ' 업종 · 레버리지 ' + session.leverages.map(function (l) { return l + 'x'; }).join(' / ');
 
     $$('.mode-pill').forEach(function (b) { b.classList.toggle('active', b.dataset.mode === Game.mode); });
     const op = $('.mode-pill[data-mode="official"]');
@@ -3223,9 +3933,31 @@ button{font-family:inherit}
     });
 
     Game.save.season = E.ensureSeason(Game.save.season, today);
-    $('#lobbySeason').innerHTML = seasonPanelHtml(E.summarizeSeason(Game.save.season, today), { title: '주간 시즌' });
+    const sum = E.summarizeSeason(Game.save.season, today);
+    $('#sbCapital').textContent = Math.round(sum.capital).toLocaleString('ko-KR') + '원';
+    const retEl = $('#sbReturn');
+    retEl.textContent = fmtSigned(sum.returnPct, 2, '%');
+    retEl.className = 'sb-ret' + (sum.returnPct > 0 ? ' pos' : (sum.returnPct < 0 ? ' neg' : ''));
+    $('#sbMeta').textContent = '참여 ' + sum.played + '/5일 · 연승 ' + sum.streak + '일 · 다음 판 ×' + Number(sum.nextStreakMult).toFixed(1) + (sum.missed.length ? ' · 관망 ' + sum.missed.length + '일' : '');
+    const badgeTxt = E.weekendBadgeText(Game.save.weekend, today);
+    const wb = $('#lobbyWeekendBadge');
+    if (badgeTxt) { wb.hidden = false; wb.textContent = badgeTxt; } else { wb.hidden = true; wb.textContent = ''; }
 
-    renderPortfolioStrip($('#lobbyPortfolio'));
+    Game.save.weeklyRelics = E.normalizeRelicWeek(Game.save.weeklyRelics, today);
+    const rw = E.relicWeekSummary(Game.save.weeklyRelics, today);
+    $('#sbRelicCount').textContent = rw.count + '/' + rw.cap;
+    const chipsEl = $('#sbRelicChips');
+    if (rw.relics.length) chipsEl.innerHTML = rw.relics.map(function (r) { return '<span class="sb-relic-chip ' + r.rarity + '">' + ICON(r.icon, 10) + r.name + '</span>'; }).join('');
+    else chipsEl.innerHTML = '';
+    let relicNote = '';
+    if (rw.isWeekend) relicNote = '주말 스페셜 · 단판용 유물 1개 선택';
+    else if (rw.todayPicked) relicNote = '오늘 유물 선택 완료 · 내일 새 3택 1';
+    else if (rw.catchupPending.length) relicNote = '캐치업 기본 유물 ' + rw.catchupPending.length + '개 자동 지급 예정 · 오늘 3택 1';
+    else if (rw.full) relicNote = '가득 참(3/3) · 오늘은 교체 또는 유지';
+    else relicNote = '오늘 프리장에서 3택 1 · 최대 3개 누적';
+    $('#sbRelicNote').textContent = relicNote;
+
+    renderPortfolioStrip($('#lobbyPortfolio'), { compact: true });
     const wp = weekProgress(today);
     const streak = computeStreak(today);
     $('#lobbyPortfolioCaption').innerHTML = '<span>이번 주 <b>' + wp.count + '/7</b> 수집</span><span>' + (wp.count === 7 ? '<b>주간 풀콜렉션 달성</b>' : '연속 ' + streak + '일') + '</span>';
@@ -3247,11 +3979,17 @@ button{font-family:inherit}
   /* ============================================================
      OFFICIAL 1-RUN — 1단계 프리장 → 2단계 정규장(15초) → 3단계 장마감
      ============================================================ */
+  function leveragesOfSession(s) { return (s && Array.isArray(s.leverages) && s.leverages.length) ? s.leverages : CFG.LEVERAGES; }
+  function leverageTierName(idx) { return idx === 0 ? '신중' : (idx === 1 ? '표준' : '강한 확신'); }
+  function liqPctText(lev) { return (100 / lev).toFixed(1); }
+
   function startPremarket() {
     Sound.init();
     const today = E.kstDateStr(0);
     Game.session = E.getSession(today);
-    Game.conf = { direction: 'long', leverage: CFG.DEFAULT_LEVERAGE };
+    const levs = leveragesOfSession(Game.session);
+    Game.conf = { direction: 'long', leverage: levs[Math.min(1, levs.length - 1)], relicPick: null };
+    Game.relicOpts = [];
     renderPremarket();
     setScreen('premkt');
     cancelAnimationFrame(Game.premRaf);
@@ -3269,12 +4007,90 @@ button{font-family:inherit}
     if (remain <= 0) { confirmPremarket(true); return; }
     Game.premRaf = requestAnimationFrame(premTick);
   }
+  /* v3.1 종목별 레버리지 [3단계] 동적 렌더링 */
+  function renderPremLevCards(s) {
+    const levs = leveragesOfSession(s);
+    const grid = $('#premLevGrid');
+    if (!grid) return;
+    const key = s.seed + '|' + levs.join(',');
+    if (grid.dataset.for !== key) {
+      grid.dataset.for = key;
+      grid.innerHTML = levs.map(function (lev, idx) {
+        return '<button class="lev-card" data-lev="' + lev + '" type="button" aria-pressed="false">' +
+          '<span class="lev-mult">' + lev + 'x</span>' +
+          '<span class="lev-name">' + leverageTierName(idx) + '</span>' +
+          '<span class="lev-liq">청산 -' + liqPctText(lev) + '%</span></button>';
+      }).join('');
+    }
+    $$('#premLevGrid .lev-card').forEach(function (card) {
+      const on = Number(card.dataset.lev) === Game.conf.leverage;
+      card.classList.toggle('active', on);
+      card.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  /* v3.1 주간 유물 3택 1 (프리장) / 주말 단판용 1개 */
+  function renderPremRelicPick(s) {
+    const today = E.kstDateStr(0);
+    const isWeekend = !!s.isWeekend;
+    Game.save.weeklyRelics = E.normalizeRelicWeek(Game.save.weeklyRelics, today);
+    const rw = E.relicWeekSummary(Game.save.weeklyRelics, today);
+    const owned = isWeekend ? [] : rw.items;
+    const options = E.weeklyRelicOptionsFor(today, owned);
+    Game.relicOpts = options;
+    const full = !isWeekend && rw.full && !rw.todayPicked;
+    const pick = Game.conf.relicPick;
+    const chosenId = pick && pick.relicId ? pick.relicId : null;
+
+    $('#premRelicTitle').textContent = isWeekend ? '주말 단판용 유물 · 1개 선택' : '주간 유물 3택 1';
+    let note = '';
+    if (isWeekend) note = '주간 누적 제외 · 이번 판에만 적용';
+    else if (rw.todayPicked) note = '오늘 선택 완료 · 보유 ' + rw.count + '/' + rw.cap;
+    else if (rw.catchupPending.length) note = '보유 ' + rw.count + '/' + rw.cap + ' · 캐치업 기본 유물 ' + rw.catchupPending.length + '개 자동 지급';
+    else if (rw.full) note = '보유 3/3 · 고르면 교체, 안 고르면 유지';
+    else note = '보유 ' + rw.count + '/' + rw.cap + ' · 최대 3개 누적';
+    $('#premRelicNote').textContent = note;
+
+    const ownedEl = $('#premRelicOwned');
+    if (!isWeekend) {
+      let oh = '';
+      rw.catchupPending.forEach(function (id) {
+        const r = E.weeklyRelicById(id);
+        if (r) oh += '<span class="owned-relic-chip rarity-common" title="캐치업 자동 지급 예정">' + ICON(r.icon, 10) + r.name + ' 자동</span>';
+      });
+      rw.relics.forEach(function (r) {
+        const isTarget = full && chosenId && pick && pick.replaceId === r.id;
+        const canPickTarget = full && chosenId && !rw.todayPicked;
+        oh += '<span class="owned-relic-chip rarity-' + r.rarity + (canPickTarget ? ' pick-target' : '') + (isTarget ? ' active' : '') + '" data-owned="' + r.id + '"' + (canPickTarget ? ' role="button" tabindex="0"' : '') + '>' + ICON(r.icon, 10) + r.name + (isTarget ? ' 교체' : '') + '</span>';
+      });
+      ownedEl.innerHTML = oh;
+    } else ownedEl.innerHTML = '';
+
+    const cardsEl = $('#premRelicCards');
+    cardsEl.innerHTML = options.map(function (r) {
+      const active = chosenId === r.id;
+      return '<button class="relic-card rarity-' + r.rarity + (active ? ' active' : '') + (rw.todayPicked && !active ? ' dimmed' : '') + '" type="button" data-relic="' + r.id + '"' + (rw.todayPicked ? ' disabled' : '') + '>' +
+        '<span class="rc-ico">' + ICON(r.icon, 17) + '</span>' +
+        '<span class="rc-body"><span class="rc-1"><span class="rc-name">' + r.name + '</span><span class="rc-rarity">' + r.rarityLabel + '</span><span class="rc-spec">' + r.specialtyLabel + '</span></span>' +
+        '<span class="rc-effect">' + r.effectShort + '</span></span>' +
+        '<span class="rc-pick-mark">' + (full ? '교체' : '선택') + '</span></button>';
+    }).join('');
+
+    const keepRow = $('#premRelicKeepRow');
+    if (full) {
+      keepRow.hidden = false;
+      $('#relicKeepBtn').classList.toggle('active', !chosenId);
+    } else { keepRow.hidden = true; }
+  }
+
   function renderPremarket() {
     const s = Game.session;
     if (!s) return;
     const dow = DOW_KO[E.dateToDow(s.date)];
     $('#premCode').textContent = s.codeName;
     $('#premMeta').textContent = s.date + ' (' + dow + ') KST · ' + s.marketBanner;
+    const volEl = $('#premVolProfile');
+    volEl.className = 'prem-vol vol-' + (s.volKey || 'standard');
+    volEl.textContent = (s.volLabel || '표준') + ' 업종 · 레버리지 ' + s.leverages.map(function (l) { return l + 'x'; }).join(' / ');
     $('#premHeadline').textContent = s.headline;
     $('#premNewsSub').textContent = '기사 하나와 게이지 두 개가 전부다. 20초 안에 방향과 확신도를 정하라.';
     $('#hgOverheatVal').textContent = String(s.overheat);
@@ -3290,11 +4106,8 @@ button{font-family:inherit}
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    $$('#premLevGrid .lev-card').forEach(function (card) {
-      const on = Number(card.dataset.lev) === Game.conf.leverage;
-      card.classList.toggle('active', on);
-      card.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
+    renderPremLevCards(s);
+    renderPremRelicPick(s);
     const dInfo = E.directionInfo(Game.conf.direction);
     $('#premConfirmText').textContent = '프리장 확정 → 정규장 시작 (' + dInfo.short + ' ' + Game.conf.leverage + 'x)';
     $('#premNote').textContent = '20초가 지나면 현재 선택(' + dInfo.short + ' ' + Game.conf.leverage + 'x)으로 자동 확정됩니다 · 정규장 15초 · 장마감 복기';
@@ -3307,15 +4120,59 @@ button{font-family:inherit}
   }
   function selectConviction(lev) {
     if (!Game.prem) return;
-    if (CFG.LEVERAGES.indexOf(lev) === -1) return;
+    if (leveragesOfSession(Game.session).indexOf(lev) === -1) return;
     Game.conf.leverage = lev;
+    Sound.ui();
+    renderPremarket();
+  }
+  function selectRelicPick(relicId) {
+    const s = Game.session;
+    if (!s || !Game.prem) return;
+    const today = E.kstDateStr(0);
+    const rw = E.relicWeekSummary(Game.save.weeklyRelics, today);
+    if (!s.isWeekend && rw.todayPicked) return;
+    if (!E.weeklyRelicById(relicId)) return;
+    const cur = Game.conf.relicPick;
+    if (s.isWeekend) {
+      Game.conf.relicPick = (cur && cur.relicId === relicId) ? null : { relicId: relicId, mode: 'weekend', replaceId: null };
+    } else if (!rw.full) {
+      Game.conf.relicPick = (cur && cur.relicId === relicId) ? null : { relicId: relicId, mode: 'pick', replaceId: null };
+    } else {
+      if (cur && cur.relicId === relicId) Game.conf.relicPick = null;
+      else Game.conf.relicPick = { relicId: relicId, mode: 'replace', replaceId: (cur && cur.replaceId) || rw.items[0] };
+    }
+    Sound.ui();
+    renderPremarket();
+  }
+  function selectRelicReplaceTarget(ownedId) {
+    const s = Game.session;
+    if (!s || !Game.prem) return;
+    const cur = Game.conf.relicPick;
+    if (!cur || !cur.relicId) return;
+    const rw = E.relicWeekSummary(Game.save.weeklyRelics, E.kstDateStr(0));
+    if (rw.items.indexOf(ownedId) === -1) return;
+    cur.replaceId = ownedId;
+    Sound.ui();
+    renderPremarket();
+  }
+  function keepRelics() {
+    if (!Game.prem) return;
+    const cur = Game.conf.relicPick;
+    Game.conf.relicPick = (cur && !cur.relicId) ? null : { relicId: null, mode: 'keep', replaceId: null };
     Sound.ui();
     renderPremarket();
   }
   function confirmPremarket(auto) {
     if (!Game.prem || Game.screen !== 'premkt') return;
     cancelAnimationFrame(Game.premRaf);
-    const conf = { direction: Game.conf.direction, leverage: Game.conf.leverage };
+    const today = E.kstDateStr(0);
+    const s = Game.session;
+    const choice = Game.conf.relicPick || {};
+    let resolved;
+    try { resolved = E.resolveRelicRun(Game.save.weeklyRelics, today, choice, { weekendOnly: !!(s && s.isWeekend) }); }
+    catch (e) { resolved = { state: Game.save.weeklyRelics, relicIds: [], catchup: [], mode: 'none' }; }
+    if (resolved.applied) { Game.save.weeklyRelics = resolved.state; persist(); }
+    const conf = { direction: Game.conf.direction, leverage: Game.conf.leverage, relicIds: (resolved.relicIds || []).slice(), relicMode: resolved.mode, relicCatchup: resolved.catchup || [] };
     Game.prem = null;
     if (auto) showToast('시간 종료 — 선택한 ' + (conf.direction === 'long' ? '롱' : '숏') + ' ' + conf.leverage + 'x로 자동 확정', 1900);
     Sound.ui();
@@ -3329,14 +4186,16 @@ button{font-family:inherit}
     cancelAnimationFrame(Game.rafId);
     FX.clear();
     Game.run = null;
+    const relicIds = Array.isArray(conf.relicIds) ? conf.relicIds.slice() : [];
     const a = {
       mode: 'official', round: s, session: s, direction: conf.direction, leverage: conf.leverage,
+      relicIds: relicIds, hasForesight: relicIds.indexOf('fair_foresight') !== -1,
       tick: 0, phase: 'countdown', countdownDuration: 1300,
       countdownEndsAt: performance.now() + 1300, step: -1,
       startAt: 0, pausedAt: null, pausedTotal: 0,
       bought: false, buyTick: -1, entryPrice: null, finished: false,
       alarmsFired: [false, false], alarmFx: [null, null],
-      hasForesight: false, foresightShown: false, foresightActive: false,
+      foresightShown: false, foresightActive: false,
       nextBeatSoundAt: 0, result: null, scale: null, optMax: 10
     };
     Game.active = a;
@@ -3351,7 +4210,7 @@ button{font-family:inherit}
     const already = Game.save.lastDailyDate === outcome.date && !!Game.save.lastDailyRun;
     if (already) { info.seasonRes = { recorded: false, reason: 'already', summary: E.summarizeSeason(Game.save.season, outcome.date) }; info.summaryAfter = info.seasonRes.summary; return info; }
     Game.save.lastDailyDate = outcome.date;
-    Game.save.lastDailyRun = { seed: outcome.seed, direction: outcome.direction, leverage: outcome.leverage, buyTick: outcome.bought ? outcome.buyTick : -1, sellTick: outcome.bought ? outcome.sellTick : -1 };
+    Game.save.lastDailyRun = { seed: outcome.seed, direction: outcome.direction, leverage: outcome.leverage, buyTick: outcome.bought ? outcome.buyTick : -1, sellTick: outcome.bought ? outcome.sellTick : -1, relics: (outcome.relics || []).slice() };
     if (!collectedSet().has(outcome.date)) {
       Game.save.collectedDates.push(outcome.date);
       Game.save.collectedDates.sort();
@@ -3367,6 +4226,11 @@ button{font-family:inherit}
     info.seasonRes = res;
     info.summaryAfter = res.summary;
     info.recorded = true;
+    /* v3.1 주말 스페셜 완료 배지 기록 (토·일 공식 런 결과) */
+    if (outcome.isWeekend) {
+      const wk = E.weekendRecordFor(outcome.date, outcome.finalScorePct, outcome.grade === 'X' ? 'C' : outcome.grade);
+      if (wk) Game.save.weekend = wk;
+    }
     persist();
     return info;
   }
@@ -3410,7 +4274,11 @@ button{font-family:inherit}
     else if (!outcome.bought) chips.push('<span class="rc-chip">관망 0%</span>');
     else if (outcome.directionHit) chips.push('<span class="rc-chip good">' + ICON('check', 12) + '방향 적중 +' + CFG.DIRECTION_BONUS_PCT + '%p</span>');
     else chips.push('<span class="rc-chip bad">방향 빗나감</span>');
-    if (outcome.frontRunHit) chips.push('<span class="rc-chip legend">' + ICON('eye', 12) + '선반영 적중 +' + CFG.FRONTRUN_BONUS_PCT + '%p</span>');
+    if (outcome.shielded) chips.push('<span class="rc-chip legend">' + ICON('shield', 12) + '인터락 실드 생존</span>');
+    if (outcome.perfectExit) chips.push('<span class="rc-chip legend">' + ICON('target', 12) + 'PERFECT EXIT ×' + outcome.perfectExitMult + '</span>');
+    if (outcome.nearMiss) chips.push('<span class="rc-chip legend">' + ICON('pulse', 12) + 'NEAR MISS +' + outcome.nearMissBonusPct + '%p</span>');
+    (outcome.relicMults || []).forEach(function (rm) { chips.push('<span class="rc-chip legend">' + ICON(rm.icon, 12) + rm.name + ' ×' + rm.value + '</span>'); });
+    if (outcome.frontRunHit) chips.push('<span class="rc-chip legend">' + ICON('eye', 12) + '선반영 적중 +' + (outcome.frontRunBonusPct + (outcome.frontRunRelicPct || 0)) + '%p</span>');
     if (outcome.reversalNotes && outcome.reversalNotes.length) chips.push('<span class="rc-chip bad">' + ICON('alert', 12) + '역반응 ' + outcome.reversalNotes.length + '회</span>');
     if (recInfo.newlyCollected) chips.push('<span class="rc-chip good">' + ICON('check', 12) + '코드네임 수집</span>');
     if (recInfo.seasonRes && recInfo.seasonRes.recorded) chips.push('<span class="rc-chip">' + ICON('trophy', 12) + '주간 시즌 +' + recInfo.seasonRes.appliedPct + '%p 반영</span>');
@@ -3425,20 +4293,45 @@ button{font-family:inherit}
       value: fmtSigned(outcome.basePct, 1, '%'),
       cls: outcome.basePct >= 0 ? 'pos' : 'neg',
       sub: outcome.bought
-        ? (outcome.liquidated ? '강제 청산 -100%' : '진입 ' + fmtSigned(outcome.entryPct, 2, '%') + ' → 청산 ' + fmtSigned(outcome.exitPct, 2, '%'))
+        ? (outcome.liquidated ? '강제 청산 -100%' : (outcome.shielded ? '인터락 실드 생존 (-100% → ' + fmtSigned(outcome.basePct, 1, '%') + ')' : '진입 ' + fmtSigned(outcome.entryPct, 2, '%') + ' → 청산 ' + fmtSigned(outcome.exitPct, 2, '%')))
         : '관망 (진입 안 함)'
     });
+    if (outcome.relicMult && outcome.relicMult !== 1) {
+      lines.push({
+        label: '주간 유물 배율',
+        value: '×' + outcome.relicMult,
+        cls: 'gold',
+        sub: (outcome.relicMults || []).map(function (m) { return m.name + ' ×' + m.value; }).join(' · ')
+      });
+    }
+    if (outcome.perfectExit) {
+      lines.push({
+        label: '퍼펙트 익절 (' + outcome.achievementPct + '% 구간)',
+        value: '×' + outcome.perfectExitMult,
+        cls: 'gold',
+        sub: '이론 최고의 90% 이상 구간 익절' + (outcome.sniperExit ? ' · 스나이퍼 익절 증폭' : '')
+      });
+    }
+    if (outcome.nearMiss) {
+      lines.push({
+        label: '니어미스 회피 보너스',
+        value: '+' + outcome.nearMissBonusPct + '%p',
+        cls: 'gold',
+        sub: '수익률 ' + outcome.minPnlPct + '%까지 청산선을 찍었다가 생존 후 수익 익절'
+      });
+    }
     lines.push({
       label: '방향 적중 보너스',
       value: '+' + outcome.directionBonusPct + '%p',
       cls: outcome.directionBonusPct > 0 ? 'pos' : 'dim',
       sub: '종가 ' + fmtSigned(outcome.closePct, 2, '%') + ' ' + (outcome.closePct >= 0 ? '상승' : '하락') + ' 마감 · ' + outcome.directionShort + ' 베팅 ' + (outcome.directionHit ? '적중' : (canBonus ? '빗나감' : (outcome.liquidated ? '청산되어 없음' : '미진입')))
     });
+    const frTotal = outcome.frontRunBonusPct + (outcome.frontRunRelicPct || 0);
     lines.push({
       label: '선반영 판정 보너스',
-      value: '+' + outcome.frontRunBonusPct + '%p',
-      cls: outcome.frontRunBonusPct > 0 ? 'gold' : 'dim',
-      sub: outcome.frontRunHit ? outcome.frontRunReason : (canBonus ? '선반영(역반응)·과열 숏 신호와 내 방향 불일치' : (outcome.liquidated ? '청산되어 없음' : '미진입'))
+      value: '+' + frTotal + '%p',
+      cls: frTotal > 0 ? 'gold' : 'dim',
+      sub: outcome.frontRunHit ? (outcome.frontRunReason + (outcome.frontRunRelicPct ? ' · 하락 급강하 +' + outcome.frontRunRelicPct + '%p' : '')) : (canBonus ? '선반영(역반응)·과열 숏 신호와 내 방향 불일치' : (outcome.liquidated ? '청산되어 없음' : '미진입'))
     });
     lines.push({
       label: '타이밍 달성률',
@@ -3450,7 +4343,7 @@ button{font-family:inherit}
     lines.forEach(function (ln) {
       bdHtml += '<div class="co-line show ' + ln.cls + '"><div class="col-label"><span class="col-main">' + ln.label + '</span><span class="col-sub">' + ln.sub + '</span></div><div class="col-value">' + ln.value + '</div></div>';
     });
-    bdHtml += '<div class="co-line co-final show"><div class="col-label"><span class="col-main">장마감 스코어</span><span class="col-sub">기본 수익 + 방향 적중 + 선반영</span></div><div class="col-value" id="clFinalVal">' + fmtSigned(outcome.finalScorePct, 1, '%p') + '</div></div>';
+    bdHtml += '<div class="co-line co-final show"><div class="col-label"><span class="col-main">장마감 스코어</span><span class="col-sub">기본 수익 × 유물 × 퍼펙트 + 니어미스 + 방향 적중 + 선반영</span></div><div class="col-value" id="clFinalVal">' + fmtSigned(outcome.finalScorePct, 1, '%p') + '</div></div>';
     $('#clBreakdown').innerHTML = bdHtml;
     $('#clRegret').textContent = outcome.regretLine;
 
@@ -3471,7 +4364,7 @@ button{font-family:inherit}
     const seasonLabel = outcome.isWeekend ? '주간 시즌 (주말 스페셜 매치 — 이번 주 집계)' : '주간 시즌';
     $('#clSeasonLabel').textContent = seasonLabel;
     const sum = (recInfo.summaryAfter) || E.summarizeSeason(Game.save.season, E.kstDateStr(0));
-    $('#clSeason').innerHTML = seasonPanelHtml(sum, { title: sum.isFriday && !outcome.isWeekend ? '주간 성적표 · 금요일 결산' : '주간 시즌' });
+    $('#clSeason').innerHTML = seasonPanelHtml(sum, { title: sum.isFriday && !outcome.isWeekend ? '주간 성적표 · 금요일 결산' : '주간 시즌', weekendBadge: E.weekendBadgeText(Game.save.weekend, E.kstDateStr(0)) });
 
     // links
     const postLink = $('#clPostLink');
@@ -3526,7 +4419,7 @@ button{font-family:inherit}
   function viewSavedDaily() {
     const saved = Game.save.lastDailyRun;
     if (!saved) return;
-    const res = E.replaySession(saved.seed, saved.direction, saved.leverage, saved.buyTick, saved.sellTick);
+    const res = E.replaySession(saved.seed, saved.direction, saved.leverage, saved.buyTick, saved.sellTick, saved.relics || []);
     if (res.valid) showClose(res, { fromSaved: true });
     else {
       Game.save.lastDailyDate = null; Game.save.lastDailyRun = null; persist();
@@ -3600,11 +4493,13 @@ button{font-family:inherit}
     if (official) {
       $('#gKicker').innerHTML = '2단계 · 정규장 · ' + dirShort + ' ' + a.leverage + 'x';
       $('#gTheme').textContent = a.session.codeName;
+      $('#gVolProfile').textContent = (a.session.volProfile || '표준').replace(' · ', ' 업종 · ');
     } else {
       const run = Game.run;
       const st = CFG.STAGES[a.roundIndex];
       $('#gKicker').innerHTML = 'ROUND ' + (a.roundIndex + 1) + '/3 · ' + st.name + (st.boss ? ' ' + ICON('crown', 12) + ' BOSS' : '');
       $('#gTheme').textContent = run.theme.name;
+      $('#gVolProfile').textContent = (run.theme.volProfile || '표준').replace(' · ', ' 업종 · ') + ' · 연습';
     }
 
     const parts = [];
@@ -3613,6 +4508,10 @@ button{font-family:inherit}
       parts.push('<span class="rs-chip ' + (a.direction === 'short' ? 'bad' : 'good') + '">' + ICON(a.direction === 'short' ? 'arrowDown' : 'arrowUp', 11) + ' ' + dInfo.label + ' ' + a.leverage + 'x</span>');
       parts.push('<span class="rs-chip">' + ICON('pulse', 11) + ' 과열도 ' + a.session.overheat + '</span>');
       parts.push('<span class="rs-chip">' + ICON('cpu', 11) + ' 가동률 ' + a.session.utilization + '</span>');
+      (a.relicIds || []).forEach(function (id) {
+        const r = E.weeklyRelicById(id);
+        if (r) parts.push('<span class="rs-chip perk">' + ICON(r.icon, 11) + ' ' + r.name + '</span>');
+      });
       parts.push('<span class="rs-chip score">' + ICON('target', 11) + ' 15초 단판</span>');
     } else {
       const run = Game.run;
@@ -3634,6 +4533,11 @@ button{font-family:inherit}
       build += '<div class="dp-note">방향 ' + E.directionInfo(a.direction).label + ' · 확신도 ' + a.leverage + 'x</div>';
       build += '<div class="dp-note">청산 기준: 기초자산 ' + liqTxt + ' 변동 시 -100%</div>';
       build += '<div class="dp-note">' + (a.direction === 'short' ? '가격이 내려가면 수익(+) · 올라가면 청산' : '가격이 올라가면 수익(+) · 내려가면 청산') + '</div>';
+      (a.relicIds || []).forEach(function (id) {
+        const r = E.weeklyRelicById(id);
+        if (r) build += '<div class="dp-perk rarity-' + r.rarity + '">' + ICON(r.icon, 14) + ' ' + r.name + ' <span style="color:var(--muted);font-weight:800">— ' + r.effectShort + '</span></div>';
+      });
+      build += '<div class="dp-note">퍼펙트 익절 ×' + CFG.PERFECT_EXIT_MULT + ' · 니어미스 +' + CFG.NEAR_MISS_BONUS_PCT + '%p</div>';
       build += '<div class="dp-note">장중 속보 2회 · 15초 뒤 자동 청산</div>';
     } else {
       const run = Game.run;
@@ -3655,13 +4559,14 @@ button{font-family:inherit}
     $('#thermoMax').textContent = '이론 최고 +' + Math.round(a.optMax) + '%';
 
     const badge = $('#pnlBadge');
-    badge.className = 'pnl-badge';
+    badge.className = 'quote-main';
     badge.style.transform = '';
+    $('#pnlValue').style.transform = '';
     $('#pnlTop').textContent = '관망 중';
     $('#pnlValue').textContent = '0.0%';
     $('#pnlSub').textContent = official ? '버튼을 누르면 ' + dirShort + ' 포지션 진입' : '버튼을 누르면 매수 체결';
     const q = $('#quotePct');
-    q.textContent = '+0.00%'; q.className = 'quote-val';
+    q.textContent = '+0.00%'; q.className = 'qm-quote-val';
 
     const alT0 = a.round.alarms[0], alT1 = a.round.alarms[1];
     $('#ah0').className = 'ah-slot'; $('#ah0').innerHTML = '<i class="led"></i>1차 · ' + (alT0.tick * CFG.TICK_MS / 1000).toFixed(1) + 's';
@@ -3855,30 +4760,72 @@ button{font-family:inherit}
     const buyTick = a.bought ? a.buyTick : -1;
     let sellTick = -1;
     if (a.bought) sellTick = opts.reason === 'timeout' ? CFG.TICKS : a.tick;
-    const outcome = E.computeSessionOutcome(a.round, a.direction, a.leverage, buyTick, sellTick);
+    const outcome = E.computeSessionOutcome(a.round, a.direction, a.leverage, buyTick, sellTick, a.relicIds || []);
     a.result = outcome;
     const elapsed = Math.min(CFG.DURATION_MS, elapsedNow(a));
     updateGameHUD(a, elapsed);
 
     const exploded = outcome.liquidated;
+    const impact = !exploded && (outcome.perfectExit || outcome.nearMiss);
     if (opts.reason === 'sold') {
-      Sound.sell(outcome.basePct >= 0);
-      vibrate(outcome.basePct >= 0 ? [15, 30, 25] : [35]);
-      showFloatText((outcome.basePct >= 0 ? '익절 ' : '손절 ') + fmtSigned(outcome.basePct, 1, '%'), outcome.basePct >= 0 ? 'good' : 'bad');
+      if (impact) showImpact(outcome);
+      else {
+        Sound.sell(outcome.basePct >= 0);
+        vibrate(outcome.basePct >= 0 ? [15, 30, 25] : [35]);
+        showFloatText((outcome.basePct >= 0 ? '익절 ' : '손절 ') + fmtSigned(outcome.basePct, 1, '%'), outcome.basePct >= 0 ? 'good' : 'bad');
+      }
     } else if (opts.reason === 'timeout') {
-      if (outcome.bought) Sound.sell(outcome.basePct >= 0);
-      else Sound.timeout();
-      showFloatText(outcome.bought ? '시간 종료 — 자동 청산 ' + fmtSigned(outcome.basePct, 1, '%') : '시간 종료 — 관망 0%', 'neutral');
+      if (impact) showImpact(outcome);
+      else {
+        if (outcome.bought) Sound.sell(outcome.basePct >= 0);
+        else Sound.timeout();
+        showFloatText(outcome.bought ? '시간 종료 — 자동 청산 ' + fmtSigned(outcome.basePct, 1, '%') : '시간 종료 — 관망 0%', 'neutral');
+      }
     } else if (exploded) {
       triggerExplosion(a);
     }
     const recInfo = saveOfficialResult(outcome);
-    const delay = exploded ? (REDUCED_MOTION ? 250 : 1350) : (opts.reason === 'sold' ? 420 : 520);
+    const delay = exploded ? (REDUCED_MOTION ? 250 : 1350) : (impact ? (REDUCED_MOTION ? 700 : 1250) : (opts.reason === 'sold' ? 420 : 520));
     setTimeout(function () {
       if (Game.active !== a) return;
       Game.active = null;
       showClose(outcome, { fromSaved: false, recInfo: recInfo });
     }, delay);
+  }
+
+  /* v3.1 도파민 임팩트 팝업 — 퍼펙트 익절 / 니어미스 회피 */
+  function showImpact(outcome) {
+    const el = $('#impactOverlay');
+    if (!el) return;
+    const per = !!outcome.perfectExit;
+    const nm = !!outcome.nearMiss;
+    el.className = 'impact-overlay ' + (per ? 'perfect' : 'nearmiss');
+    if (per) {
+      $('#impactTag').textContent = 'PERFECT EXIT';
+      $('#impactTitle').textContent = '퍼펙트 익절!';
+      let sub = '이론 최고의 ' + outcome.achievementPct + '% 구간 · 추가 배율 ×' + outcome.perfectExitMult;
+      if (outcome.sniperExit) sub += ' (스나이퍼 익절)';
+      if (nm) sub += ' · 니어미스 회피 +' + outcome.nearMissBonusPct + '%p';
+      $('#impactSub').textContent = sub;
+    } else {
+      $('#impactTag').textContent = 'NEAR MISS';
+      $('#impactTitle').textContent = '니어미스 회피!';
+      $('#impactSub').textContent = '수익률 ' + outcome.minPnlPct + '%까지 청산선을 찍었다가 생존 · 생존 보너스 +' + outcome.nearMissBonusPct + '%p';
+    }
+    el.classList.remove('show');
+    void el.offsetWidth;
+    el.classList.add('show');
+    restartAnim($('#stage'), 'shake');
+    const fl = $('#flashLayer');
+    fl.className = 'flash-layer';
+    void fl.offsetWidth;
+    fl.classList.add('good');
+    if (per) { Sound.perfect(); vibrate([20, 30, 20, 30, 60]); }
+    else { Sound.nearMiss(); vibrate([18, 30, 25]); }
+    setTimeout(function () { el.classList.remove('show'); }, 1300);
+    const c = centerOf($('#chartWrap'));
+    FX.burst(c.x, c.y, { count: per ? 46 : 26, colors: per ? ['#1E8E5A', '#F1F3F5', '#8A93A3'] : ['#F1F3F5', '#8A93A3', '#1E8E5A'], speed: per ? 12 : 8, life: 1000, size: 7, up: true });
+    if (per && outcome.achievementPct >= 98) FX.confetti();
   }
 
   function finishRound(a, opts) {
@@ -3990,8 +4937,9 @@ button{font-family:inherit}
       $('#pnlSub').textContent = '진입 ' + fmtSigned(ePct, 2, '%') + ' → 현재 ' + fmtSigned(pctNow, 2, '%');
     } else if (a.result) {
       const r = a.result;
-      $('#pnlTop').textContent = r.liquidated ? (r.shielded ? '인터락 해제 생존' : '강제 청산') : (r.bought ? '청산 완료' : '관망 종료');
+      $('#pnlTop').textContent = r.liquidated ? (r.shielded ? '인터락 실드 생존' : '강제 청산') : (r.bought ? '청산 완료' : '관망 종료');
       $('#pnlValue').textContent = fmtSigned(pnl, 1, '%');
+      $('#pnlValue').style.transform = '';
       $('#pnlSub').textContent = r.regretLine;
     } else {
       $('#pnlTop').textContent = '관망 중';
@@ -4021,8 +4969,8 @@ button{font-family:inherit}
   }
 
   function heartbeat(a, ts) {
-    const badge = $('#pnlBadge');
-    if (!a.bought || a.result) { badge.style.transform = ''; return; }
+    const pv = $('#pnlValue');
+    if (!a.bought || a.result) { pv.style.transform = ''; return; }
     const L = a.round.prices;
     const pnl = pnlAt(a, L[a.tick]);
     const danger = pnl <= -60;
@@ -4033,7 +4981,7 @@ button{font-family:inherit}
     const beat = Math.exp(-Math.pow(t * 9, 2)) + 0.55 * Math.exp(-Math.pow((t - 0.22) * 11, 2));
     const amp = (0.025 + 0.055 * intensity) * (danger ? 1.35 : 1);
     const scale = 1 + amp * Math.min(1.2, beat);
-    badge.style.transform = 'scale(' + scale.toFixed(4) + ')';
+    pv.style.transform = 'scale(' + scale.toFixed(4) + ')';
 
     if (ts >= a.nextBeatSoundAt) {
       const interval = danger ? 110 : (240 - 120 * intensity);
@@ -4830,9 +5778,26 @@ button{font-family:inherit}
     $$('.dir-btn').forEach(function (b) {
       b.addEventListener('click', function () { Sound.init(); selectDirection(b.dataset.dir); });
     });
-    $$('#premLevGrid .lev-card').forEach(function (card) {
-      card.addEventListener('click', function () { Sound.init(); selectConviction(Number(card.dataset.lev)); });
+    /* v3.1 동적 레버리지 카드 · 주간 유물 카드 — 위임 바인딩 */
+    $('#premLevGrid').addEventListener('click', function (e) {
+      const card = e.target && e.target.closest ? e.target.closest('.lev-card') : null;
+      if (!card) return;
+      Sound.init();
+      selectConviction(Number(card.dataset.lev));
     });
+    $('#premRelicCards').addEventListener('click', function (e) {
+      const card = e.target && e.target.closest ? e.target.closest('.relic-card') : null;
+      if (!card || card.disabled) return;
+      Sound.init();
+      selectRelicPick(card.dataset.relic);
+    });
+    $('#premRelicOwned').addEventListener('click', function (e) {
+      const chip = e.target && e.target.closest ? e.target.closest('.owned-relic-chip[data-owned]') : null;
+      if (!chip) return;
+      Sound.init();
+      selectRelicReplaceTarget(chip.dataset.owned);
+    });
+    $('#relicKeepBtn').addEventListener('click', function () { Sound.init(); keepRelics(); });
     $('#premConfirm').addEventListener('click', function () { Sound.init(); confirmPremarket(false); });
 
     const actionBtn = $('#actionBtn');
@@ -4856,9 +5821,16 @@ button{font-family:inherit}
     $('#againBtn').addEventListener('click', function () { Sound.init(); Sound.ui(); startRun('practice', Game.leverage); });
     $('#lobbyBtn').addEventListener('click', goLobby);
     $('#clLobbyBtn').addEventListener('click', goLobby);
-    $('#portfolioBtn').addEventListener('click', openSheet);
+    /* v3.1 컴팩트 요약 바 + 모달/바텀시트 진입점 */
+    $('#portfolioBtn').addEventListener('click', function () { openSheet('portfolio'); });
+    $('#lobbySeasonBar').addEventListener('click', function () { openSheet('season'); });
+    $('#lobbyRelicBar').addEventListener('click', function () { openSheet('relics'); });
+    $('#lobbyMorePortfolio').addEventListener('click', function () { openSheet('portfolio'); });
+    $$('[data-sheet]').forEach(function (b) {
+      b.addEventListener('click', function () { openSheet(b.dataset.sheet); });
+    });
     $('#sheetClose').addEventListener('click', closeSheet);
-    $('#portfolioSheet').addEventListener('click', function (e) { if (e.target === $('#portfolioSheet')) closeSheet(); });
+    $('#sheetRoot').addEventListener('click', function (e) { if (e.target === $('#sheetRoot')) closeSheet(); });
     document.addEventListener('visibilitychange', onVisibility);
 
     window.addEventListener('keydown', function (e) {
@@ -4873,7 +5845,8 @@ button{font-family:inherit}
         if (code === 'ArrowDown' || code === 'KeyS') { e.preventDefault(); selectDirection('short'); return; }
         if (key === '1' || key === '2' || key === '3' || code === 'Digit1' || code === 'Digit2' || code === 'Digit3') {
           const idx = Number(key) - 1;
-          if (idx >= 0 && idx < CFG.LEVERAGES.length) { e.preventDefault(); selectConviction(CFG.LEVERAGES[idx]); }
+          const levs = leveragesOfSession(Game.session);
+          if (idx >= 0 && idx < levs.length) { e.preventDefault(); selectConviction(levs[idx]); }
           return;
         }
         if (code === 'Space' || code === 'Enter') { e.preventDefault(); if (!e.repeat) { Sound.init(); confirmPremarket(false); } return; }
@@ -4921,7 +5894,8 @@ button{font-family:inherit}
   /* test / verification hooks */
   E.ui = {
     Game: Game, startPremarket: startPremarket, renderPremarket: renderPremarket, selectDirection: selectDirection,
-    selectConviction: selectConviction, confirmPremarket: confirmPremarket, beginOfficial: beginOfficial,
+    selectConviction: selectConviction, selectRelicPick: selectRelicPick, selectRelicReplaceTarget: selectRelicReplaceTarget, keepRelics: keepRelics,
+    confirmPremarket: confirmPremarket, beginOfficial: beginOfficial, showImpact: showImpact,
     finishOfficial: finishOfficial, showClose: showClose, viewSavedDaily: viewSavedDaily, saveOfficialResult: saveOfficialResult,
     onStartClick: onStartClick, refreshLobby: refreshLobby, updateTopbar: updateTopbar,
     startRun: startRun, beginRound: beginRound, setupGameUI: setupGameUI, onPrimaryAction: onPrimaryAction,
@@ -4930,7 +5904,8 @@ button{font-family:inherit}
     buildSessionShareText: buildSessionShareText, buildShareText: buildShareText,
     openSheet: openSheet, closeSheet: closeSheet, toggleSound: toggleSound, selectLeverage: selectLeverage,
     goLobby: goLobby, settleRunEarly: settleRunEarly, tryEndRunHere: tryEndRunHere, renderRecords: renderRecords,
-    seasonPanelHtml: seasonPanelHtml
+    seasonPanelHtml: seasonPanelHtml, sheetBodyHtml: sheetBodyHtml, relicRowHtml: relicRowHtml,
+    leveragesOfSession: leveragesOfSession
   };
 })();
 </script>
