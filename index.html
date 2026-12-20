@@ -1292,19 +1292,20 @@ html,body{background:#06080B;letter-spacing:-0.012em}
 .ll-custom-btn:hover{border-color:var(--line-strong);background:var(--surface2)}
 .ll-custom-btn:active{transform:translateY(1px)}
 
-/* Full-Bleed 3D WebGL Diorama Viewport */
+/* Full-Bleed 3D WebGL Diorama Viewport — sized to fit 100dvh without cutting off joystick */
 .ll-stage{
   position:relative;
-  height:clamp(310px, 46dvh, 420px);
+  height:clamp(220px, calc(100dvh - 265px), 390px);
   background:#0B1018;
   border:1px solid var(--line2);
   border-radius:6px;
   overflow:hidden;
-  cursor:crosshair;
+  cursor:grab;
 }
+.ll-stage.is-dragging{cursor:grabbing}
 @media (min-width:960px){
   .ll-stage{
-    height:clamp(490px, 58dvh, 600px);
+    height:clamp(320px, calc(100dvh - 305px), 560px);
     aspect-ratio:auto;
     max-height:none;
   }
@@ -1418,15 +1419,20 @@ html,body{background:#06080B;letter-spacing:-0.012em}
 .ll-feed-tag{font-size:8.5px;padding:1.5px 5px;border-radius:3px}
 .ll-feed-line{font-size:10.5px}
 
-/* Sticky Primary CTA on Mobile & Crisp Play Deck on Desktop */
+/* Mobile & Desktop Play Deck — never covers the 3D stage or joystick */
 @media (max-width:959px){
-  .lobby-controls{
-    position:sticky;bottom:0;z-index:12;
-    background:rgba(9,11,14,0.96);
-    padding:8px 0 calc(6px + env(safe-area-inset-bottom));
-    border-top:1px solid var(--line);
-    margin:0 -10px;padding-left:10px;padding-right:10px;
-  }
+  #screen-lobby{padding:6px 8px 14px}
+  .lobby-wrap{gap:6px}
+  .live-lobby{padding:6px;gap:5px}
+  .ll-head{display:none}
+  .lobby-controls{position:static;padding:0;margin:0;border-top:0;background:transparent}
+  .cta{height:48px;font-size:15.5px}
+  .mode-pill{padding:6px 8px;font-size:11.5px}
+}
+@media (min-width:960px){
+  #screen-lobby{padding:10px 20px 14px}
+  .lobby-wrap{gap:8px 16px}
+  .live-lobby{padding:7px;gap:5px}
 }
 .mode-pills{background:var(--panel3);border:1px solid var(--line2);padding:3px;border-radius:7px}
 .mode-pill{padding:8px 10px;border-radius:5px;font-size:12px;font-weight:700}
@@ -1537,7 +1543,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
             <div class="ll-cam-bar">
               <button class="ll-cam-btn" id="llCamBtn" type="button" aria-label="카메라 시점 전환"><span data-ic="eye" data-size="12"></span><span>3D 팔로우</span></button>
             </div>
-            <div class="ll-controls-tip" aria-hidden="true">WASD · 클릭 이동 · Shift 대시 · Space 점프 · E 상호작용 · V 시점</div>
+            <div class="ll-controls-tip" aria-hidden="true">WASD 이동 · 드래그 시점 · 휠 줌 · 클릭 이동 · Shift 대시 · V 전체맵</div>
             <div class="ll-barrage" id="llBarrage" aria-hidden="true"></div>
             <div class="ll-interact-hint" id="llActHint" hidden></div>
             <div class="ll-joystick" id="llJoystick" role="application" aria-label="이동 조이스틱">
@@ -4805,7 +4811,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
       raf: 0, lastTs: 0, avatars: new Map(),
       me: { x: 600, y: 600, vx: 0, vy: 0, velX: 0, velY: 0, dir: 'down', zone: 'plaza', action: 'idle', sitId: '', sitting: false,
         jumpStart: 0, jumpDur: 500, landSquash: 0, dashing: false, emote: null, bubble: null, lastSig: '', lastSendAt: 0, gotFirstInit: false },
-      cam: { x: 600, y: 580, zoom: 1, mode: 'follow', shake: 0, initialized: false },
+      cam: { x: 600, y: 580, zoom: 1, zoomDist: 1.0, curZoomDist: 1.0, freeOrbit: false, orbitYaw: 0, orbitPitch: 0, curYaw: 0, curPitch: 0, mode: 'follow', shake: 0, initialized: false },
       target: null,
       particles: [],
       dustTimer: 0,
@@ -7611,9 +7617,18 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     return 0;
   }
 
+  function worldResetCameraView() {
+    const cam = Game.world && Game.world.cam;
+    if (!cam) return;
+    cam.freeOrbit = false;
+    cam.orbitYaw = 0;
+    cam.orbitPitch = 0;
+  }
+
   function worldToggleCamera() {
     const W = Game.world;
     W.cam.mode = W.cam.mode === 'follow' ? 'overview' : 'follow';
+    worldResetCameraView();
     const btn = $('#llCamBtn');
     if (btn) {
       btn.innerHTML = ICON('eye', 12) + '<span>' + (W.cam.mode === 'follow' ? '3D 팔로우' : '전체 맵') + '</span>';
@@ -8217,21 +8232,38 @@ html,body{background:#06080B;letter-spacing:-0.012em}
 
     const W = Game.world;
     const cam = W.cam;
-    /* 1.8x Close 3D Follow Camera vs Full Diorama Overview */
+    /* Smooth zoom & orbit interpolation */
+    const zk = 1 - Math.exp(-11 * dt);
+    cam.curZoomDist = (cam.curZoomDist || 1.0) + ((cam.zoomDist || 1.0) - (cam.curZoomDist || 1.0)) * zk;
+    const ok = 1 - Math.exp(-(cam.freeOrbit ? 16 : 8.5) * dt);
+    cam.curYaw = (cam.curYaw || 0) + ((cam.orbitYaw || 0) - (cam.curYaw || 0)) * ok;
+    cam.curPitch = (cam.curPitch || 0) + ((cam.orbitPitch || 0) - (cam.curPitch || 0)) * ok;
+
     let desiredPos, desiredLook;
     if (cam.mode === 'overview') {
-      desiredPos = new window.THREE.Vector3(60, 108, 122);
+      const oDist = 135 * cam.curZoomDist;
+      const oPitch = E.clamp(0.92 + cam.curPitch, 0.42, 1.42);
+      const oHoriz = oDist * Math.cos(oPitch);
+      const oVert = oDist * Math.sin(oPitch);
+      desiredPos = new window.THREE.Vector3(60 + Math.sin(cam.curYaw) * oHoriz, oVert, 42 + Math.cos(cam.curYaw) * oHoriz);
       desiredLook = new window.THREE.Vector3(60, 0, 42);
     } else {
-      const tx = E.clamp(cam.x * 0.1, 14, 106);
-      const tz = E.clamp(cam.y * 0.1, 14, 68);
-      const dist = rw < 520 ? 27 : 23;
+      const tx = E.clamp(cam.x * 0.1, 12, 108);
+      const tz = E.clamp(cam.y * 0.1, 12, 70);
+      const baseDist = (rw < 520 ? 33 : 29) * cam.curZoomDist;
+      const pitch = E.clamp(0.76 + cam.curPitch, 0.34, 1.32);
+      const horiz = baseDist * Math.cos(pitch);
+      const vert = baseDist * Math.sin(pitch);
       const sx = cam.shake > 0.1 ? (Math.random() - 0.5) * cam.shake * 0.25 : 0;
       const sz = cam.shake > 0.1 ? (Math.random() - 0.5) * cam.shake * 0.25 : 0;
-      desiredPos = new window.THREE.Vector3(tx + sx, dist * 1.02, tz + dist * 1.06 + sz);
+      desiredPos = new window.THREE.Vector3(
+        tx + Math.sin(cam.curYaw) * horiz + sx,
+        1.8 + vert,
+        tz + Math.cos(cam.curYaw) * horiz + sz
+      );
       desiredLook = new window.THREE.Vector3(tx, 1.8, tz);
     }
-    const ck = 1 - Math.exp(-7.5 * dt);
+    const ck = 1 - Math.exp(-(cam.freeOrbit ? 14 : 7.5) * dt);
     W3D.camPos.lerp(desiredPos, ck);
     W3D.camLook.lerp(desiredLook, ck);
     W3D.camera.position.copy(W3D.camPos);
@@ -8316,7 +8348,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
       ix = (W.keys.right ? 1 : 0) - (W.keys.left ? 1 : 0);
       iy = (W.keys.down ? 1 : 0) - (W.keys.up ? 1 : 0);
       if (W.joy.active) { ix += W.joy.dx; iy += W.joy.dy; }
-      if (Math.hypot(ix, iy) >= 0.12) { manualInput = true; W.target = null; }
+      if (Math.hypot(ix, iy) >= 0.12) { manualInput = true; W.target = null; if (W.cam.freeOrbit) worldResetCameraView(); }
     } else {
       W.keys.up = W.keys.down = W.keys.left = W.keys.right = W.keys.shift = false;
       W.target = null;
@@ -8474,6 +8506,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
 
   function worldJump() {
     if (Game.screen !== 'lobby' || Game.sheetOpen) return false;
+    worldResetCameraView();
     const me = Game.world.me;
     if (me.sitting) { me.sitting = false; me.sitId = ''; }
     me.jumpStart = Date.now(); me.jumpDur = 500; me.action = 'jump';
@@ -8484,6 +8517,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
 
   function worldToggleSit() {
     if (Game.screen !== 'lobby' || Game.sheetOpen) return false;
+    worldResetCameraView();
     const me = Game.world.me;
     if (me.sitting) { me.sitting = false; me.sitId = ''; me.action = 'idle'; return true; }
     const seat = E.nearestWorldSeat(me.x, me.y);
@@ -8509,6 +8543,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
 
   function worldInteract() {
     if (Game.screen !== 'lobby' || Game.sheetOpen) return null;
+    worldResetCameraView();
     const me = Game.world.me;
     const obj = E.nearestWorldObject(me.x, me.y);
     if (!obj) { showToast('가까운 오브젝트로 이동하거나 바닥을 탭하세요', 1300); return null; }
@@ -8566,7 +8601,8 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, rect.width, rect.height);
     const overviewScale = Math.min(rect.width / 1200, rect.height / 800);
-    const scale = Game.world.cam.mode === 'overview' ? overviewScale : Math.max(0.95, Math.min(1.45, rect.width / 540));
+    const zf = (Game.world.cam && Game.world.cam.curZoomDist) ? Game.world.cam.curZoomDist : 1.0;
+    const scale = (Game.world.cam.mode === 'overview' ? overviewScale : Math.max(0.95, Math.min(1.45, rect.width / 540))) / zf;
     const viewW = rect.width / scale, viewH = rect.height / scale;
     const cx = Game.world.cam.mode === 'overview' ? 600 : (viewW >= 1200 ? 600 : E.clamp(Game.world.cam.x, viewW / 2, 1200 - viewW / 2));
     const cy = Game.world.cam.mode === 'overview' ? 400 : (viewH >= 800 ? 400 : E.clamp(Game.world.cam.y, viewH / 2, 800 - viewH / 2));
@@ -8841,55 +8877,145 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     if (sitBtn) sitBtn.addEventListener('click', function (e) { e.preventDefault(); worldToggleSit(); });
     if (camBtn) camBtn.addEventListener('click', function (e) { e.preventDefault(); worldToggleCamera(); });
 
-    const canvas = $('#fabWorldCanvas');
-    if (canvas) canvas.addEventListener('click', function (e) {
-      if (Game.sheetOpen || Game.screen !== 'lobby') return;
-      const m = worldCanvasSetup();
-      if (!m) return;
-      const rect = canvas.getBoundingClientRect();
-      const sx = e.clientX - rect.left;
-      const sy = e.clientY - rect.top;
-
-      /* 1) Interactive Minimap click */
-      const mr = Game.world.minimapRect;
-      if (mr && sx >= mr.x && sx <= mr.x + mr.w && sy >= mr.y && sy <= mr.y + mr.h) {
-        const tx = E.clamp(((sx - mr.x) / mr.w) * 1200, 24, 1176);
-        const ty = E.clamp(((sy - mr.y) / mr.h) * 800, 40, 776);
-        Game.world.target = { x: tx, y: ty, objId: '', seatId: '', t0: Date.now() };
-        Sound.init(); Sound.ui();
-        return;
-      }
-
-      /* 2) Convert screen click -> world (x, y) via 3D Raycaster (or 2D fallback) */
-      let wx, wy;
-      if (W3D.ok && W3D.raycaster && W3D.camera) {
-        const ndc = new window.THREE.Vector2((sx / rect.width) * 2 - 1, -(sy / rect.height) * 2 + 1);
-        W3D.raycaster.setFromCamera(ndc, W3D.camera);
-        const hit = new window.THREE.Vector3();
-        if (!W3D.raycaster.ray.intersectPlane(W3D.groundPlane, hit)) return;
-        wx = hit.x * 10; wy = hit.z * 10;
-      } else {
-        wx = (sx - m.ox) / m.scale;
-        wy = (sy - m.oy) / m.scale;
-      }
-
-      const me = Game.world.me;
-      if (Math.hypot(wx - me.x, wy - me.y) <= 32) {
-        Sound.init(); Sound.ui(); openSheet('avatar');
-        return;
-      }
-
-      const hitObj = E.nearestWorldObject(wx, wy);
-      const hitSeat = !hitObj ? E.nearestWorldSeat(wx, wy) : null;
-      const clamped = E.clampWorldPos(hitObj ? hitObj.x : (hitSeat ? hitSeat.x : wx), hitObj ? (hitObj.y + 28) : (hitSeat ? hitSeat.y : wy));
-      Game.world.target = {
-        x: clamped.x, y: clamped.y,
-        objId: hitObj ? hitObj.id : '',
-        seatId: hitSeat ? hitSeat.id : '',
-        t0: Date.now()
-      };
-      Sound.init();
+    /* Snap camera back when pressing lobby social buttons (vote, emote, yield) */
+    ['#llVoteLong', '#llVoteShort', '#llGaugeBtn', '#llEmotes'].forEach(function (sel) {
+      const el = $(sel);
+      if (el) el.addEventListener('click', function () { worldResetCameraView(); });
     });
+
+    const canvas = $('#fabWorldCanvas');
+    const stageEl = $('#llStage');
+    if (canvas) {
+      /* 1) PC Mouse Wheel Zoom */
+      canvas.addEventListener('wheel', function (e) {
+        if (Game.sheetOpen || Game.screen !== 'lobby') return;
+        e.preventDefault();
+        const cam = Game.world.cam;
+        const factor = e.deltaY > 0 ? 1.11 : 0.90;
+        cam.zoomDist = E.clamp((cam.zoomDist || 1.0) * factor, 0.55, 2.25);
+      }, { passive: false });
+
+      /* 2) Unified Pointer Gestures: 2-Finger Pinch Zoom + 1-Finger/Click Drag Orbit + Short Tap-to-Move */
+      const activePtrs = new Map();
+      let dragState = null;
+      let prevPinchDist = 0;
+      let lastPinchEnd = 0;
+
+      const handleShortTap = function (clientX, clientY) {
+        const m = worldCanvasSetup();
+        if (!m) return;
+        const rect = canvas.getBoundingClientRect();
+        const sx = clientX - rect.left;
+        const sy = clientY - rect.top;
+
+        /* Interactive Minimap click */
+        const mr = Game.world.minimapRect;
+        if (mr && sx >= mr.x && sx <= mr.x + mr.w && sy >= mr.y && sy <= mr.y + mr.h) {
+          const tx = E.clamp(((sx - mr.x) / mr.w) * 1200, 24, 1176);
+          const ty = E.clamp(((sy - mr.y) / mr.h) * 800, 40, 776);
+          worldResetCameraView();
+          Game.world.target = { x: tx, y: ty, objId: '', seatId: '', t0: Date.now() };
+          Sound.init(); Sound.ui();
+          return;
+        }
+
+        /* Convert screen tap -> world (x, y) via 3D Raycaster (or 2D fallback) */
+        let wx, wy;
+        if (W3D.ok && W3D.raycaster && W3D.camera) {
+          const ndc = new window.THREE.Vector2((sx / rect.width) * 2 - 1, -(sy / rect.height) * 2 + 1);
+          W3D.raycaster.setFromCamera(ndc, W3D.camera);
+          const hit = new window.THREE.Vector3();
+          if (!W3D.raycaster.ray.intersectPlane(W3D.groundPlane, hit)) return;
+          wx = hit.x * 10; wy = hit.z * 10;
+        } else {
+          wx = (sx - m.ox) / m.scale;
+          wy = (sy - m.oy) / m.scale;
+        }
+
+        const me = Game.world.me;
+        if (Math.hypot(wx - me.x, wy - me.y) <= 32) {
+          Sound.init(); Sound.ui(); openSheet('avatar');
+          return;
+        }
+
+        const hitObj = E.nearestWorldObject(wx, wy);
+        const hitSeat = !hitObj ? E.nearestWorldSeat(wx, wy) : null;
+        const clamped = E.clampWorldPos(hitObj ? hitObj.x : (hitSeat ? hitSeat.x : wx), hitObj ? (hitObj.y + 28) : (hitSeat ? hitSeat.y : wy));
+        worldResetCameraView();
+        Game.world.target = {
+          x: clamped.x, y: clamped.y,
+          objId: hitObj ? hitObj.id : '',
+          seatId: hitSeat ? hitSeat.id : '',
+          t0: Date.now()
+        };
+        Sound.init();
+      };
+
+      canvas.addEventListener('pointerdown', function (e) {
+        if (Game.sheetOpen || Game.screen !== 'lobby') return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        if (activePtrs.size === 1) {
+          dragState = { pid: e.pointerId, startX: e.clientX, startY: e.clientY, lastX: e.clientX, lastY: e.clientY, dragged: false };
+          prevPinchDist = 0;
+        } else if (activePtrs.size === 2) {
+          dragState = null;
+          const pts = Array.from(activePtrs.values());
+          prevPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        }
+      });
+
+      canvas.addEventListener('pointermove', function (e) {
+        if (!activePtrs.has(e.pointerId)) return;
+        activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePtrs.size === 2) {
+          e.preventDefault();
+          const pts = Array.from(activePtrs.values());
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (prevPinchDist > 8 && dist > 8) {
+            const cam = Game.world.cam;
+            cam.zoomDist = E.clamp((cam.zoomDist || 1.0) * (prevPinchDist / dist), 0.55, 2.25);
+          }
+          prevPinchDist = dist;
+          lastPinchEnd = Date.now();
+          return;
+        }
+
+        if (dragState && dragState.pid === e.pointerId) {
+          const totalMoved = Math.hypot(e.clientX - dragState.startX, e.clientY - dragState.startY);
+          if (totalMoved >= 7) {
+            if (!dragState.dragged) {
+              dragState.dragged = true;
+              if (stageEl) stageEl.classList.add('is-dragging');
+            }
+            const dx = e.clientX - dragState.lastX;
+            const dy = e.clientY - dragState.lastY;
+            const cam = Game.world.cam;
+            cam.freeOrbit = true;
+            cam.orbitYaw = (cam.orbitYaw || 0) - dx * 0.0072;
+            cam.orbitPitch = E.clamp((cam.orbitPitch || 0) + dy * 0.0055, -0.34, 0.54);
+          }
+          dragState.lastX = e.clientX;
+          dragState.lastY = e.clientY;
+        }
+      });
+
+      const endPtr = function (e) {
+        const wasSingleTap = !!(dragState && dragState.pid === e.pointerId && !dragState.dragged && activePtrs.size === 1 && (Date.now() - lastPinchEnd > 220));
+        activePtrs.delete(e.pointerId);
+        if (activePtrs.size < 2) prevPinchDist = 0;
+        if (dragState && dragState.pid === e.pointerId) dragState = null;
+        if (stageEl) stageEl.classList.remove('is-dragging');
+        if (wasSingleTap && e.type === 'pointerup' && !Game.sheetOpen && Game.screen === 'lobby') {
+          handleShortTap(e.clientX, e.clientY);
+        }
+      };
+      canvas.addEventListener('pointerup', endPtr);
+      canvas.addEventListener('pointercancel', endPtr);
+      canvas.addEventListener('lostpointercapture', endPtr);
+    }
   }
   function worldInit() {
     renderBoardSpark();
