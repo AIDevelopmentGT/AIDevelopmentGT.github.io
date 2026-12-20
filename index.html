@@ -1533,6 +1533,68 @@ html,body{background:#06080B;letter-spacing:-0.012em}
 .news-card,.hg-card,.dir-btn,.lev-card,.relic-card{border-radius:var(--radius);border-color:var(--line2)}
 .dir-btn:hover,.lev-card:hover,.relic-card:hover{border-color:var(--line-strong)}
 .dir-btn:active,.lev-card:active,.relic-card:active{transform:translateY(1px)}
+
+/* ===== v6.1 build version · mode separation · official confirm ===== */
+.build-ver{font-family:var(--num);font-weight:800;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.lobby-footer{grid-column:1 / -1;position:sticky;bottom:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:2px -2px 0;padding:7px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg);font-size:10px;font-weight:600;color:var(--dim);letter-spacing:.01em}
+.lobby-footer .lf-left{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lobby-footer .lf-sep{color:var(--line-strong)}
+.lobby-footer .build-ver{flex:0 0 auto;color:var(--muted);font-size:10.5px}
+.game-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--dim);padding:0 1px}
+.game-meta .build-ver{color:var(--muted);font-size:10px}
+.prem-ver{margin-top:5px;font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--dim)}
+.prem-ver .build-ver{color:var(--muted);font-size:10px}
+.screen-ver{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--dim);padding:4px 2px 0}
+.screen-ver .build-ver{color:var(--muted);font-size:10px}
+.rc-ver{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px;font-size:9.5px;font-weight:700;letter-spacing:.05em;color:var(--dim)}
+.rc-ver .build-ver{color:var(--muted);font-size:10px}
+
+/* mode tabs — official (bright) vs practice (green) clearly separated */
+.mode-pills{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:transparent;border:0;padding:0;border-radius:0}
+.mode-pill{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:3px;min-height:48px;padding:8px 10px;border:1px solid var(--line2);border-radius:var(--radius);background:var(--panel);color:var(--muted);text-align:left;white-space:normal;transition:background .12s,color .12s,border-color .12s,transform .06s}
+.mode-pill:hover{color:var(--text);border-color:var(--line-strong)}
+.mode-pill:active{transform:translateY(1px)}
+.mode-pill .mp-top{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}
+.mode-pill .mp-label{font-size:13px;font-weight:800;letter-spacing:-.01em}
+.mode-pill .mp-tag{flex:0 0 auto;font-family:var(--num);font-size:8.5px;font-weight:800;letter-spacing:.04em;padding:1px 5px;border-radius:2px;border:1px solid var(--line2);color:var(--muted);background:var(--panel3)}
+.mode-pill .mp-sub{display:block;font-size:9.5px;font-weight:600;letter-spacing:-.01em;color:var(--dim);line-height:1.25}
+.mode-pill.official{border-left:3px solid var(--bright)}
+.mode-pill.official.active{background:var(--bright);border-color:var(--bright);color:#090B0E}
+.mode-pill.official.active .mp-sub{color:#3A424F}
+.mode-pill.official.active .mp-tag{background:#090B0E;border-color:#090B0E;color:var(--bright)}
+.mode-pill.official.done:not(.active){border-left-color:var(--green)}
+.mode-pill.practice{border-left:3px solid var(--green)}
+.mode-pill.practice.active{background:var(--green-tint);border-color:var(--green);color:#D8EEE2}
+.mode-pill.practice.active .mp-sub{color:#8FB9A4}
+.mode-pill.practice.active .mp-tag{border-color:var(--green);background:var(--green-deep);color:#E8F5EE}
+
+/* CTA — official bright solid vs practice green outline */
+.cta{height:58px;display:flex;align-items:center;justify-content:center;gap:10px}
+.cta .cta-stack{display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.12}
+.cta .cta-main{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.cta .cta-sub{font-size:10px;font-weight:700;letter-spacing:.01em;opacity:.7}
+.cta.official-cta{background:var(--bright);border:1px solid var(--bright);color:#090B0E}
+.cta.official-cta:hover{background:#FFFFFF}
+.cta.official-cta .cta-sub{color:#2B3038;opacity:1}
+.cta.official-cta.done{background:var(--surface);border-color:var(--line-strong);color:var(--bright)}
+.cta.official-cta.done .cta-sub{color:var(--muted)}
+.cta.practice-cta{background:var(--green-tint);border:1px solid var(--green);color:#D8EEE2}
+.cta.practice-cta:hover{background:#123122;border-color:#27A66B}
+.cta.practice-cta .cta-sub{color:#8FB9A4;opacity:1}
+@media (max-width:959px){
+  .mode-pill{min-height:46px;padding:7px 9px}
+  .mode-pill .mp-label{font-size:12px}
+  .cta{height:54px}
+  .cta .cta-main{font-size:15.5px}
+  .cta .cta-sub{font-size:9.5px}
+}
+
+/* official run confirm sheet */
+.confirm-msg{font-size:16.5px;font-weight:800;letter-spacing:-.015em;color:var(--bright);line-height:1.45;margin:4px 0 9px;word-break:keep-all}
+.confirm-meta{font-family:var(--num);font-size:10.5px;font-weight:700;color:var(--muted);padding:7px 9px;border:1px solid var(--line2);border-radius:var(--radius-sm);background:var(--panel3);margin-bottom:8px;line-height:1.4}
+.confirm-desc{font-size:12px;font-weight:600;color:var(--muted);line-height:1.55;margin-bottom:12px;word-break:keep-all}
+.confirm-actions{display:grid;grid-template-columns:1fr 1.45fr;gap:8px;margin-top:2px}
+.confirm-actions .btn-ghost,.confirm-actions .btn-primary{height:48px;min-height:48px;margin:0;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -1639,11 +1701,17 @@ html,body{background:#06080B;letter-spacing:-0.012em}
 
         <div class="lobby-controls">
           <div class="mode-pills" role="tablist" aria-label="게임 모드">
-            <button class="mode-pill active" data-mode="official" type="button">공식 1판</button>
-            <button class="mode-pill" data-mode="practice" type="button">무제한 연습</button>
+            <button class="mode-pill official active" id="officialTab" data-mode="official" type="button" role="tab" aria-selected="true">
+              <span class="mp-top"><span class="mp-label">공식 1판</span><span class="mp-tag" id="officialPillTag">1일 1회</span></span>
+              <span class="mp-sub" id="officialPillSub">완료 시 기록 · 시즌 반영</span>
+            </button>
+            <button class="mode-pill practice" id="practiceTab" data-mode="practice" type="button" role="tab" aria-selected="false">
+              <span class="mp-top"><span class="mp-label">무제한 연습</span><span class="mp-tag">기록 없음</span></span>
+              <span class="mp-sub">몇 판이든 자유롭게</span>
+            </button>
           </div>
           <div id="officialPanel">
-            <button id="startBtn" class="cta" type="button"><span data-ic="play" data-size="22"></span><span id="startText">오늘의 공식 1판 시작</span></button>
+            <button id="startBtn" class="cta official-cta" type="button"><span data-ic="play" data-size="20"></span><span class="cta-stack"><span class="cta-main" id="startText">오늘의 공식 1판 시작</span><span class="cta-sub" id="startSub">하루 1회 · 완료 시 기록 확정</span></span></button>
             <div class="summary-bars">
               <button id="lobbySeasonBar" class="summary-bar season-bar" type="button" aria-label="주간 시즌 상세 보기">
                 <span class="sb-icon"><span data-ic="trophy" data-size="14"></span></span>
@@ -1691,7 +1759,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
               </div>
               <p class="hint">3라운드 유물 로그라이크(유물 6종 · 3택 1)를 무제한으로 즐깁니다. 연습 기록은 주간 시즌·도감에 반영되지 않습니다.</p>
             </section>
-            <button id="practiceStartBtn" class="cta" type="button"><span data-ic="play" data-size="22"></span><span>연습 런 시작</span></button>
+            <button id="practiceStartBtn" class="cta practice-cta" type="button"><span data-ic="play" data-size="20"></span><span class="cta-stack"><span class="cta-main">연습 런 시작</span><span class="cta-sub">무제한 · 기록 미반영</span></span></button>
           </div>
         </div>
         <div class="portfolio-block compact">
@@ -1699,6 +1767,10 @@ html,body{background:#06080B;letter-spacing:-0.012em}
           <div class="portfolio-strip compact" id="lobbyPortfolio"></div>
           <div class="portfolio-caption" id="lobbyPortfolioCaption"></div>
         </div>
+        <footer class="lobby-footer" id="lobbyFooter" aria-label="빌드 정보">
+          <span class="lf-left">차트 vs 팹 <span class="lf-sep">·</span> 15초 온도계 <span class="lf-sep">·</span> 가상 시뮬레이션</span>
+          <span class="build-ver" id="lobbyVersion">v6.1.0</span>
+        </footer>
       </div>
     </section>
 
@@ -1711,6 +1783,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
             <h2 class="prem-code" id="premCode">FAB-A · 메모리 선두권</h2>
             <div class="prem-date" id="premMeta">2026-12-20 (일) KST · 주말 스페셜 매치 (주간 시즌 집계 제외)</div>
             <div class="prem-vol" id="premVolProfile"></div>
+            <div class="prem-ver">BUILD <span class="build-ver" id="premVersion">v6.1.0</span></div>
           </div>
           <div class="prem-timer">
             <div class="prem-timer-num"><span id="premTimer">20</span><span class="prem-timer-unit">s</span></div>
@@ -1800,6 +1873,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
           <!-- v4.0 정규장 라이브 현장 스트립 (주가창과 차트 사이 1줄) -->
           <div class="live-strip" id="liveStrip" aria-live="off"><span class="ls-dot" id="lsDot"></span><span class="ls-text" id="lsText">로컬 솔로 모드 · 서버 연결 대기</span></div>
           <div class="run-strip" id="runStrip"></div>
+          <div class="game-meta"><span>REGULAR SESSION</span><span>BUILD <span class="build-ver" id="gameVersion">v6.1.0</span></span></div>
         </div>
         <div class="chart-wrap" id="chartWrap">
           <canvas id="chart" role="img" aria-label="15초 가격 차트 — 장중 속보 2회가 추세를 바꿉니다"></canvas>
@@ -1870,6 +1944,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
           <button class="btn-next locked" id="coNextBtn" type="button" disabled><span class="ba-main" id="coNextText">유물 드래프트 받기</span><span class="ba-sub" id="coNextSub">유물 3택 1</span></button>
           <button class="btn-endrun locked" id="coEndBtn" type="button" disabled><span class="ba-main"><span class="ba-ic" data-ic="flag" data-size="15"></span><span id="coEndText">여기서 정산 끝내기</span></span><span class="ba-sub">단판 완료</span></button>
         </div>
+        <div class="screen-ver"><span>ROUND SUMMARY</span><span>BUILD <span class="build-ver" id="coVersion">v6.1.0</span></span></div>
       </div>
     </section>
 
@@ -1886,6 +1961,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
           <span class="ba-sub">단판 완료 · 1라운드 스코어로 마감</span>
         </button>
         <div class="draft-next" id="draftNext"></div>
+        <div class="screen-ver"><span>RELIC DRAFT</span><span>BUILD <span class="build-ver" id="draftVersion">v6.1.0</span></span></div>
       </div>
     </section>
 
@@ -1918,6 +1994,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
           <div class="rc-strip" id="rcStrip"></div>
           <div class="rc-bar" id="rcBar"></div>
           <div class="rc-foot"><span id="rcFootMode">무제한 연습</span><span>@chart_vs_fab</span></div>
+          <div class="rc-ver"><span>BUILD</span><span class="build-ver" id="rcVersion">v6.1.0</span></div>
         </div>
         <div class="rec-panel" id="resultRecords">
           <div class="rec-head"><span data-ic="trophy" data-size="13"></span><span>내 누적 기록</span><span class="rec-head-sub">공식 1판 기준 · 일간 / 주간 / 월간</span></div>
@@ -1971,6 +2048,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
           <div class="rc-section-label" id="clSeasonLabel">주간 시즌</div>
           <div class="season-panel" id="clSeason"></div>
           <div class="rc-foot"><span id="clFootMode">오늘의 공식 1판 · 2026-12-20 KST</span><span>@chart_vs_fab</span></div>
+          <div class="rc-ver"><span>BUILD</span><span class="build-ver" id="clVersion">v6.1.0</span></div>
         </div>
         <div class="result-actions">
           <a class="btn-primary" id="clPostLink" href="https://www.threads.com/@chart_vs_fab" target="_blank" rel="noopener noreferrer"><span id="clPostText">오늘 코드네임의 실제 정체 · 썰전 확인하기</span><span data-ic="arrowRight" data-size="15"></span></a>
@@ -2029,7 +2107,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
 
   /* ---------- 1. Config & brand ---------- */
   const CFG = Object.freeze({
-    VERSION: '4.1.0',
+    VERSION: '6.1.0',
     TICKS: 300,
     TICK_MS: 50,
     DURATION_MS: 15000,
@@ -3611,6 +3689,45 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     return outcome;
   }
 
+  /* ---------- 8e-2. v6.1 정규장 전술(불타기 2x · 스위칭 반전) 공용 계산 ----------
+     UI(finishOfficial / onTacticalBoost / onTacticalFlip)와 테스트 시뮬레이션이 같은 식을 쓰도록 엔진에 둔다.
+     v6.1: 익절 타이밍을 벌하는 감점 항목은 없다. */
+  function legPnlPct(direction, leverage, entryPrice, price) {
+    const entry = Number(entryPrice);
+    if (!(entry > 0)) return 0;
+    const dir = normalizeDirection(direction) || 'long';
+    const lev = Number(leverage) || 0;
+    return dir === 'short' ? lev * (entry - price) / entry * 100 : lev * (price / entry - 1) * 100;
+  }
+  function legLiquidated(direction, leverage, entryPrice, price) {
+    const entry = Number(entryPrice);
+    if (!(entry > 0)) return false;
+    const dir = normalizeDirection(direction) || 'long';
+    const lev = Number(leverage) || 0;
+    const adverse = dir === 'short' ? (price - entry) : (entry - price);
+    return lev * adverse >= entry;
+  }
+  function applyTacticalScore(outcome, tactics) {
+    if (!outcome || !tactics) return outcome;
+    const boosted = !!tactics.boosted;
+    const flipped = !!tactics.flipped;
+    if (boosted || flipped) {
+      const actualPnl = round1(Number(tactics.actualPnl) || 0);
+      const delta = round1(actualPnl - outcome.basePct);
+      outcome.basePct = actualPnl;
+      outcome.finalScorePct = round1(outcome.finalScorePct + delta);
+    }
+    const quick = Math.max(0, round1(Number(tactics.quickComboBonus) || 0));
+    if (quick > 0) {
+      outcome.quickComboBonus = quick;
+      outcome.finalScorePct = round1(outcome.finalScorePct + quick);
+    }
+    outcome.boosted = boosted;
+    outcome.flipped = flipped;
+    if (tactics.autoEntered) outcome.autoEntered = true;
+    return outcome;
+  }
+
   function sessionLeveragesOf(sess) {
     return (sess && Array.isArray(sess.leverages) && sess.leverages.length) ? sess.leverages : CFG.LEVERAGES;
   }
@@ -3936,7 +4053,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
 
   /* ---------- 8h. v4.0 실시간 소셜 로비 — 블록 아바타 · 파츠 해금 · 프로토콜 · 로비 상태 ---------- */
   const SOCIAL = Object.freeze({
-    VERSION: '4.1.0',
+    VERSION: '6.1.0',
     ONLINE_THRESHOLD: 10,          // 접속 10명 미만 = '오늘 누적 N명 참여 · 모이는 중' / 이상 = '실시간 N명 접속 중 · 오늘 최고 M명'
     MAX_ONLINE_SHOWN: 40,
     MAX_GHOSTS: 20,
@@ -4703,6 +4820,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     generateSession: generateSession, getSession: getSession, buildSessionCards: buildSessionCards,
     computeSessionTrade: computeSessionTrade, computeSessionOptimal: computeSessionOptimal, getSessionOptimal: getSessionOptimal,
     computeSessionOutcome: computeSessionOutcome, replaySession: replaySession, verifySessionScore: verifySessionScore,
+    legPnlPct: legPnlPct, legLiquidated: legLiquidated, applyTacticalScore: applyTacticalScore,
     sessionShareLine: sessionShareLine, sessionRegretLine: sessionRegretLine, gradeFromAchievement: gradeFromAchievement,
     streakMultFor: streakMultFor, createSeason: createSeason, normalizeSeason: normalizeSeason, ensureSeason: ensureSeason,
     summarizeSeason: summarizeSeason, recordSeasonDay: recordSeasonDay,
@@ -5303,6 +5421,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
 
   /* ---------- v3.1 공통 모달 / 바텀시트 (시즌 · 유물 · 규칙 · 도감) ---------- */
   const SHEET_META = {
+    officialConfirm: { kicker: 'OFFICIAL RUN · CONFIRM', title: '공식 1판 시작 확인' },
     season: { kicker: 'WEEKLY SEASON', title: '주간 시즌 · 이번 주 성적표' },
     relics: { kicker: 'WEEKLY RELICS', title: '주간 유물 · 최대 3개' },
     rules: { kicker: 'HOW TO PLAY', title: '게임 규칙 · 45초 단판' },
@@ -5455,6 +5574,19 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     const session = E.getSession(today);
     const weekendBadge = E.weekendBadgeText(Game.save.weekend, today);
     if (kind === 'avatar') return avatarSheetHtml();
+    if (kind === 'officialConfirm') {
+      const dailyDone = Game.save.lastDailyDate === today && !!Game.save.lastDailyRun;
+      if (dailyDone) {
+        return '<div class="confirm-msg">오늘의 공식 1판은 이미 완료되었습니다.</div>' +
+          '<div class="confirm-desc">저장된 오늘 결과를 바로 보여드립니다.</div>' +
+          '<div class="confirm-actions"><button class="btn-ghost" id="officialConfirmCancel" type="button">닫기</button><button class="btn-primary" id="officialConfirmGo" type="button">오늘 결과 보기</button></div>';
+      }
+      return '<div class="confirm-msg">하루 1회 공식 기록이 확정됩니다. 시작할까요?</div>' +
+        '<div class="confirm-meta">' + escHtml(session.codeName) + ' · ' + escHtml(session.marketBanner) + '</div>' +
+        '<div class="confirm-desc">프리장 20초에서 방향과 확신도를 정하고 정규장 15초를 진행합니다. 완료하면 오늘의 공식 결과가 주간 시즌과 7일 도감에 반영됩니다.</div>' +
+        '<div class="confirm-actions"><button class="btn-ghost" id="officialConfirmCancel" type="button">취소</button><button class="btn-primary" id="officialConfirmGo" type="button">' + (session.isWeekend ? '주말 스페셜 1판 시작' : '공식 1판 시작') + '</button></div>' +
+        '<div class="sheet-note">완료된 공식 기록은 되돌릴 수 없습니다 · 가상 시뮬레이션 · 투자 권유 아님</div>';
+    }
     if (kind === 'season') {
       const sum = E.summarizeSeason(Game.save.season, today);
       return '<div class="sheet-sub">월~금 공식 1판 스코어가 <b>가상 시드머니</b>에 복리로 쌓입니다. 연승 배율은 다음 참여일 스코어에 곱해집니다(최대 ×1.5).</div>' +
@@ -5556,17 +5688,27 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     volEl.className = 'lobby-vol vol-' + (session.volKey || 'standard');
     $('#lobbyVolText').textContent = (session.volLabel || '표준') + ' 업종 · 레버리지 ' + session.leverages.map(function (l) { return l + 'x'; }).join(' / ');
 
-    $$('.mode-pill').forEach(function (b) { b.classList.toggle('active', b.dataset.mode === Game.mode); });
+    $$('.mode-pill').forEach(function (b) {
+      const on = b.dataset.mode === Game.mode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
     const op = $('.mode-pill[data-mode="official"]');
-    if (op) op.innerHTML = dailyDone ? '공식 1판 <span class="pill-check">완료</span>' : '공식 1판';
+    if (op) op.classList.toggle('done', dailyDone);
+    const opTag = $('#officialPillTag');
+    if (opTag) opTag.textContent = dailyDone ? '완료' : '1일 1회';
+    const opSub = $('#officialPillSub');
+    if (opSub) opSub.textContent = dailyDone ? '오늘 기록 확정 · 결과 보기' : (session.isWeekend ? '주말 스페셜 · 완료 시 기록' : '완료 시 기록 · 시즌 반영');
     $('#officialPanel').hidden = Game.mode !== 'official';
     $('#practicePanel').hidden = Game.mode !== 'practice';
 
     if (dailyDone) {
       $('#startText').textContent = session.isWeekend ? '오늘의 스페셜 매치 결과 보기' : '오늘의 공식 1판 결과 보기';
+      const subDone = $('#startSub'); if (subDone) subDone.textContent = '오늘 기록 완료 · 결과 다시 보기';
       $('#startBtn').classList.add('done');
     } else {
       $('#startText').textContent = session.isWeekend ? '주말 스페셜 1판 시작' : '오늘의 공식 1판 시작';
+      const subNew = $('#startSub'); if (subNew) subNew.textContent = '하루 1회 · 완료 시 기록 확정';
       $('#startBtn').classList.remove('done');
     }
 
@@ -5951,7 +6093,6 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     if (outcome.boosted) chips.push('<span class="rc-chip legend">' + ICON('flame', 12) + '불타기 2x</span>');
     if (outcome.flipped) chips.push('<span class="rc-chip legend">' + ICON('refresh', 12) + '스위칭 반전</span>');
     if (outcome.quickComboBonus) chips.push('<span class="rc-chip good">' + ICON('bolt', 12) + '칼반응 콤보 +' + outcome.quickComboBonus + '%p</span>');
-    if (outcome.cheesePenalty) chips.push('<span class="rc-chip bad">' + ICON('alert', 12) + '소극 익절 페널티 ' + outcome.cheesePenalty + '%p</span>');
     if (outcome.reversalNotes && outcome.reversalNotes.length) chips.push('<span class="rc-chip bad">' + ICON('alert', 12) + '역반응 ' + outcome.reversalNotes.length + '회</span>');
     if (recInfo.newlyCollected) chips.push('<span class="rc-chip good">' + ICON('check', 12) + '코드네임 수집</span>');
     if (recInfo.seasonRes && recInfo.seasonRes.recorded) chips.push('<span class="rc-chip">' + ICON('trophy', 12) + '주간 시즌 +' + recInfo.seasonRes.appliedPct + '%p 반영</span>');
@@ -6104,6 +6245,17 @@ html,body{background:#06080B;letter-spacing:-0.012em}
   function onStartClick() {
     Sound.init(); Sound.ui();
     const today = E.kstDateStr(0);
+    if (Game.save.lastDailyDate === today && Game.save.lastDailyRun) { viewSavedDaily(); return; }
+    /* v6.1 공식 1판 오클릭 소진 방지 — 하루 1회 확인 시트 */
+    if (Game.screen === 'lobby' && !Game.sheetOpen) { openSheet('officialConfirm'); return; }
+    if (Game.screen === 'lobby') return;
+    startPremarket();
+  }
+  function confirmOfficialStart() {
+    const today = E.kstDateStr(0);
+    closeSheet();
+    const bd = $('#sheetRoot');
+    if (bd) bd.hidden = true;
     if (Game.save.lastDailyDate === today && Game.save.lastDailyRun) { viewSavedDaily(); return; }
     startPremarket();
   }
@@ -6377,8 +6529,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
   function isShortOfficial(a) { return a.mode === 'official' && a.direction === 'short'; }
   function activeLegPnlAt(a, price) {
     if (!a.bought || a.entryPrice === null) return 0;
-    if (isShortOfficial(a)) return a.leverage * (a.entryPrice - price) / a.entryPrice * 100;
-    return a.leverage * (price / a.entryPrice - 1) * 100;
+    return E.legPnlPct(isShortOfficial(a) ? 'short' : 'long', a.leverage, a.entryPrice, price);
   }
   function pnlAt(a, price) {
     if (!a.bought || a.entryPrice === null) return 0;
@@ -6386,8 +6537,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
   }
   function liquidatedAt(a, price) {
     if (!a.bought || a.entryPrice === null) return false;
-    const adverse = isShortOfficial(a) ? (price - a.entryPrice) : (a.entryPrice - price);
-    return a.leverage * adverse >= a.entryPrice;
+    return E.legLiquidated(isShortOfficial(a) ? 'short' : 'long', a.leverage, a.entryPrice, price);
   }
   function liqMoveTxt(a) {
     return (isShortOfficial(a) ? '+' : '-') + (100 / a.leverage).toFixed(1) + '%';
@@ -6544,9 +6694,8 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     if (a.bought) sellTick = opts.reason === 'timeout' ? CFG.TICKS : a.tick;
     const baseLev = a.baseLeverage || a.leverage;
     const outcome = E.computeSessionOutcome(a.round, a.direction, baseLev, buyTick, sellTick, a.relicIds || []);
-    /* v6.0 전술(불타기 2x / 스위칭 반전 / 칼반응 콤보) 및 안전빵 페널티 반영 */
+    /* v6.1 전술(불타기 2x / 스위칭 반전 / 칼반응 콤보) 반영 — 조기 익절 감점 없음 */
     const liveEndPrice = a.round.prices[Math.min(sellTick >= 0 ? sellTick : a.tick, CFG.TICKS)];
-    const tacUsed = !!(a.boosted || a.flipped);
     if (opts.reason === 'liquidated') {
       outcome.liquidated = true;
       outcome.survived = false;
@@ -6556,25 +6705,12 @@ html,body{background:#06080B;letter-spacing:-0.012em}
       outcome.liquidationTick = a.tick;
     } else if (a.bought) {
       const actualPnl = E.round1(pnlAt(a, liveEndPrice));
-      if (tacUsed) {
-        const delta = E.round1(actualPnl - outcome.basePct);
-        outcome.basePct = actualPnl;
-        outcome.finalScorePct = E.round1(outcome.finalScorePct + delta);
-      }
-      if (a.quickComboBonus > 0) {
-        outcome.quickComboBonus = a.quickComboBonus;
-        outcome.finalScorePct = E.round1(outcome.finalScorePct + a.quickComboBonus);
-      }
-      /* 안전빵(소극 익절) 페널티: 1차 알람 전 +5% 미만 조기 탈출 시 -15%p */
-      const earlyCheese = (!a.alarmsFired[0] && actualPnl >= 0 && actualPnl < 5);
-      if (earlyCheese) {
-        outcome.cheesePenalty = -15;
-        outcome.finalScorePct = E.round1(outcome.finalScorePct - 15);
-      }
+      E.applyTacticalScore(outcome, {
+        boosted: a.boosted, flipped: a.flipped,
+        actualPnl: actualPnl, quickComboBonus: a.quickComboBonus || 0,
+        autoEntered: a.autoEntered
+      });
       outcome.quotaMet = actualPnl >= (a.quotaTarget || 15);
-      outcome.boosted = !!a.boosted;
-      outcome.flipped = !!a.flipped;
-      outcome.autoEntered = !!a.autoEntered;
     }
     a.result = outcome;
     updateTacticalUI(a);
@@ -9792,6 +9928,13 @@ html,body{background:#06080B;letter-spacing:-0.012em}
         Sound.init(); Sound.ui();
         Game.lbTab = lbt.dataset.lbTab || 'daily';
         refreshSeasonExtras();
+        return;
+      }
+      if (Game.sheetKind === 'officialConfirm') {
+        const go = e.target && e.target.closest ? e.target.closest('#officialConfirmGo') : null;
+        const cancel = e.target && e.target.closest ? e.target.closest('#officialConfirmCancel') : null;
+        if (go) { Sound.init(); Sound.ui(); confirmOfficialStart(); return; }
+        if (cancel) { Sound.init(); Sound.ui(); closeSheet(); return; }
         return;
       }
       if (Game.sheetKind !== 'avatar') return;
