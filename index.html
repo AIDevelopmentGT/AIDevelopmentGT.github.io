@@ -1344,15 +1344,72 @@ html,body{background:#06080B;letter-spacing:-0.012em}
 }
 @media (max-width:959px){ .ll-controls-tip{display:none} }
 
-/* High-Priority Interaction Prompt (Priority #1 — never collides with nameplates) */
+/* High-Priority Interaction Prompt — Top-Center so it NEVER overlaps bottom action buttons */
 .ll-interact-hint{
-  position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
-  background:var(--bright);color:#090B0E;
-  font-size:11px;font-weight:800;padding:5px 12px;border-radius:5px;
+  position:absolute;left:50%;top:10px;bottom:auto;transform:translateX(-50%);
+  background:rgba(11,15,22,0.92);color:var(--bright);
+  font-size:11px;font-weight:800;padding:4px 11px;border-radius:5px;
   z-index:11;pointer-events:none;white-space:nowrap;
-  border:1px solid #090B0E;
-  box-shadow:0 4px 16px rgba(0,0,0,0.55);
+  border:1px solid var(--green);
+  box-shadow:0 4px 14px rgba(0,0,0,0.45);
 }
+@media (max-width:520px){
+  /* Mobile already displays the exact object label on the highlighted right-side action button */
+  .ll-interact-hint{display:none !important}
+}
+
+/* Topbar persistent Lobby Return Button (visible on all non-lobby screens) */
+.top-lobby-btn{
+  display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;
+  border-radius:6px;border:1px solid var(--line-strong);background:var(--surface2);
+  color:var(--bright);font-size:11.5px;font-weight:800;cursor:pointer;
+  touch-action:manipulation;transition:border-color .12s, background-color .12s, transform .08s;
+}
+.top-lobby-btn:hover{border-color:var(--bright);background:#2B3548}
+.top-lobby-btn:active{transform:translateY(1px)}
+
+/* Reliable mobile touch handling on bottom ghost buttons */
+.btn-ghost{touch-action:manipulation;min-height:46px;margin-bottom:8px}
+#screen-close,#screen-result{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+
+/* v6.0 Active Tactical Controls (Boost 2x / Flip Direction — solid, high-contrast, zero slop) */
+.tactical-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tactical-row[hidden]{display:none !important}
+.tac-btn{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:6px;
+  height:42px;padding:0 10px;border-radius:var(--radius-sm);
+  border:1px solid var(--line-strong);background:var(--panel2);color:var(--bright);
+  font-size:12px;font-weight:800;letter-spacing:-0.015em;cursor:pointer;
+  touch-action:manipulation;user-select:none;
+  transition:border-color .12s, background-color .12s, transform .08s, opacity .12s;
+}
+.tac-btn:hover:not(:disabled){border-color:var(--bright);background:var(--surface2)}
+.tac-btn:active:not(:disabled){transform:translateY(1px)}
+.tac-btn.boost{border-color:#9C7324;background:#231B0D;color:#F7D78C}
+.tac-btn.boost:hover:not(:disabled){border-color:var(--amber);background:#2F2411}
+.tac-btn.flip{border-color:#2D6A8A;background:#0F202B;color:#A9DDF7}
+.tac-btn.flip:hover:not(:disabled){border-color:#53B3E3;background:#142C3B}
+.tac-btn:disabled,.tac-btn.used{opacity:0.34;cursor:not-allowed;border-color:var(--line);background:var(--panel3);color:var(--dim)}
+.tac-key{
+  font-size:9px;font-weight:800;font-family:var(--num);padding:1.5px 4.5px;border-radius:3px;
+  background:rgba(255,255,255,0.10);color:inherit;display:none;
+}
+@media (hover:hover) and (pointer:fine){ .tac-key{display:inline-flex} }
+
+/* v6.0 Instant Live Rank Comparison Card on Close Screen */
+.cl-rank-box{
+  display:flex;flex-direction:column;gap:8px;
+  background:var(--panel3);border:1px solid var(--line2);border-radius:var(--radius);
+  padding:10px 11px;
+}
+.cl-rank-summary{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:7px 9px;border-radius:5px;background:var(--panel2);border:1px solid var(--line2);
+  font-size:11.5px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;
+}
+.cl-rank-summary b{color:var(--bright);font-weight:800}
+.cl-rank-summary .rk-pos{color:var(--green)}
+.cl-rank-summary .rk-neg{color:var(--red)}
 
 /* Slim Translucent Joystick (low visual footprint) */
 .ll-joystick{
@@ -1488,6 +1545,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
       <span class="brand-sub">15초 온도계</span>
     </div>
     <div class="top-actions">
+      <button id="topLobbyBtn" class="top-lobby-btn" type="button" aria-label="로비로 돌아가기" hidden><span data-ic="arrowRight" data-size="12" style="transform:rotate(180deg)"></span><span>로비</span></button>
       <button id="portfolioBtn" class="chip-btn" type="button" aria-label="요일별 코드네임 도감 열기"><span data-ic="box" data-size="15"></span><span id="portfolioCount">0/7</span></button>
       <span id="streakChip" class="streak-chip" title="연속 수집"><span data-ic="flame"></span><span id="streakNum">0일</span></span>
       <button id="soundBtn" class="icon-btn" type="button" aria-label="사운드 켜짐"></button>
@@ -1770,6 +1828,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
               <div class="dp-title">KEYBOARD</div>
               <div class="dp-keys">
                 <div><kbd>SPACE</kbd><kbd>ENTER</kbd><span>포지션 진입 / 익절 확정</span></div>
+                <div><kbd>Q</kbd><span>불타기 2x</span> · <kbd>W</kbd><span>스위칭 반전</span></div>
                 <div><kbd>UP</kbd><kbd>DOWN</kbd><span>프리장 방향 · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 확신도</span></div>
                 <div><kbd>M</kbd><span>사운드 켜기 / 끄기</span></div>
                 <div><kbd>R</kbd><span>연습 결과에서 빠른 재도전</span></div>
@@ -1778,6 +1837,10 @@ html,body{background:#06080B;letter-spacing:-0.012em}
           </div>
           <div class="action-zone">
             <div class="action-hint" id="actionHint">잠시 후 시작합니다</div>
+            <div class="tactical-row" id="tacticalRow" hidden>
+              <button class="tac-btn boost" id="tacBoostBtn" type="button" disabled><span data-ic="flame" data-size="13"></span><span>불타기 2x</span><span class="tac-key">Q</span></button>
+              <button class="tac-btn flip" id="tacFlipBtn" type="button" disabled><span data-ic="refresh" data-size="13"></span><span>스위칭 반전</span><span class="tac-key">W</span></button>
+            </div>
             <button class="action-btn buy" id="actionBtn" type="button">
               <span class="ab-ico" id="actionIcon"></span><span class="ab-text" id="actionText">포지션 진입</span><span class="ab-key">SPACE</span>
             </button>
@@ -1900,6 +1963,11 @@ html,body{background:#06080B;letter-spacing:-0.012em}
           <div class="rc-section-label">기사 카드 3장 · 장마감 해설</div>
           <div class="close-cards" id="clCards"></div>
           <div class="closing-note" id="clClosing"></div>
+          <div class="rc-section-label" id="clRankLabel">실시간 순위 비교 · 진짜 참가자 기준</div>
+          <div class="cl-rank-box" id="clRankBox">
+            <div class="cl-rank-summary" id="clRankSummary">실시간 순위 집계 중...</div>
+            <div id="clRankBoard"></div>
+          </div>
           <div class="rc-section-label" id="clSeasonLabel">주간 시즌</div>
           <div class="season-panel" id="clSeason"></div>
           <div class="rc-foot"><span id="clFootMode">오늘의 공식 1판 · 2026-12-20 KST</span><span>@chart_vs_fab</span></div>
@@ -5351,7 +5419,32 @@ html,body{background:#06080B;letter-spacing:-0.012em}
       '<div class="sheet-billboard-row"><span>최근 전광판</span><span><b>' + escHtml(latest) + '</b></span></div>' +
     '</div>';
   }
+  function renderCloseRankBoard() {
+    const sumEl = $('#clRankSummary'), bdEl = $('#clRankBoard');
+    if (!sumEl || !bdEl) return;
+    const d = leaderboardData();
+    const tab = (E.LB_PERIODS.indexOf(Game.lbTab) !== -1) ? Game.lbTab : 'daily';
+    const rows = d[tab] || [];
+    const my = d.myRank ? d.myRank[tab] : null;
+    const top1 = rows[0] || null;
+    const periodLabel = LB_TAB_KO[tab] || '일간';
+    if (my) {
+      const gap = (top1 && my.rank > 1) ? E.round1(top1.returnPct - my.returnPct) : 0;
+      const cls = my.returnPct >= 0 ? 'rk-pos' : 'rk-neg';
+      sumEl.innerHTML =
+        '<span>' + periodLabel + ' 실시간 내 순위 <b>' + my.rank + '위</b>' + (rows.length > 1 ? ' / ' + rows.length + '명' : '') + '</span>' +
+        '<span class="' + cls + '"><b>' + fmtSigned(my.returnPct, 1, '%') + '</b>' +
+        (my.rank === 1 ? ' · 현재 1위' : (' · 1위와 ' + gap.toFixed(1) + '%p 차')) + '</span>';
+    } else if (d.live) {
+      sumEl.innerHTML = '<span>' + periodLabel + ' 실시간 순위표</span><b>서버 집계 반영 대기 중</b>';
+    } else {
+      sumEl.innerHTML = '<span>로컬 모드 기록</span><b>서버 연결 시 전체 유저 순위 비교</b>';
+    }
+    bdEl.innerHTML = leaderboardHtml();
+  }
+
   function refreshSeasonExtras() {
+    if (Game.screen === 'close') renderCloseRankBoard();
     if (!Game.sheetOpen || Game.sheetKind !== 'season') return;
     const bb = $('#sheetBillboard'); if (bb) bb.outerHTML = billboardHtml();
     const lb = $('#sheetLbWrap'); if (lb) lb.outerHTML = leaderboardHtml();
@@ -5521,6 +5614,8 @@ html,body{background:#06080B;letter-spacing:-0.012em}
   function setScreen(name) {
     $$('.screen').forEach(function (el) { el.classList.toggle('active', el.id === 'screen-' + name); });
     Game.screen = name;
+    const tlb = $('#topLobbyBtn');
+    if (tlb) tlb.hidden = (name === 'lobby');
     if (name === 'lobby') {
       Game.world.lastTs = 0;
       worldStart();
@@ -5756,7 +5851,9 @@ html,body{background:#06080B;letter-spacing:-0.012em}
       bought: false, buyTick: -1, entryPrice: null, finished: false,
       alarmsFired: [false, false], alarmFx: [null, null],
       foresightShown: false, foresightActive: false,
-      nextBeatSoundAt: 0, result: null, scale: null, optMax: 10
+      nextBeatSoundAt: 0, result: null, scale: null, optMax: 10,
+      baseLeverage: conf.leverage, bankedPnl: 0, boosted: false, flipped: false,
+      autoEntered: false, quickComboBonus: 0, quotaTarget: 15, quotaHit: false, lastAlarmTick: -999
     };
     Game.active = a;
     setupGameUI(a);
@@ -5851,6 +5948,10 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     if (outcome.nearMiss) chips.push('<span class="rc-chip legend">' + ICON('pulse', 12) + 'NEAR MISS +' + outcome.nearMissBonusPct + '%p</span>');
     (outcome.relicMults || []).forEach(function (rm) { chips.push('<span class="rc-chip legend">' + ICON(rm.icon, 12) + rm.name + ' ×' + rm.value + '</span>'); });
     if (outcome.frontRunHit) chips.push('<span class="rc-chip legend">' + ICON('eye', 12) + '선반영 적중 +' + (outcome.frontRunBonusPct + (outcome.frontRunRelicPct || 0)) + '%p</span>');
+    if (outcome.boosted) chips.push('<span class="rc-chip legend">' + ICON('flame', 12) + '불타기 2x</span>');
+    if (outcome.flipped) chips.push('<span class="rc-chip legend">' + ICON('refresh', 12) + '스위칭 반전</span>');
+    if (outcome.quickComboBonus) chips.push('<span class="rc-chip good">' + ICON('bolt', 12) + '칼반응 콤보 +' + outcome.quickComboBonus + '%p</span>');
+    if (outcome.cheesePenalty) chips.push('<span class="rc-chip bad">' + ICON('alert', 12) + '소극 익절 페널티 ' + outcome.cheesePenalty + '%p</span>');
     if (outcome.reversalNotes && outcome.reversalNotes.length) chips.push('<span class="rc-chip bad">' + ICON('alert', 12) + '역반응 ' + outcome.reversalNotes.length + '회</span>');
     if (recInfo.newlyCollected) chips.push('<span class="rc-chip good">' + ICON('check', 12) + '코드네임 수집</span>');
     if (recInfo.seasonRes && recInfo.seasonRes.recorded) chips.push('<span class="rc-chip">' + ICON('trophy', 12) + '주간 시즌 +' + recInfo.seasonRes.appliedPct + '%p 반영</span>');
@@ -5937,6 +6038,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     $('#clSeasonLabel').textContent = seasonLabel;
     const sum = (recInfo.summaryAfter) || E.summarizeSeason(Game.save.season, E.kstDateStr(0));
     $('#clSeason').innerHTML = seasonPanelHtml(sum, { title: sum.isFriday && !outcome.isWeekend ? '주간 성적표 · 금요일 결산' : '주간 시즌', weekendBadge: E.weekendBadgeText(Game.save.weekend, E.kstDateStr(0)) });
+    renderCloseRankBoard();
 
     // links
     const postLink = $('#clPostLink');
@@ -6047,7 +6149,9 @@ html,body{background:#06080B;letter-spacing:-0.012em}
       bought: false, buyTick: -1, entryPrice: null, finished: false,
       alarmsFired: [false, false], alarmFx: [null, null],
       hasForesight: run.perks.indexOf('foresight') !== -1, foresightShown: false, foresightActive: false,
-      nextBeatSoundAt: 0, result: null, scale: null, optMax: 10
+      nextBeatSoundAt: 0, result: null, scale: null, optMax: 10,
+      baseLeverage: run.leverageNow, bankedPnl: 0, boosted: false, flipped: false,
+      autoEntered: false, quickComboBonus: 0, quotaTarget: 15, quotaHit: false, lastAlarmTick: -999
     };
     Game.active = a;
     setupGameUI(a);
@@ -6164,6 +6268,84 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     renderLiveStrip();
   }
 
+  function updateTacticalUI(a) {
+    const row = $('#tacticalRow'), bBtn = $('#tacBoostBtn'), fBtn = $('#tacFlipBtn');
+    if (!row || !bBtn || !fBtn) return;
+    const canAct = !!(a && a.phase === 'running' && !a.finished && a.bought);
+    row.hidden = !canAct;
+    if (!canAct) return;
+    bBtn.disabled = !!a.boosted;
+    bBtn.classList.toggle('used', !!a.boosted);
+    const isOff = a.mode === 'official';
+    fBtn.disabled = !isOff || !!a.flipped;
+    fBtn.classList.toggle('used', !isOff || !!a.flipped);
+    const flSpan = fBtn.querySelector('span:nth-child(2)');
+    if (flSpan) flSpan.textContent = !isOff ? '연습 미지원' : (a.flipped ? '반전 완료' : (a.direction === 'short' ? '롱으로 반전' : '숏으로 반전'));
+  }
+
+  function onTacticalBoost() {
+    const a = Game.active;
+    if (!a || a.phase !== 'running' || a.finished || !a.bought || a.boosted) return;
+    Sound.init();
+    syncToNow(a);
+    if (Game.active !== a || a.phase !== 'running' || a.finished) return;
+    const curPrice = a.round.prices[Math.min(a.tick, CFG.TICKS)];
+    a.bankedPnl = E.round1((a.bankedPnl || 0) + activeLegPnlAt(a, curPrice));
+    a.entryPrice = curPrice;
+    a.leverage = Math.min(100, a.leverage * 2);
+    a.boosted = true;
+    const quick = (a.lastAlarmTick >= 0 && (a.tick - a.lastAlarmTick) <= 36);
+    if (quick) {
+      a.quickComboBonus = (a.quickComboBonus || 0) + 20;
+      showFloatText(ICON('bolt', 18) + ' 칼반응 불타기 2x · +20%p!', 'gold');
+    } else {
+      showFloatText(ICON('flame', 18) + ' 불타기 ' + a.leverage + 'x 발동!', 'gold');
+    }
+    Sound.alarm(true);
+    vibrate([25, 30, 40]);
+    restartAnim($('#stage'), 'shake');
+    $('#quoteLev').textContent = a.leverage + 'x · 청산 ' + liqMoveTxt(a);
+    const hintEl = $('#actionHint');
+    hintEl.textContent = '불타기 ' + a.leverage + 'x 가동 중! 기초자산 ' + liqMoveTxt(a) + '면 즉시 청산';
+    hintEl.className = 'action-hint bad';
+    const c = centerOf($('#chartWrap'));
+    FX.burst(c.x, c.y, { count: 28, colors: ['#E2A83B', '#F7F9FC', '#22A86B'], speed: 9, life: 700, size: 6 });
+    updateTacticalUI(a);
+    updateGameHUD(a, elapsedNow(a));
+  }
+
+  function onTacticalFlip() {
+    const a = Game.active;
+    if (!a || a.mode !== 'official' || a.phase !== 'running' || a.finished || !a.bought || a.flipped) return;
+    Sound.init();
+    syncToNow(a);
+    if (Game.active !== a || a.phase !== 'running' || a.finished) return;
+    const curPrice = a.round.prices[Math.min(a.tick, CFG.TICKS)];
+    a.bankedPnl = E.round1((a.bankedPnl || 0) + activeLegPnlAt(a, curPrice));
+    a.entryPrice = curPrice;
+    a.direction = (a.direction === 'short') ? 'long' : 'short';
+    a.flipped = true;
+    const dirShort = E.directionInfo(a.direction).short;
+    const quick = (a.lastAlarmTick >= 0 && (a.tick - a.lastAlarmTick) <= 36);
+    if (quick) {
+      a.quickComboBonus = (a.quickComboBonus || 0) + 20;
+      showFloatText(ICON('refresh', 18) + ' 칼반응 ' + dirShort + ' 반전 · +20%p!', 'gold');
+    } else {
+      showFloatText(ICON('refresh', 18) + ' ' + dirShort + ' 스위칭 반전!', 'neutral');
+    }
+    Sound.buy();
+    vibrate([20, 25, 25]);
+    $('#gKicker').innerHTML = '2단계 · 정규장 · ' + dirShort + ' ' + a.leverage + 'x (반전)';
+    $('#quoteLev').textContent = a.leverage + 'x · 청산 ' + liqMoveTxt(a);
+    const hintEl = $('#actionHint');
+    hintEl.textContent = dirShort + ' 스위칭 완료 · 누적 ' + fmtSigned(a.bankedPnl, 1, '%') + ' 확보';
+    hintEl.className = 'action-hint hold';
+    const c = centerOf($('#chartWrap'));
+    FX.burst(c.x, c.y, { count: 22, colors: ['#53B3E3', '#F7F9FC'], speed: 8, life: 600, size: 5 });
+    updateTacticalUI(a);
+    updateGameHUD(a, elapsedNow(a));
+  }
+
   function setActionButton(mode) {
     const a = Game.active;
     const official = a && a.mode === 'official';
@@ -6172,6 +6354,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     btn.classList.toggle('buy', mode !== 'hold');
     $('#actionIcon').innerHTML = ICON(mode === 'hold' ? 'cash' : (official && a.direction === 'short' ? 'arrowDown' : 'trendUp'), 26);
     $('#actionText').textContent = mode === 'hold' ? '익절 확정' : (official ? '포지션 진입' : '매수 진입');
+    updateTacticalUI(a);
   }
   function setActionDisabled(d) {
     const btn = $('#actionBtn');
@@ -6192,10 +6375,14 @@ html,body{background:#06080B;letter-spacing:-0.012em}
   }
 
   function isShortOfficial(a) { return a.mode === 'official' && a.direction === 'short'; }
-  function pnlAt(a, price) {
+  function activeLegPnlAt(a, price) {
     if (!a.bought || a.entryPrice === null) return 0;
     if (isShortOfficial(a)) return a.leverage * (a.entryPrice - price) / a.entryPrice * 100;
     return a.leverage * (price / a.entryPrice - 1) * 100;
+  }
+  function pnlAt(a, price) {
+    if (!a.bought || a.entryPrice === null) return 0;
+    return (a.bankedPnl || 0) + activeLegPnlAt(a, price);
   }
   function liquidatedAt(a, price) {
     if (!a.bought || a.entryPrice === null) return false;
@@ -6210,11 +6397,32 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     const L = a.round.prices;
     for (let k = a.tick + 1; k <= targetTick; k++) {
       a.tick = k;
+      /* v6.0 안전빵(관망) 차단: 5.0초(100틱)까지 미진입 시 강제 시장가 진입 */
+      if (!a.bought && k === 100) {
+        a.bought = true;
+        a.buyTick = k;
+        a.entryPrice = L[k];
+        a.autoEntered = true;
+        Sound.buy();
+        vibrate([20, 20]);
+        setActionButton('hold');
+        showFloatText('5초 경과 — 강제 시장가 진입!', 'bad');
+        const hintEl = $('#actionHint');
+        if (hintEl) {
+          hintEl.textContent = '강제 진입됨 · 목표 +15% 돌파 또는 불타기(Q) / 반전(W)으로 승부!';
+          hintEl.className = 'action-hint bad';
+        }
+      }
       if (a.bought && k > a.buyTick) {
         if (liquidatedAt(a, L[k])) {
           if (a.mode === 'official') finishOfficial(a, { reason: 'liquidated' });
           else finishRound(a, { reason: 'liquidated' });
           return;
+        }
+        if (!a.quotaHit && pnlAt(a, L[k]) >= (a.quotaTarget || 15)) {
+          a.quotaHit = true;
+          Sound.foresight();
+          showFloatText(ICON('target', 17) + ' 목표 +' + (a.quotaTarget || 15) + '% 돌파!', 'good');
         }
       }
       if (a.hasForesight && !a.foresightShown && k === a.round.alarms[0].tick - 30) {
@@ -6224,6 +6432,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
       for (let ai = 0; ai < 2; ai++) {
         if (k === a.round.alarms[ai].tick && !a.alarmsFired[ai]) {
           a.alarmsFired[ai] = true;
+          a.lastAlarmTick = k;
           fireAlarmUI(a, ai);
         }
       }
@@ -6333,8 +6542,42 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     const buyTick = a.bought ? a.buyTick : -1;
     let sellTick = -1;
     if (a.bought) sellTick = opts.reason === 'timeout' ? CFG.TICKS : a.tick;
-    const outcome = E.computeSessionOutcome(a.round, a.direction, a.leverage, buyTick, sellTick, a.relicIds || []);
+    const baseLev = a.baseLeverage || a.leverage;
+    const outcome = E.computeSessionOutcome(a.round, a.direction, baseLev, buyTick, sellTick, a.relicIds || []);
+    /* v6.0 전술(불타기 2x / 스위칭 반전 / 칼반응 콤보) 및 안전빵 페널티 반영 */
+    const liveEndPrice = a.round.prices[Math.min(sellTick >= 0 ? sellTick : a.tick, CFG.TICKS)];
+    const tacUsed = !!(a.boosted || a.flipped);
+    if (opts.reason === 'liquidated') {
+      outcome.liquidated = true;
+      outcome.survived = false;
+      outcome.basePct = -100;
+      outcome.finalScorePct = -100;
+      outcome.grade = 'X';
+      outcome.liquidationTick = a.tick;
+    } else if (a.bought) {
+      const actualPnl = E.round1(pnlAt(a, liveEndPrice));
+      if (tacUsed) {
+        const delta = E.round1(actualPnl - outcome.basePct);
+        outcome.basePct = actualPnl;
+        outcome.finalScorePct = E.round1(outcome.finalScorePct + delta);
+      }
+      if (a.quickComboBonus > 0) {
+        outcome.quickComboBonus = a.quickComboBonus;
+        outcome.finalScorePct = E.round1(outcome.finalScorePct + a.quickComboBonus);
+      }
+      /* 안전빵(소극 익절) 페널티: 1차 알람 전 +5% 미만 조기 탈출 시 -15%p */
+      const earlyCheese = (!a.alarmsFired[0] && actualPnl >= 0 && actualPnl < 5);
+      if (earlyCheese) {
+        outcome.cheesePenalty = -15;
+        outcome.finalScorePct = E.round1(outcome.finalScorePct - 15);
+      }
+      outcome.quotaMet = actualPnl >= (a.quotaTarget || 15);
+      outcome.boosted = !!a.boosted;
+      outcome.flipped = !!a.flipped;
+      outcome.autoEntered = !!a.autoEntered;
+    }
     a.result = outcome;
+    updateTacticalUI(a);
     /* v4.0 내 익절/청산/퍼펙트 결과는 라이브 연결 중일 때만 서버 전광판으로 자동 전송 (게임 판정·밸런스 무관) */
     if (Game.lobby && Game.lobby.mode === 'live') {
       const evt = E.tradeEventFromOutcome(outcome, { direction: a.direction, leverage: a.leverage, faction: Game.save.avatar.faction });
@@ -6529,7 +6772,10 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     } else {
       $('#pnlTop').textContent = '관망 중';
       $('#pnlValue').textContent = '0.0%';
-      $('#pnlSub').textContent = a.mode === 'official' ? '버튼을 누르면 ' + E.directionInfo(a.direction).short + ' 포지션 진입' : '버튼을 누르면 매수 체결';
+      const forceRem = Math.max(0, 5.0 - elapsed / 1000);
+      $('#pnlSub').textContent = (a.phase === 'running' && forceRem > 0)
+        ? ('미진입 시 ' + forceRem.toFixed(1) + '초 후 강제 시장가 진입')
+        : (a.mode === 'official' ? '버튼을 누르면 ' + E.directionInfo(a.direction).short + ' 포지션 진입' : '버튼을 누르면 매수 체결');
     }
 
     const maxP = a.optMax || 10;
@@ -6798,6 +7044,30 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     grad.addColorStop(1, hexA(lineColor, 0.0));
     ctx.fillStyle = grad;
     ctx.fill();
+
+    /* v6.0 Target Quota (+15%) dashed amber line when holding */
+    if (entryPct !== null && !a.result) {
+      const needDelta = ((a.quotaTarget || 15) - (a.bankedPnl || 0)) / a.leverage;
+      const quotaPricePct = isShortOfficial(a) ? (entryPct - needDelta) : (entryPct + needDelta);
+      const yq = yOf(quotaPricePct);
+      if (yq >= padT && yq <= padT + plotH) {
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = 'rgba(226,168,59,0.75)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(padL, yq); ctx.lineTo(padL + plotW, yq); ctx.stroke();
+        ctx.restore();
+        const qtag = '목표 +' + (a.quotaTarget || 15) + '%';
+        ctx.font = '700 9.5px "JetBrains Mono", ui-monospace, monospace';
+        const qtw = ctx.measureText(qtag).width + 10;
+        const qty = Math.max(padT + 2, Math.min(padT + plotH - 18, yq - 8.5));
+        rr(ctx, padL + 4, qty, qtw, 16, 3);
+        ctx.fillStyle = '#231B0D'; ctx.fill();
+        ctx.strokeStyle = 'rgba(226,168,59,0.75)'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.fillStyle = '#F7D78C'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(qtag, padL + 4 + qtw / 2, qty + 8.5);
+      }
+    }
 
     /* Entry line & callout pill */
     if (entryPct !== null) {
@@ -7597,7 +7867,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
       e.vy = (!isG && u.action === 'walk') ? (u.dir === 'up' ? -1 : (u.dir === 'down' ? 1 : 0)) : 0;
     };
     (Array.isArray(L.online) ? L.online : []).forEach(function (u) { mergeRemote(u, false); });
-    (Array.isArray(L.ghosts) ? L.ghosts : []).forEach(function (g) { mergeRemote(g, true); });
+    /* v6.0 진짜 접속 유저만 렌더링 (연결 끊긴 잔상/가짜 아바타 미표시) */
     W.avatars.forEach(function (e, k) { if (!seen[k]) W.avatars.delete(k); });
   }
 
@@ -9116,7 +9386,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     renderStageAvatars(!!rebuildStage);
     updateEmoteButtons(now);
     renderLiveStrip();
-    if (Game.sheetOpen && Game.sheetKind === 'season') refreshSeasonExtras();
+    if ((Game.sheetOpen && Game.sheetKind === 'season') || Game.screen === 'close') refreshSeasonExtras();
   }
 
   /* ---------- emote bubbles & barrage ---------- */
@@ -9427,7 +9697,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
       Game.world.near.hintKey = '';
     }
     if (msg.type === 'leaderboard_update') {
-      if (Game.sheetOpen && Game.sheetKind === 'season') refreshSeasonExtras();
+      if ((Game.sheetOpen && Game.sheetKind === 'season') || Game.screen === 'close') refreshSeasonExtras();
     }
     const ev = E.lobbyEventOf(msg);
     if (msg.type === 'emote' && ev && ev.kind === 'emote') {
@@ -9442,6 +9712,10 @@ html,body{background:#06080B;letter-spacing:-0.012em}
 
   /* ---------- navigation & input ---------- */
   function goLobby() {
+    Sound.init(); Sound.ui();
+    if (Game.sheetOpen) closeSheet();
+    const imp = $('#impactOverlay'); if (imp) imp.classList.remove('show');
+    const exp = $('#explodeOverlay'); if (exp) exp.classList.remove('show');
     clearCoTimers();
     cancelAnimationFrame(Game.rafId);
     cancelAnimationFrame(Game.premRaf);
@@ -9582,6 +9856,16 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     $('#againBtn').addEventListener('click', function () { Sound.init(); Sound.ui(); startRun('practice', Game.leverage); });
     $('#lobbyBtn').addEventListener('click', goLobby);
     $('#clLobbyBtn').addEventListener('click', goLobby);
+    const tlb = $('#topLobbyBtn'); if (tlb) tlb.addEventListener('click', goLobby);
+    const tbb = $('#tacBoostBtn'); if (tbb) tbb.addEventListener('click', onTacticalBoost);
+    const tfb = $('#tacFlipBtn'); if (tfb) tfb.addEventListener('click', onTacticalFlip);
+    const clRb = $('#clRankBoard');
+    if (clRb) clRb.addEventListener('click', function (e) {
+      const tb = e.target.closest('[data-lb-tab]');
+      if (tb && E.LB_PERIODS.indexOf(tb.dataset.lbTab) !== -1) {
+        Sound.init(); Sound.ui(); Game.lbTab = tb.dataset.lbTab; renderCloseRankBoard();
+      }
+    });
     /* v3.1 컴팩트 요약 바 + 모달/바텀시트 진입점 */
     $('#portfolioBtn').addEventListener('click', function () { openSheet('portfolio'); });
     $('#lobbySeasonBar').addEventListener('click', function () { openSheet('season'); });
@@ -9639,6 +9923,10 @@ html,body{background:#06080B;letter-spacing:-0.012em}
           return;
         }
         return;
+      }
+      if (Game.screen === 'game' && Game.active && !e.repeat) {
+        if (code === 'KeyQ') { e.preventDefault(); onTacticalBoost(); return; }
+        if (code === 'KeyW') { e.preventDefault(); onTacticalFlip(); return; }
       }
       if (code === 'Space' || code === 'Enter') {
         if (Game.screen === 'game' && Game.active) {
