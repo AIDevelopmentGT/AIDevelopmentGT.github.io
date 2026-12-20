@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>차트 vs 팹 — 15초 온도계</title>
-<meta name="description" content="15초 차트 승부, 팹 알람 2번, 유물 3택 1. 3라운드 로그라이크 도파민 웹게임 — @chart_vs_fab">
+<meta name="description" content="프리장·정규장·장마감 45초 단판 예측 게임 — 롱/숏 방향과 확신도, 장중 속보 2회, 주간 시즌, 무제한 연습 로그라이크. @chart_vs_fab">
 <meta name="theme-color" content="#0B0D10">
 <meta property="og:title" content="차트 vs 팹 — 15초 온도계">
 <meta property="og:description" content="15초 차트 승부, 팹 알람 2번, 유물 3택 1. 오늘의 공식 런에 도전하세요.">
@@ -591,6 +591,134 @@ button{font-family:inherit}
   .action-btn.hold{animation:none!important}
   #stage.shake{animation:none!important}
 }
+
+/* ============================================================
+   v3 additions — 맥락형 코드네임 · 프리장/정규장/장마감 · 주간 시즌
+   same refined terminal tokens: flat surfaces, 4~6px radius, no glow
+   ============================================================ */
+.lobby-market{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:10.5px;font-weight:700;letter-spacing:.01em;color:var(--text);background:var(--panel2);border:1px solid var(--line2);border-radius:var(--radius-sm);padding:4px 8px;font-variant-numeric:tabular-nums;line-height:1.3}
+#officialPanel,#practicePanel{display:flex;flex-direction:column;gap:8px}
+#officialPanel[hidden],#practicePanel[hidden]{display:none}
+
+/* ---------- 주간 시즌 패널 ---------- */
+.season-panel{background:var(--panel);border:1px solid var(--line2);border-radius:var(--radius);padding:10px 11px;display:flex;flex-direction:column;gap:8px}
+.season-panel:empty{display:none}
+.sp-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sp-title{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--text)}
+.sp-week{font-size:9.5px;font-weight:600;color:var(--dim);font-variant-numeric:tabular-nums}
+.sp-main{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.sp-cap{display:flex;flex-direction:column;min-width:0}
+.sp-cap .sp-label{font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--dim)}
+.sp-cap b{font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--bright);font-family:var(--num);font-variant-numeric:tabular-nums;line-height:1.15}
+.sp-cap .sp-sub{font-size:9.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.sp-ret{font-size:16px;font-weight:800;font-family:var(--num);font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.sp-ret.pos{color:var(--green)}
+.sp-ret.neg{color:var(--red)}
+.sp-daygrid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.sp-day{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel3);min-width:0}
+.sp-dow{font-size:9px;font-weight:700;color:var(--dim)}
+.sp-day b{font-size:10px;font-weight:800;color:var(--muted);font-family:var(--num);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-variant-numeric:tabular-nums}
+.sp-daysub{font-size:8px;font-weight:600;color:var(--dim);white-space:nowrap}
+.sp-day.played{border-color:var(--line2);background:var(--panel2)}
+.sp-day.played.pos b{color:var(--green)}
+.sp-day.played.neg b{color:var(--red)}
+.sp-day.played .sp-dow{color:var(--muted)}
+.sp-day.missed{opacity:.72}
+.sp-day.today{border-color:var(--bright);background:var(--panel2)}
+.sp-day.today b{color:var(--bright)}
+.sp-meta{display:flex;justify-content:space-between;gap:6px;font-size:10px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.sp-meta b{color:var(--text);font-weight:700}
+.sp-report{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 8px;border-radius:var(--radius-sm);background:var(--panel2);border:1px solid var(--line2);font-size:10px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.sp-report-tag{font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--bright);border:1px solid var(--line-strong);padding:1px 5px;border-radius:2px}
+.sp-report b{color:var(--text);font-weight:700}
+.sp-note{font-size:9.5px;font-weight:600;color:var(--dim);line-height:1.45}
+
+/* ---------- 1단계 프리장 ---------- */
+#screen-premkt{padding:8px 14px calc(14px + env(safe-area-inset-bottom))}
+@media (min-width:900px){ #screen-premkt{padding:14px 24px 26px} }
+.prem-wrap{display:flex;flex-direction:column;gap:9px;width:100%;max-width:1000px;margin:0 auto}
+.prem-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.prem-kicker{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--muted);font-variant-numeric:tabular-nums}
+.prem-code{font-size:23px;font-weight:800;letter-spacing:-.025em;margin:4px 0 0;color:var(--bright);line-height:1.15;word-break:keep-all}
+@media (min-width:900px){ .prem-code{font-size:31px} }
+.prem-date{font-size:10.5px;font-weight:600;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums;line-height:1.4}
+.prem-timer{flex:0 0 auto;text-align:right}
+.prem-timer-num{font-size:26px;font-weight:800;font-family:var(--num);color:var(--bright);line-height:1;font-variant-numeric:tabular-nums}
+.prem-timer-unit{font-size:10px;color:var(--dim);margin-left:2px;font-family:var(--font);font-weight:600}
+.prem-timer-bar{margin-top:6px;width:96px;height:4px;background:var(--surface);border-radius:1px;overflow:hidden;margin-left:auto}
+.prem-timer-bar i{display:block;height:100%;background:var(--bright);width:100%}
+.prem-timer-bar i.warn{background:var(--muted)}
+.prem-timer-bar i.danger{background:var(--red)}
+.prem-left,.prem-right{display:flex;flex-direction:column;gap:9px;min-width:0}
+@media (min-width:900px){
+  .prem-wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:20px;row-gap:12px;align-items:start}
+  .prem-head{grid-column:1 / -1}
+}
+
+/* ---------- 기사 카드 / 힌트 게이지 ---------- */
+.news-card{background:var(--panel);border:1px solid var(--line2);border-left:3px solid var(--line-strong);border-radius:var(--radius);padding:11px 12px;display:flex;flex-direction:column;gap:5px}
+.news-card.cc-good{border-left-color:var(--green)}
+.news-card.cc-bad{border-left-color:var(--red)}
+.nc-tag{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.led.neutral{background:var(--muted)}
+.nc-title{font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--bright);line-height:1.3;word-break:keep-all}
+@media (min-width:900px){ .nc-title{font-size:21px} }
+.nc-sub{font-size:11px;font-weight:600;color:var(--muted);line-height:1.45}
+.nc-meta{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:600;color:var(--dim);font-variant-numeric:tabular-nums}
+.nc-sign{font-size:9px;font-weight:700;padding:1px 5px;border-radius:2px;border:1px solid var(--line2)}
+.nc-sign.good{color:#D8EEE2;border-color:var(--green-deep);background:var(--green-tint)}
+.nc-sign.bad{color:#F0D9DB;border-color:var(--red-deep);background:var(--red-tint)}
+.nc-rev{font-size:9px;font-weight:700;padding:1px 5px;border-radius:2px;border:1px solid var(--red-deep);color:#F0D9DB;background:var(--red-tint)}
+.nc-react{font-size:11.5px;font-weight:600;color:#C6CDD8;line-height:1.5;padding-top:5px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hint-gauges{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.hg-card{background:var(--panel);border:1px solid var(--line2);border-radius:var(--radius);padding:9px 10px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.hg-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.hg-label{font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.hg-val{font-size:20px;font-weight:800;font-family:var(--num);color:var(--bright);line-height:1;font-variant-numeric:tabular-nums}
+.hg-track{height:6px;background:var(--surface);border:1px solid var(--line);border-radius:1px;overflow:hidden}
+.hg-track i{display:block;height:100%;background:var(--muted)}
+.hg-card.lv-high .hg-track i{background:var(--red)}
+.hg-card.lv-mid .hg-track i{background:var(--bright)}
+.hg-card.lv-low .hg-track i{background:var(--green)}
+.hg-read{font-size:9.5px;font-weight:600;color:var(--muted);line-height:1.4;word-break:keep-all}
+.prem-section{display:flex;flex-direction:column}
+.dir-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.dir-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 11px;border-radius:var(--radius);border:1px solid var(--line2);background:var(--panel);color:var(--text);cursor:pointer;text-align:left;transition:border-color .12s, background .12s}
+.dir-btn:active{transform:scale(.99)}
+.dir-btn .dir-ic{display:flex;color:var(--muted)}
+.dir-btn .dir-main{font-size:14px;font-weight:800;letter-spacing:-.01em;color:var(--bright)}
+.dir-btn .dir-sub{font-size:9.5px;font-weight:600;color:var(--dim)}
+.dir-btn[data-dir="long"] .dir-ic{color:var(--green)}
+.dir-btn[data-dir="short"] .dir-ic{color:var(--red)}
+.dir-btn.active[data-dir="long"]{border-color:var(--green);background:var(--green-tint)}
+.dir-btn.active[data-dir="short"]{border-color:var(--red);background:var(--red-tint)}
+.dir-btn.active .dir-main{color:var(--bright)}
+.dir-btn.active .dir-sub{color:var(--muted)}
+.prem-confirm{height:60px;font-size:16.5px;padding:0 10px;text-align:center;line-height:1.2}
+@media (min-width:900px){ .prem-confirm{height:64px;font-size:18px} }
+.prem-note{font-size:10px;font-weight:600;color:var(--dim);text-align:center;line-height:1.45}
+
+/* ---------- 3단계 장마감 ---------- */
+#screen-close{padding:6px 16px calc(24px + env(safe-area-inset-bottom))}
+@media (min-width:900px){ #screen-close{padding:14px 24px 30px} }
+.close-cards{display:flex;flex-direction:column;gap:7px}
+.closing-note{background:var(--panel3);border:1px solid var(--line2);border-left:3px solid var(--bright);border-radius:var(--radius);padding:10px 11px}
+.cc-head{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--bright);font-variant-numeric:tabular-nums}
+.cc-head .ic{color:var(--muted)}
+.cc-body{font-size:11.5px;font-weight:600;color:#C6CDD8;line-height:1.5;margin-top:4px}
+.result-card.grade-X{border-color:var(--red-deep)}
+.grade-X .rc-grade{background:var(--red);border-color:var(--red);color:var(--bright)}
+#screen-game.official .hud-kicker{color:var(--muted)}
+
+/* portfolio tiles: code + context in two tiny lines */
+.pf-tile .pf-name{flex-direction:column;gap:0;height:auto;min-height:2.4em;line-height:1.12}
+.pf-name .pf-code{font-size:8px;font-weight:800;letter-spacing:0;color:var(--dim);white-space:nowrap}
+.pf-name .pf-ctx{font-size:7px;font-weight:600;letter-spacing:-.02em;color:var(--dim);white-space:normal;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pf-tile.collected .pf-name .pf-code,.pf-tile.today .pf-name .pf-code{color:var(--text)}
+.pf-tile.collected .pf-name .pf-ctx,.pf-tile.today .pf-name .pf-ctx{color:var(--muted)}
+.pf-tile.collected.today .pf-name .pf-code{color:#D8EEE2}
+.pf-tile.lg .pf-name .pf-code{font-size:9px}
+.pf-tile.lg .pf-name .pf-ctx{font-size:8px}
 </style>
 </head>
 <body>
@@ -603,7 +731,7 @@ button{font-family:inherit}
       <span class="brand-sub">15초 온도계</span>
     </div>
     <div class="top-actions">
-      <button id="portfolioBtn" class="chip-btn" type="button" aria-label="요일별 종목 도감 열기"><span data-ic="box" data-size="15"></span><span id="portfolioCount">0/7</span></button>
+      <button id="portfolioBtn" class="chip-btn" type="button" aria-label="요일별 코드네임 도감 열기"><span data-ic="box" data-size="15"></span><span id="portfolioCount">0/7</span></button>
       <span id="streakChip" class="streak-chip" title="연속 수집"><span data-ic="flame"></span><span id="streakNum">0일</span></span>
       <button id="soundBtn" class="icon-btn" type="button" aria-label="사운드 켜짐"></button>
     </div>
@@ -611,59 +739,135 @@ button{font-family:inherit}
 
   <div id="stage">
 
-    <!-- ===== LOBBY (2-click diet: today ticker + hook + big start) ===== -->
+    <!-- ===== LOBBY (v3: 공식 1판 / 무제한 연습 · 주간 시즌 프레임) ===== -->
     <section id="screen-lobby" class="screen active">
       <div class="lobby-wrap">
         <div class="hero-card">
-          <div class="hero-kicker"><span class="live-dot"></span><span id="lobbyKicker">오늘의 공식 런 · 2026-12-20 KST</span></div>
-          <h1 class="theme-title" id="lobbyTheme">마이크론 HBM4E</h1>
-          <div class="lobby-ticker" id="lobbyTicker"></div>
-          <p class="theme-hook" id="lobbyTagline">매출 +366%에 주가 -6.2% · 웨이퍼 4~5배 잠식은 무기인가 족쇄인가</p>
-          <p class="lobby-hook" id="lobbyHook">15초, 알람 두 번, 청산되면 끝.</p>
+          <div class="hero-kicker"><span class="live-dot"></span><span id="lobbyKicker">오늘의 공식 1판 · 2026-12-20 (일) KST</span></div>
+          <h1 class="theme-title" id="lobbyTheme">FAB-A · 메모리 선두권</h1>
+          <div class="lobby-market" id="lobbyMarket">주말 스페셜 매치 (주간 시즌 집계 제외)</div>
+          <p class="theme-hook" id="lobbyHeadline">HBM 완판 선언, 그런데 주가는 하락 중</p>
+          <p class="lobby-hook" id="lobbyHook">프리장 판단 20초 + 정규장 15초 + 장마감 — 총 45초 단판.</p>
           <p class="lobby-disclaimer" id="lobbyDisclaimer">가상 시뮬레이션 수치 · 투자 권유 아님</p>
         </div>
         <div class="lobby-controls">
-          <button id="startBtn" class="cta" type="button"><span data-ic="play" data-size="22"></span><span id="startText">오늘의 공식 1판 시작</span></button>
           <div class="mode-pills" role="tablist" aria-label="게임 모드">
-            <button class="mode-pill active" data-mode="daily" type="button">오늘의 공식 1판</button>
+            <button class="mode-pill active" data-mode="official" type="button">공식 1판</button>
             <button class="mode-pill" data-mode="practice" type="button">무제한 연습</button>
           </div>
-          <section class="lev-section">
-            <div class="section-head"><span class="section-label">레버리지</span><span class="section-note">런 전체 고정</span></div>
-            <div class="lev-grid">
-              <button class="lev-card" data-lev="3" type="button" aria-pressed="false">
-                <span class="lev-key">1</span><span class="lev-badge">안전</span>
-                <span class="lev-glyph"><span data-ic="shield" data-size="16"></span></span>
-                <span class="lev-mult">3x</span><span class="lev-name">안전</span><span class="lev-liq">청산 -33.3%</span>
-              </button>
-              <button class="lev-card active" data-lev="10" type="button" aria-pressed="true">
-                <span class="lev-key">2</span><span class="lev-badge">기본</span>
-                <span class="lev-glyph"><span data-ic="pulse" data-size="16"></span></span>
-                <span class="lev-mult">10x</span><span class="lev-name">표준</span><span class="lev-liq">청산 -10%</span>
-              </button>
-              <button class="lev-card locked" data-lev="25" type="button" aria-pressed="false">
-                <span class="lev-key">3</span><span class="lev-badge" id="lock25">잠김</span>
-                <span class="lev-glyph"><span data-ic="flame" data-size="16"></span></span>
-                <span class="lev-mult">25x</span><span class="lev-name">야수</span><span class="lev-liq">청산 -4%</span>
-              </button>
-            </div>
-          </section>
+          <div id="officialPanel">
+            <button id="startBtn" class="cta" type="button"><span data-ic="play" data-size="22"></span><span id="startText">오늘의 공식 1판 시작</span></button>
+            <div class="season-panel" id="lobbySeason"></div>
+          </div>
+          <div id="practicePanel" hidden>
+            <section class="lev-section">
+              <div class="section-head"><span class="section-label">연습 레버리지</span><span class="section-note">런 전체 고정 · 3라운드 유물 로그라이크</span></div>
+              <div class="lev-grid">
+                <button class="lev-card" data-lev="3" type="button" aria-pressed="false">
+                  <span class="lev-key">1</span><span class="lev-badge">안전</span>
+                  <span class="lev-glyph"><span data-ic="shield" data-size="16"></span></span>
+                  <span class="lev-mult">3x</span><span class="lev-name">안전</span><span class="lev-liq">청산 -33.3%</span>
+                </button>
+                <button class="lev-card active" data-lev="10" type="button" aria-pressed="true">
+                  <span class="lev-key">2</span><span class="lev-badge">기본</span>
+                  <span class="lev-glyph"><span data-ic="pulse" data-size="16"></span></span>
+                  <span class="lev-mult">10x</span><span class="lev-name">표준</span><span class="lev-liq">청산 -10%</span>
+                </button>
+                <button class="lev-card" data-lev="25" type="button" aria-pressed="false">
+                  <span class="lev-key">3</span><span class="lev-badge">야수</span>
+                  <span class="lev-glyph"><span data-ic="flame" data-size="16"></span></span>
+                  <span class="lev-mult">25x</span><span class="lev-name">야수</span><span class="lev-liq">청산 -4%</span>
+                </button>
+              </div>
+              <p class="hint">3라운드 유물 로그라이크(유물 6종 · 3택 1)를 무제한으로 즐깁니다. 연습 기록은 주간 시즌·도감에 반영되지 않습니다.</p>
+            </section>
+            <button id="practiceStartBtn" class="cta" type="button"><span data-ic="play" data-size="22"></span><span>연습 런 시작</span></button>
+          </div>
         </div>
         <div class="portfolio-block">
-          <div class="portfolio-head"><span class="portfolio-title"><span data-ic="box"></span>7-DAY PORTFOLIO · 요일별 종목 도감</span></div>
+          <div class="portfolio-head"><span class="portfolio-title"><span data-ic="box"></span>7-DAY PORTFOLIO · 요일별 코드네임 도감</span></div>
           <div class="portfolio-strip" id="lobbyPortfolio"></div>
           <div class="portfolio-caption" id="lobbyPortfolioCaption"></div>
         </div>
       </div>
     </section>
 
-    <!-- ===== GAME ===== -->
+    <!-- ===== 1단계 · 프리장 (생각하는 구간 · 20초) ===== -->
+    <section id="screen-premkt" class="screen">
+      <div class="prem-wrap">
+        <div class="prem-head">
+          <div>
+            <div class="prem-kicker"><span class="live-dot"></span>1단계 · 프리장 — 생각하는 구간</div>
+            <h2 class="prem-code" id="premCode">FAB-A · 메모리 선두권</h2>
+            <div class="prem-date" id="premMeta">2026-12-20 (일) KST · 주말 스페셜 매치 (주간 시즌 집계 제외)</div>
+          </div>
+          <div class="prem-timer">
+            <div class="prem-timer-num"><span id="premTimer">20</span><span class="prem-timer-unit">s</span></div>
+            <div class="prem-timer-bar"><i id="premTimerFill"></i></div>
+          </div>
+        </div>
+        <div class="prem-left">
+          <article class="news-card" id="premNews">
+            <div class="nc-tag"><i class="led neutral"></i>기사 1 · 프리장 헤드라인</div>
+            <div class="nc-title" id="premHeadline">HBM 완판 선언, 그런데 주가는 하락 중</div>
+            <div class="nc-sub" id="premNewsSub">기사 하나와 게이지 두 개가 전부다. 20초 안에 방향과 확신도를 정하라.</div>
+          </article>
+          <div class="hint-gauges">
+            <div class="hg-card lv-high" id="hgOverheat">
+              <div class="hg-top"><span class="hg-label">차트 과열도</span><span class="hg-val" id="hgOverheatVal">82</span></div>
+              <div class="hg-track"><i id="hgOverheatFill"></i></div>
+              <div class="hg-read" id="hgOverheatRead"></div>
+            </div>
+            <div class="hg-card lv-high" id="hgUtil">
+              <div class="hg-top"><span class="hg-label">팹 가동률</span><span class="hg-val" id="hgUtilVal">94</span></div>
+              <div class="hg-track"><i id="hgUtilFill"></i></div>
+              <div class="hg-read" id="hgUtilRead"></div>
+            </div>
+          </div>
+        </div>
+        <div class="prem-right">
+          <div class="prem-section">
+            <div class="section-head"><span class="section-label">방향 선택</span><span class="section-note">정규장 15초는 이 방향으로 승부</span></div>
+            <div class="dir-grid">
+              <button class="dir-btn active" data-dir="long" id="dirLong" type="button" aria-pressed="true">
+                <span class="dir-ic"><span data-ic="arrowUp" data-size="20"></span></span>
+                <span class="dir-main">상승 베팅 (롱)</span>
+                <span class="dir-sub">오르면 수익 · 내리면 청산</span>
+              </button>
+              <button class="dir-btn" data-dir="short" id="dirShort" type="button" aria-pressed="false">
+                <span class="dir-ic"><span data-ic="arrowDown" data-size="20"></span></span>
+                <span class="dir-main">하락 베팅 (숏)</span>
+                <span class="dir-sub">내리면 수익 · 오르면 청산</span>
+              </button>
+            </div>
+          </div>
+          <div class="prem-section">
+            <div class="section-head"><span class="section-label">확신도 (= 레버리지)</span><span class="section-note">확신이 클수록 청산 문턱이 가까움</span></div>
+            <div class="lev-grid" id="premLevGrid">
+              <button class="lev-card" data-lev="3" type="button" aria-pressed="false">
+                <span class="lev-mult">3x</span><span class="lev-name">신중</span><span class="lev-liq">청산 -33.3%</span>
+              </button>
+              <button class="lev-card active" data-lev="10" type="button" aria-pressed="true">
+                <span class="lev-mult">10x</span><span class="lev-name">표준</span><span class="lev-liq">청산 -10%</span>
+              </button>
+              <button class="lev-card" data-lev="25" type="button" aria-pressed="false">
+                <span class="lev-mult">25x</span><span class="lev-name">강한 확신</span><span class="lev-liq">청산 -4%</span>
+              </button>
+            </div>
+          </div>
+          <button id="premConfirm" class="cta prem-confirm" type="button"><span data-ic="play" data-size="20"></span><span id="premConfirmText">프리장 확정 → 정규장 시작</span></button>
+          <div class="prem-note" id="premNote"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2단계 · 정규장 (15초 · 단일 버튼) / 연습 모드 라운드 ===== -->
     <section id="screen-game" class="screen">
       <div class="game-grid">
         <div class="game-hud">
           <div class="hud-left">
-            <div class="hud-kicker" id="gKicker">ROUND 1/3 · 시드</div>
-            <div class="hud-theme" id="gTheme">마이크론 HBM4E</div>
+            <div class="hud-kicker" id="gKicker">2단계 · 정규장 · 롱 10x</div>
+            <div class="hud-theme" id="gTheme">FAB-A · 메모리 선두권</div>
           </div>
           <div class="hud-timer">
             <div class="timer-digits"><span id="gTimer">15.0</span><span class="timer-unit">s</span></div>
@@ -675,7 +879,7 @@ button{font-family:inherit}
           <div class="pnl-badge" id="pnlBadge">
             <div class="pnl-top" id="pnlTop">관망 중</div>
             <div class="pnl-main" id="pnlValue">0.0%</div>
-            <div class="pnl-sub" id="pnlSub">버튼을 누르면 매수 체결</div>
+            <div class="pnl-sub" id="pnlSub">버튼을 누르면 포지션 진입</div>
           </div>
           <div class="quote-box">
             <div class="quote-label">기초자산</div>
@@ -693,7 +897,7 @@ button{font-family:inherit}
           </div>
         </div>
         <div class="chart-wrap" id="chartWrap">
-          <canvas id="chart" role="img" aria-label="15초 가격 차트 — 팹 알람 2회가 추세를 바꿉니다"></canvas>
+          <canvas id="chart" role="img" aria-label="15초 가격 차트 — 장중 속보 2회가 추세를 바꿉니다"></canvas>
           <div class="alarm-history" id="alarmHistory"><span class="ah-slot" id="ah0"><i class="led"></i>1차</span><span class="ah-slot" id="ah1"><i class="led"></i>2차</span></div>
           <div class="alarm-layer" id="alarmLayer"></div>
           <div class="flash-layer" id="flashLayer"></div>
@@ -708,23 +912,23 @@ button{font-family:inherit}
           <div class="dp-card">
             <div class="dp-title">KEYBOARD</div>
             <div class="dp-keys">
-              <div><kbd>SPACE</kbd><kbd>ENTER</kbd><span>매수 / 익절 확정</span></div>
-              <div><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><span>레버리지 · 유물 선택</span></div>
+              <div><kbd>SPACE</kbd><kbd>ENTER</kbd><span>포지션 진입 / 익절 확정</span></div>
+              <div><kbd>UP</kbd><kbd>DOWN</kbd><span>프리장 방향 · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 확신도</span></div>
               <div><kbd>M</kbd><span>사운드 켜기 / 끄기</span></div>
-              <div><kbd>R</kbd><span>결과 화면에서 빠른 재도전</span></div>
+              <div><kbd>R</kbd><span>연습 결과에서 빠른 재도전</span></div>
             </div>
           </div>
         </div>
         <div class="action-zone">
           <div class="action-hint" id="actionHint">잠시 후 시작합니다</div>
           <button class="action-btn buy" id="actionBtn" type="button">
-            <span class="ab-ico" id="actionIcon"></span><span class="ab-text" id="actionText">매수 진입</span><span class="ab-key">SPACE</span>
+            <span class="ab-ico" id="actionIcon"></span><span class="ab-text" id="actionText">포지션 진입</span><span class="ab-key">SPACE</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ===== CASHOUT ===== -->
+    <!-- ===== 연습 모드 CASHOUT ===== -->
     <section id="screen-cashout" class="screen">
       <div class="cashout-wrap">
         <div class="cashout-kicker" id="coKicker">ROUND 1 CLEAR</div>
@@ -748,7 +952,7 @@ button{font-family:inherit}
       </div>
     </section>
 
-    <!-- ===== DRAFT ===== -->
+    <!-- ===== 연습 모드 DRAFT ===== -->
     <section id="screen-draft" class="screen">
       <div class="draft-wrap">
         <div class="draft-kicker" id="draftKicker"></div>
@@ -764,15 +968,15 @@ button{font-family:inherit}
       </div>
     </section>
 
-    <!-- ===== RESULT / RUN SUMMARY ===== -->
+    <!-- ===== 연습 모드 RESULT / RUN SUMMARY ===== -->
     <section id="screen-result" class="screen">
       <div class="result-scroll">
         <div class="result-card" id="resultCard">
           <div class="rc-head">
             <div class="rc-brand"><span data-ic="logo" data-size="17"></span>차트 vs 팹<span class="rc-brand-sub">15초 온도계</span></div>
-            <div class="rc-mode" id="rcMode">오늘의 공식 런</div>
+            <div class="rc-mode" id="rcMode">연습 런 · 무제한</div>
           </div>
-          <div class="rc-date" id="rcDate">2026-12-20 KST · 마이크론 HBM4E</div>
+          <div class="rc-date" id="rcDate">연습 모드</div>
           <div class="rc-title-row">
             <div class="rc-grade" id="rcGrade">A</div>
             <div class="rc-main">
@@ -788,28 +992,69 @@ button{font-family:inherit}
           <div class="rc-rounds" id="rcRounds"></div>
           <div class="rc-section-label">획득 유물</div>
           <div class="rc-perks" id="rcPerks"></div>
-          <div class="rc-section-label"><span data-ic="box" data-size="12"></span>요일별 종목 도감</div>
+          <div class="rc-section-label"><span data-ic="box" data-size="12"></span>요일별 코드네임 도감</div>
           <div class="rc-ticker" id="rcTicker"></div>
           <div class="rc-strip" id="rcStrip"></div>
           <div class="rc-bar" id="rcBar"></div>
-          <div class="rc-foot"><span id="rcFootMode">오늘의 공식 런</span><span>@chart_vs_fab</span></div>
+          <div class="rc-foot"><span id="rcFootMode">무제한 연습</span><span>@chart_vs_fab</span></div>
         </div>
         <div class="rec-panel" id="resultRecords">
-          <div class="rec-head"><span data-ic="trophy" data-size="13"></span><span>내 누적 기록</span><span class="rec-head-sub">공식 런 기준 · 일간 / 주간 / 월간</span></div>
+          <div class="rec-head"><span data-ic="trophy" data-size="13"></span><span>내 누적 기록</span><span class="rec-head-sub">공식 1판 기준 · 일간 / 주간 / 월간</span></div>
           <div class="rec-grid" id="resultRecordsGrid"></div>
           <div class="rec-total" id="resultRecordsTotal"></div>
           <div class="rec-note" id="resultRecordsNote">이 기기·브라우저에만 저장되며, 기기를 바꾸면 초기화됩니다.</div>
         </div>
         <div class="result-actions">
-          <button class="btn-again" id="againBtn" type="button"><span data-ic="refresh"></span><span id="againText">연습 런 한 판 더</span></button>
+          <button class="btn-again" id="againBtn" type="button"><span data-ic="refresh"></span><span id="againText">새 연습 런 한 판 더</span></button>
           <div class="btn-row">
             <button class="btn-secondary" id="copyBtn" type="button"><span data-ic="copy" data-size="16"></span><span id="copyText">결과 복사</span></button>
             <a class="btn-primary" id="threadLink" href="https://www.threads.com/@chart_vs_fab" target="_blank" rel="noopener noreferrer"><span>스레드 댓글 달기</span><span data-ic="arrowRight" data-size="15"></span></a>
           </div>
-          <a class="btn-secondary btn-post" id="postLink" href="https://www.threads.com/@chart_vs_fab" target="_blank" rel="noopener noreferrer"><span>오늘의 썰전 보러가기</span><span data-ic="arrowRight" data-size="15"></span></a>
+          <a class="btn-secondary btn-post" id="postLink" href="https://www.threads.com/@chart_vs_fab" target="_blank" rel="noopener noreferrer"><span id="postText">스레드 @chart_vs_fab 가기</span><span data-ic="arrowRight" data-size="15"></span></a>
           <button class="btn-ghost" id="lobbyBtn" type="button">로비로 돌아가기</button>
         </div>
         <div class="result-note" id="resultNote"></div>
+      </div>
+    </section>
+
+    <!-- ===== 3단계 · 장마감 (복기 & 정산) ===== -->
+    <section id="screen-close" class="screen">
+      <div class="result-scroll">
+        <div class="result-card" id="closeCard">
+          <div class="rc-head">
+            <div class="rc-brand"><span data-ic="logo" data-size="17"></span>차트 vs 팹<span class="rc-brand-sub">15초 온도계</span></div>
+            <div class="rc-mode" id="clMode">주말 스페셜 매치</div>
+          </div>
+          <div class="rc-date" id="clDate">2026-12-20 (일) KST · FAB-A · 메모리 선두권</div>
+          <div class="rc-title-row">
+            <div class="rc-grade" id="clGrade">A</div>
+            <div class="rc-main">
+              <div class="rc-score-label"><span data-ic="trophy" data-size="13"></span>장마감 스코어</div>
+              <div class="rc-score" id="clScore">+0.0%p</div>
+              <div class="rc-grade-label" id="clGradeLabel">A등급 · 타이밍 달성률 80% · 롱 10x</div>
+            </div>
+          </div>
+          <div class="rc-chips" id="clChips"></div>
+          <div class="rc-disclaimer">가상 시뮬레이션 수치 · 투자 권유 아님</div>
+          <div class="rc-section-label">정산 내역</div>
+          <div class="co-breakdown" id="clBreakdown"></div>
+          <div class="co-regret" id="clRegret"></div>
+          <div class="rc-section-label">기사 카드 3장 · 장마감 해설</div>
+          <div class="close-cards" id="clCards"></div>
+          <div class="closing-note" id="clClosing"></div>
+          <div class="rc-section-label" id="clSeasonLabel">주간 시즌</div>
+          <div class="season-panel" id="clSeason"></div>
+          <div class="rc-foot"><span id="clFootMode">오늘의 공식 1판 · 2026-12-20 KST</span><span>@chart_vs_fab</span></div>
+        </div>
+        <div class="result-actions">
+          <a class="btn-primary" id="clPostLink" href="https://www.threads.com/@chart_vs_fab" target="_blank" rel="noopener noreferrer"><span id="clPostText">오늘 코드네임의 실제 정체 · 썰전 확인하기</span><span data-ic="arrowRight" data-size="15"></span></a>
+          <div class="btn-row">
+            <button class="btn-secondary" id="clCopyBtn" type="button"><span data-ic="copy" data-size="16"></span><span id="clCopyText">결과 복사</span></button>
+            <a class="btn-primary" id="clThreadLink" href="https://www.threads.com/@chart_vs_fab" target="_blank" rel="noopener noreferrer"><span>스레드 댓글 달기</span><span data-ic="arrowRight" data-size="15"></span></a>
+          </div>
+          <button class="btn-ghost" id="clLobbyBtn" type="button">로비로 돌아가기</button>
+        </div>
+        <div class="result-note" id="clNote"></div>
       </div>
     </section>
 
@@ -825,17 +1070,19 @@ button{font-family:inherit}
   <div id="floatLayer" class="float-layer"></div>
 
   <div id="portfolioSheet" class="sheet-backdrop" hidden>
-    <div class="sheet" role="dialog" aria-modal="true" aria-label="요일별 종목 도감">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="요일별 코드네임 도감">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
-        <div><div class="sheet-kicker">7-DAY PORTFOLIO</div><h3 class="sheet-title">요일별 종목 도감</h3></div>
+        <div><div class="sheet-kicker">7-DAY PORTFOLIO</div><h3 class="sheet-title">요일별 코드네임 도감</h3></div>
         <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기"><span data-ic="x" data-size="15"></span></button>
       </div>
-      <div class="sheet-sub">매일 <b>오늘의 공식 런</b>을 완료하면 그 요일의 종목이 도감에 수집돼요. 월~일 7종목을 모두 모으면 <b>주간 풀콜렉션</b> 달성.</div>
+      <div class="sheet-sub">매일 <b>오늘의 공식 1판</b>을 완료하면 그 요일의 코드네임이 도감에 수집돼요. 월~일 7개를 모두 모으면 <b>주간 풀콜렉션</b> 달성.</div>
       <div class="sheet-strip portfolio-strip" id="sheetStrip"></div>
       <div class="sheet-stats" id="sheetStats"></div>
       <div class="sheet-day-grid" id="sheetDayGrid"></div>
-      <div class="rec-section-label"><span data-ic="trophy" data-size="12"></span>내 누적 기록 · 공식 런 기준</div>
+      <div class="rec-section-label"><span data-ic="trophy" data-size="12"></span>주간 시즌 · 월~금 누적</div>
+      <div class="season-panel" id="sheetSeason"></div>
+      <div class="rec-section-label"><span data-ic="trophy" data-size="12"></span>내 누적 기록 · 공식 1판 기준</div>
       <div class="rec-grid" id="sheetRecords"></div>
       <div class="rec-total" id="sheetRecordsTotal"></div>
       <div class="rec-note" id="sheetRecordsNote">이 기기·브라우저에만 저장되며, 기기를 바꾸면 초기화됩니다.</div>
@@ -856,7 +1103,7 @@ button{font-family:inherit}
 
   /* ---------- 1. Config & brand ---------- */
   const CFG = Object.freeze({
-    VERSION: '2.1.0',
+    VERSION: '3.0.0',
     TICKS: 300,
     TICK_MS: 50,
     DURATION_MS: 15000,
@@ -869,7 +1116,7 @@ button{font-family:inherit}
       Object.freeze({ minMs: 3200, maxMs: 6000 }),
       Object.freeze({ minMs: 8500, maxMs: 11800 })
     ]),
-    /* 알람-차트 역반응(선반영 매도 / 악재 해소 반등) 확률 — 뮤즈 확정 15~20% 구간의 중심값 */
+    /* 알람-차트 역반응(선반영 매도 / 악재 해소 반등) 확률 — 확정 15~20% 구간의 중심값 */
     REVERSAL_RATE: 0.175,
     REVERSAL_REASONS: Object.freeze({
       goodNewsSelloff: '선반영 매도 출회 (역반응)',
@@ -889,11 +1136,32 @@ button{font-family:inherit}
     JACKPOT_WINDOW_TICKS: 40,
     ALARM_HOLD_TICKS: 20,
     BAD_ALARM_CUT_TICKS: 12,
+    /* ---- v3 공식 1판 ---- */
+    PRE_DECISION_MS: 20000,
+    DIRECTION_BONUS_PCT: 25,
+    FRONTRUN_BONUS_PCT: 30,
+    OVERHEAT_HIGH: 70,
+    SEASON_START_CAPITAL: 1000000,
+    STREAK_STEP: 0.1,
+    STREAK_CAP: 5,
     STAGES: Object.freeze([
       Object.freeze({ index: 0, key: 'seed', name: '시드', label: '1라운드 · 시드', short: 'R1', scale: 1.0, boss: false }),
       Object.freeze({ index: 1, key: 'expand', name: '증설', label: '2라운드 · 증설', short: 'R2', scale: 1.2, boss: false }),
       Object.freeze({ index: 2, key: 'full', name: '풀가동', label: '3라운드 · 풀가동', short: 'R3', scale: 1.45, boss: true })
     ])
+  });
+
+  /* v3 시장 구분: 월 주간 프리뷰 · 화~목 정규장 · 금 주간 결산 · 토·일 주말 스페셜 매치(시즌 집계 제외) */
+  const MARKET_TYPES = Object.freeze({
+    preview: Object.freeze({ id: 'preview', label: '주간 프리뷰', note: '이번 주 일정 공개' }),
+    regular: Object.freeze({ id: 'regular', label: '정규장', note: '45초 단판' }),
+    wrap: Object.freeze({ id: 'wrap', label: '주간 결산', note: '이번 주 성적표' }),
+    weekend: Object.freeze({ id: 'weekend', label: '주말 스페셜 매치', note: '주간 시즌 집계 제외' })
+  });
+  /* v3 방향 선택: 상승 베팅(롱) / 하락 베팅(숏) */
+  const DIRECTIONS = Object.freeze({
+    long: Object.freeze({ id: 'long', label: '상승 베팅 (롱)', short: '롱', pctLabel: '상승', sign: 1 }),
+    short: Object.freeze({ id: 'short', label: '하락 베팅 (숏)', short: '숏', pctLabel: '하락', sign: -1 })
   });
 
   const BRAND = Object.freeze({
@@ -903,16 +1171,21 @@ button{font-family:inherit}
     profileUrl: 'https://www.threads.com/@chart_vs_fab'
   });
 
-  /* ---------- 1b. 당일 스레드 이슈 매핑 (최우선) ----------
+  /* ---------- 1b. 당일 스레드 이슈 매핑 (최우선 · 맥락형 코드네임) ----------
      매일 08:30 KST 스레드 발행 직후 오늘 날짜(YYYY-MM-DD, KST) 항목을 자동 갱신한다.
-     형식: 'YYYY-MM-DD': { name: '이슈 종목명', tagline: '한 줄 태그라인', postUrl: '스레드 permalink' }
-     이 표에 없는 날짜는 전날 종목을 재사용하지 않고 요일별 기본 종목 풀(DOW_TICKERS)로 폴백한다. */
+     실제 기업명은 게임 화면에 절대 노출하지 않는다 — 업종·이슈 수준의 맥락형 코드네임만 쓴다.
+     형식: 'YYYY-MM-DD': { codeName: 'FAB-A · 메모리 선두권', headline: '프리장 기사 헤드라인',
+                          overheat: 0~100, utilization: 0~100, postUrl: '스레드 permalink', isEventDay: false }
+     이 표에 없는 날짜는 전날 이슈를 재사용하지 않고 요일별 기본 코드네임 풀(DOW_TICKERS)로 폴백한다. */
   const DAILY_ISSUES = Object.freeze({
-    '2026-12-20': {
-      name: '마이크론 HBM4E',
-      tagline: '매출 +366%에 주가 -6.2% · 웨이퍼 4~5배 잠식은 무기인가 족쇄인가',
-      postUrl: 'https://www.threads.com/@chart_vs_fab/post/DhJhE0ME-pY'
-    }
+    '2026-12-20': Object.freeze({
+      codeName: 'FAB-A · 메모리 선두권',
+      headline: 'HBM 완판 선언, 그런데 주가는 하락 중',
+      overheat: 82,
+      utilization: 94,
+      postUrl: 'https://www.threads.com/@chart_vs_fab/post/DhJhE0ME-pY',
+      isEventDay: false
+    })
   });
   function issueForDate(dateStr) {
     const key = String(dateStr || '');
@@ -922,16 +1195,16 @@ button{font-family:inherit}
   }
 
   const THEMES = Object.freeze([
-    Object.freeze({ id: 'hbm-181', name: 'HBM 181조 베팅', tagline: 'HBM 수주전 181조 원이 걸렸다. 15초 안에 줄을 서라.', postUrl: BRAND.postUrl }),
-    Object.freeze({ id: 'a2-yield', name: '2나노 수율 결투', tagline: '첫 웨이퍼가 나왔다. 수율표가 주가를 가른다.' }),
-    Object.freeze({ id: 'tariff-d7', name: '관세 폭탄 D-7', tagline: '카운트다운이 시작됐다. 한 줄 뉴스에 추세가 꺾인다.' }),
-    Object.freeze({ id: 'cleanroom-rush', name: '클린룸 증설 러시', tagline: '크레인 24대가 동시에 돈다. 장비 발주가 먼저 움직인다.' }),
-    Object.freeze({ id: 'packaging-shock', name: '패키징 병목 쇼크', tagline: '적층 수율이 흔들리면 출하가 멈춘다.' }),
-    Object.freeze({ id: 'euv-unlock', name: 'EUV 독점 해제', tagline: '장비 문이 열리면 판이 바뀐다.' }),
-    Object.freeze({ id: 'memory-rebound', name: '메모리 가격 반등', tagline: '고정가 협상이 끝났다. 스팟 가격이 꿈틀댄다.' }),
-    Object.freeze({ id: 'overbooking', name: '오버부킹 대참사', tagline: '예약은 넘쳤는데 라인이 못 버틴다.' }),
-    Object.freeze({ id: 'earnings-dday', name: '실적 발표 D-Day', tagline: '오늘 15초에 가이던스가 갈린다.' }),
-    Object.freeze({ id: 'bonding-flip', name: '본딩 수율 대역전', tagline: '어제는 불량, 오늘은 풀수율.' })
+    Object.freeze({ id: 'fab-a-memory', name: 'FAB-A · 메모리 선두권', tagline: '완판 선언까지 나왔는데, 주가는 먼저 꺾였다.', postUrl: BRAND.postUrl }),
+    Object.freeze({ id: 'fab-b-foundry', name: 'FAB-B · 파운드리 2나노', tagline: '첫 웨이퍼가 나왔다. 수율표가 주가를 가른다.', postUrl: BRAND.postUrl }),
+    Object.freeze({ id: 'fab-c-equip', name: 'FAB-C · 전공정 장비', tagline: '장비 발주가 먼저 움직인다. 리드타임은 18개월.', postUrl: BRAND.postUrl }),
+    Object.freeze({ id: 'fab-d-bonding', name: 'FAB-D · 웨이퍼 본딩', tagline: '적층 수율이 흔들리면 출하가 멈춘다.', postUrl: BRAND.postUrl }),
+    Object.freeze({ id: 'fab-e-utility', name: 'FAB-E · 클린룸 유틸', tagline: '크레인 24대가 동시에 돈다. 전력과 초순수가 병목이다.', postUrl: BRAND.postUrl }),
+    Object.freeze({ id: 'fab-f-accelerator', name: 'FAB-F · AI 가속기', tagline: '가이던스 상향 한 줄에 전공정이 들썩인다.', postUrl: BRAND.postUrl }),
+    Object.freeze({ id: 'fab-g-package', name: 'FAB-G · 후공정 패키징', tagline: '패키징 병목이 풀리면 출하가 튄다.', postUrl: BRAND.postUrl }),
+    Object.freeze({ id: 'fab-h-advmem', name: 'FAB-H · 메모리 어드밴스드', tagline: '첨단 패키징 라인 풀가동 선언, 관건은 수율.', postUrl: BRAND.postUrl }),
+    Object.freeze({ id: 'fab-i-euv', name: 'FAB-I · 노광 장비', tagline: '장비 문이 열리면 판이 바뀐다.', postUrl: BRAND.postUrl }),
+    Object.freeze({ id: 'fab-j-test', name: 'FAB-J · 테스트 장비', tagline: '출하 직전 마지막 관문, 테스트 리드타임이 줄었다.', postUrl: BRAND.postUrl })
   ]);
 
   const GOOD_ALARMS = Object.freeze([
@@ -963,13 +1236,13 @@ button{font-family:inherit}
   const PERK_IDS = Object.freeze(PERKS.map(p => p.id));
 
   const DOW_TICKERS = Object.freeze([
-    Object.freeze({ dow: 0, key: 'sun', day: '일', name: '181조 텍사스', icon: 'flag' }),
-    Object.freeze({ dow: 1, key: 'mon', day: '월', name: 'EUV 노광기', icon: 'light' }),
-    Object.freeze({ dow: 2, key: 'tue', day: '화', name: 'HBM4E', icon: 'cpu' }),
-    Object.freeze({ dow: 3, key: 'wed', day: '수', name: '웨이퍼 본딩', icon: 'layers' }),
-    Object.freeze({ dow: 4, key: 'thu', day: '목', name: '클린룸 유틸', icon: 'wind' }),
-    Object.freeze({ dow: 5, key: 'fri', day: '금', name: 'AI 가속기', icon: 'rocket' }),
-    Object.freeze({ dow: 6, key: 'sat', day: '토', name: '패키징 팹', icon: 'package' })
+    Object.freeze({ dow: 0, key: 'sun', day: '일', name: 'FAB-G · 후공정 패키징', icon: 'package', headline: '패키징 병목 해소, 출하량이 튀었다' }),
+    Object.freeze({ dow: 1, key: 'mon', day: '월', name: 'FAB-B · 파운드리 2나노', icon: 'cpu', headline: '2나노 수율 공개, 첫 고객 인증 임박' }),
+    Object.freeze({ dow: 2, key: 'tue', day: '화', name: 'FAB-C · 전공정 장비', icon: 'light', headline: '장비 발주 재개, 리드타임 18개월' }),
+    Object.freeze({ dow: 3, key: 'wed', day: '수', name: 'FAB-D · 웨이퍼 본딩', icon: 'layers', headline: '하이브리드 본딩 수율, 양산 기준 돌파' }),
+    Object.freeze({ dow: 4, key: 'thu', day: '목', name: 'FAB-E · 클린룸 유틸', icon: 'wind', headline: '클린룸 증설 발주, 전력·초순수 병목' }),
+    Object.freeze({ dow: 5, key: 'fri', day: '금', name: 'FAB-F · AI 가속기', icon: 'rocket', headline: '차세대 가속기 출하 가이던스 상향' }),
+    Object.freeze({ dow: 6, key: 'sat', day: '토', name: 'FAB-H · 메모리 어드밴스드', icon: 'box', headline: '첨단 패키징 라인 풀가동 선언' })
   ]);
 
   /* 차트 원형 5종 — 매 시드/라운드마다 시드 기반으로 하나가 선택된다 */
@@ -1041,8 +1314,8 @@ button{font-family:inherit}
   function tickerForDate(dateStr) {
     const base = DOW_TICKERS[dateToDow(dateStr)];
     const issue = issueForDate(dateStr);
-    if (!issue) return { dow: base.dow, key: base.key, day: base.day, name: base.name, icon: base.icon, isIssue: false, issueName: null };
-    return { dow: base.dow, key: base.key, day: base.day, name: issue.name, icon: base.icon, isIssue: true, issueName: issue.name };
+    if (!issue) return { dow: base.dow, key: base.key, day: base.day, name: base.name, icon: base.icon, isIssue: false, issueName: null, headline: base.headline };
+    return { dow: base.dow, key: base.key, day: base.day, name: issue.codeName, icon: base.icon, isIssue: true, issueName: issue.codeName, headline: issue.headline };
   }
   function weekDatesOf(dateStr) {
     const dow = dateToDow(dateStr);
@@ -1057,7 +1330,7 @@ button{font-family:inherit}
   function issueThemeForDate(dateStr) {
     const issue = issueForDate(dateStr);
     if (!issue) return null;
-    return { id: 'issue-' + dateStr, name: issue.name, tagline: issue.tagline, postUrl: issue.postUrl || BRAND.profileUrl, isIssue: true };
+    return { id: 'issue-' + dateStr, name: issue.codeName, tagline: issue.headline, postUrl: issue.postUrl || BRAND.profileUrl, isIssue: true };
   }
   function themeForRun(runSeed) {
     const s = String(runSeed);
@@ -1905,15 +2178,479 @@ button{font-family:inherit}
       while (guard++ < 1000 && utf8Length(JSON.stringify(save)) > limit && save.collectedDates.length > 0) save.collectedDates.shift();
     }
     if (save.lastDailyRun && utf8Length(JSON.stringify(save)) > limit) save.lastDailyRun = null;
+    if (save.season && typeof save.season === 'object' && save.season.days && typeof save.season.days === 'object') {
+      const sd = Object.keys(save.season.days).sort();
+      guard = 0;
+      while (guard++ < 12 && utf8Length(JSON.stringify(save)) > limit && sd.length > 0) delete save.season.days[sd.shift()];
+    }
     return utf8Length(JSON.stringify(save)) <= limit;
+  }
+
+
+  /* ---------- 8c. v3 공식 1판 — 코드네임 · 힌트 게이지 · 마켓 구분 ---------- */
+  function mondayOfDateStr(dateStr) {
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || '')) ? String(dateStr) : kstDateStr(0);
+    return addDaysStr(d, -((dateToDow(d) + 6) % 7));
+  }
+  function isSeasonDay(dateStr) { const dow = dateToDow(dateStr); return dow >= 1 && dow <= 5; }
+  function seasonWeekdays(weekStart) {
+    const ws = mondayOfDateStr(weekStart);
+    const out = [];
+    for (let i = 0; i < 5; i++) out.push(addDaysStr(ws, i));
+    return out;
+  }
+  function marketInfoForDate(dateStr) {
+    const dow = dateToDow(dateStr);
+    const base = dow === 1 ? MARKET_TYPES.preview : (dow === 5 ? MARKET_TYPES.wrap : ((dow === 6 || dow === 0) ? MARKET_TYPES.weekend : MARKET_TYPES.regular));
+    return { dow: dow, id: base.id, marketType: base.id, label: base.label, note: base.note, isWeekend: dow === 0 || dow === 6, isSeasonDay: dow >= 1 && dow <= 5 };
+  }
+  function marketBannerText(info) {
+    if (!info) return '';
+    return info.isWeekend ? info.label + ' (' + info.note + ')' : info.label + ' — ' + info.note;
+  }
+  function deriveHints(seedStr) {
+    const rng = mulberry32(hashString('hints|' + String(seedStr)));
+    return { overheat: 35 + Math.floor(rng() * 61), utilization: 40 + Math.floor(rng() * 59) };
+  }
+  function hintsForDate(dateStr) {
+    const issue = issueForDate(dateStr);
+    if (issue) return { overheat: clamp(Math.round(Number(issue.overheat) || 50), 0, 100), utilization: clamp(Math.round(Number(issue.utilization) || 50), 0, 100) };
+    return deriveHints('date|' + dateStr);
+  }
+  function hintReadings(hints) {
+    const oh = hints.overheat, ut = hints.utilization;
+    return {
+      overheat: oh >= CFG.OVERHEAT_HIGH ? { level: 'high', label: '과열', text: '과열 — 좋은 뉴스가 이미 가격에 반영됐을 수 있음' } : (oh >= 50 ? { level: 'mid', label: '중간', text: '중간 — 기대와 차익 실현이 맞붙는 구간' } : { level: 'low', label: '냉각', text: '냉각 — 기대가 가격에 덜 반영된 구간' }),
+      utilization: ut >= 90 ? { level: 'high', label: '풀가동', text: '풀가동 — 실적 기대가 선반영됐을 수 있음' } : (ut >= 70 ? { level: 'mid', label: '양호', text: '가동률 양호 — 증설 기대가 붙는 구간' } : { level: 'low', label: '여유', text: '가동률 여유 — 뉴스보다 실물이 뒤처진 구간' })
+    };
+  }
+  function codeNameForDate(dateStr) {
+    const issue = issueForDate(dateStr);
+    if (issue) return issue.codeName;
+    return DOW_TICKERS[dateToDow(dateStr)].name;
+  }
+  function headlineForDate(dateStr) {
+    const issue = issueForDate(dateStr);
+    if (issue) return issue.headline;
+    return DOW_TICKERS[dateToDow(dateStr)].headline;
+  }
+  function normalizeDirection(direction) {
+    const d = String(direction === undefined || direction === null ? '' : direction).trim().toLowerCase();
+    if (d === 'long' || d === 'up') return 'long';
+    if (d === 'short' || d === 'down') return 'short';
+    return null;
+  }
+  function directionInfo(direction) { return DIRECTIONS[normalizeDirection(direction) || 'long']; }
+  function fmtSignedNum(v, digits) {
+    const n = Number(v) || 0;
+    const sign = n > 0 ? '+' : (n < 0 ? '-' : '');
+    return sign + Math.abs(n).toFixed(digits === undefined ? 1 : digits);
+  }
+
+  /* ---------- 8d. v3 세션 (프리장 → 정규장 → 장마감) ---------- */
+  const ARCH_CLOSE_LINES = Object.freeze({
+    trend: '장 초반 기대감으로 꾸준히 올랐지만, 막판 차익 실현 매물에 고점을 반납했다.',
+    range: '좁은 박스권을 지키다 2차 속보 직후 한쪽으로 크게 터졌다.',
+    gap: '시가부터 갭 상승으로 출발했지만, 이후 매물이 우위를 지키며 서서히 밀렸다.',
+    rugpull: '2차 속보 무렵 고점을 찍은 뒤 수직으로 무너졌다.',
+    vshape: '초반 급락을 딛고 반등해 저점을 높이며 마감했다.'
+  });
+
+  function buildSessionCards(round, headline, closePct) {
+    const arch = round.archetype;
+    const archLine = ARCH_CLOSE_LINES[arch] || round.archetypeDesc || '';
+    const closeTxt = '종가 ' + fmtSignedNum(closePct, 2) + '%';
+    const cards = [];
+    const revNotes = [];
+    cards.push({
+      n: 1, kind: 'headline', tag: '기사 1 · 프리장 헤드라인', tone: 'neutral', sign: '',
+      title: headline, sub: '프리장 판단 재료',
+      reaction: archLine + ' ' + closeTxt + '.', reversed: false, reversalReason: null
+    });
+    for (let i = 0; i < round.alarms.length; i++) {
+      const al = round.alarms[i];
+      const reactionDir = al.reactionDir === undefined ? (al.good ? 1 : -1) : al.reactionDir;
+      let reaction;
+      if (al.reversed) {
+        reaction = al.good
+          ? '호재 「' + al.text + '」(' + al.sub + ') — 이미 가격에 반영돼 선반영 매도가 출회됐다 (역반응).'
+          : '악재 「' + al.text + '」(' + al.sub + ') — 이미 반영돼 악재 해소 반등이 나왔다 (역반응).';
+        const reason = al.reversalReason || (reactionDir < 0 ? CFG.REVERSAL_REASONS.goodNewsSelloff : CFG.REVERSAL_REASONS.badNewsRebound);
+        revNotes.push({ index: i, sign: al.sign, label: al.label || al.text, text: al.text, reason: reason, reactionDir: reactionDir });
+      } else {
+        reaction = al.good
+          ? '호재 「' + al.text + '」(' + al.sub + ') — 차트가 위로 반응했다.'
+          : '악재 「' + al.text + '」(' + al.sub + ') — 차트가 아래로 반응했다.';
+      }
+      cards.push({
+        n: i + 2, kind: 'flash', index: i, tag: '속보 ' + (i + 1) + ' · ' + (i === 0 ? '1차' : '2차') + ' 장중 속보',
+        tone: al.good ? 'good' : 'bad', sign: al.sign, title: al.text + ' — ' + al.sub,
+        sub: '장중 ' + (al.tick * CFG.TICK_MS / 1000).toFixed(1) + 's',
+        reaction: reaction, reversed: !!al.reversed, reversalReason: al.reversalReason || null
+      });
+    }
+    const revSentence = revNotes.map(function (n) {
+      return (n.index === 0 ? '1차 ' : '2차 ') + n.sign + ' 「' + n.label + '」는 ' + n.reason + '.';
+    }).join(' ');
+    const closingHeadline = '종가 ' + fmtSignedNum(closePct, 2) + '% · ' + (closePct >= 0 ? '상승 마감' : '하락 마감');
+    const closingLine = '왜 ' + (closePct >= 0 ? '올랐나' : '떨어졌나') + ': ' + archLine + (revSentence ? ' ' + revSentence : '');
+    return { cards: cards, revNotes: revNotes, closingHeadline: closingHeadline, closingLine: closingLine };
+  }
+
+  function generateSession(seed, opts) {
+    opts = opts || {};
+    const s = String(seed);
+    const isDate = /^\d{4}-\d{2}-\d{2}$/.test(s);
+    const round = generateRound(s, { stageIndex: 0 });
+    const theme = round.theme;
+    let codeName, headline, hints, postUrl, isEventDay = false, market;
+    if (isDate) {
+      const issue = issueForDate(s);
+      codeName = codeNameForDate(s);
+      headline = headlineForDate(s);
+      hints = hintsForDate(s);
+      postUrl = (issue && issue.postUrl) || theme.postUrl || BRAND.profileUrl;
+      isEventDay = !!(issue && issue.isEventDay);
+      market = marketInfoForDate(s);
+    } else {
+      codeName = opts.codeName || theme.name;
+      headline = opts.headline || theme.tagline;
+      hints = opts.hints || deriveHints('session|' + s);
+      postUrl = opts.postUrl || BRAND.postUrl;
+      market = { dow: -1, id: 'practice', marketType: 'practice', label: '연습', note: '', isWeekend: false, isSeasonDay: false };
+    }
+    const closePct = round2(round.pct[CFG.TICKS]);
+    const built = buildSessionCards(round, headline, closePct);
+    return {
+      seed: s, date: isDate ? s : null, isDate: isDate,
+      codeName: codeName, headline: headline,
+      overheat: hints.overheat, utilization: hints.utilization, hints: hints, hintReadings: hintReadings(hints),
+      postUrl: postUrl, isEventDay: isEventDay,
+      dow: market.dow, marketType: market.id, marketLabel: market.label, marketNote: market.note,
+      marketBanner: isDate ? (market.isWeekend ? market.label + ' (' + market.note + ')' : market.label + ' — ' + market.note) : '연습 세션',
+      isWeekend: !!market.isWeekend, isSeasonDay: !!market.isSeasonDay,
+      theme: theme, archetype: round.archetype, archetypeName: round.archetypeName, archetypeDesc: round.archetypeDesc,
+      alarms: round.alarms, prices: round.prices, pct: round.pct, moves: round.moves,
+      closePct: closePct, sessionDir: closePct >= 0 ? 'long' : 'short',
+      reversalNotes: built.revNotes, closeCards: built.cards,
+      closingHeadline: built.closingHeadline, closingLine: built.closingLine,
+      _dirOpt: {}
+    };
+  }
+  const sessionCache = new Map();
+  function getSession(seed) {
+    const key = String(seed);
+    let s = sessionCache.get(key);
+    if (s) return s;
+    s = generateSession(key);
+    if (sessionCache.size > 24) { const first = sessionCache.keys().next().value; sessionCache.delete(first); }
+    sessionCache.set(key, s);
+    return s;
+  }
+
+  /* ---------- 8e. v3 롱/숏 트레이드 · 최적 · 정산 ---------- */
+  function computeSessionTrade(session, direction, leverage, buyTick, sellTick) {
+    const dir = normalizeDirection(direction) || 'long';
+    const lev = Number(leverage);
+    const L = session.prices;
+    const n = CFG.TICKS;
+    let bt = (buyTick === null || buyTick === undefined || buyTick === '' || !Number.isFinite(Number(buyTick)) || Number(buyTick) < 0) ? -1 : Math.floor(Number(buyTick));
+    const noTrade = bt < 0;
+    let st = -1;
+    if (!noTrade) {
+      bt = clamp(bt, 0, n - 1);
+      st = (sellTick === null || sellTick === undefined || sellTick === '' || !Number.isFinite(Number(sellTick))) ? bt : Math.floor(Number(sellTick));
+      st = clamp(st, bt, n);
+    }
+    let liquidated = false, liquidationTick = -1, exitTick = st;
+    let entryPrice = null, exitPrice = null, raw = 0;
+    if (!noTrade) {
+      entryPrice = L[bt];
+      for (let k = bt + 1; k <= st; k++) {
+        const adverse = dir === 'long' ? (entryPrice - L[k]) : (L[k] - entryPrice);
+        if (lev * adverse >= entryPrice) { liquidated = true; liquidationTick = k; exitTick = k; exitPrice = L[k]; break; }
+      }
+      if (!liquidated) {
+        exitPrice = L[st]; exitTick = st;
+        raw = dir === 'long' ? lev * (exitPrice / entryPrice - 1) * 100 : lev * (entryPrice - exitPrice) / entryPrice * 100;
+      } else raw = -100;
+    }
+    const achievedPct = noTrade ? 0 : (liquidated ? -100 : round1(raw));
+    return {
+      direction: dir, leverage: lev,
+      buyTick: noTrade ? -1 : bt, sellTick: noTrade ? -1 : st, exitTick: noTrade ? -1 : exitTick,
+      bought: !noTrade, liquidated: liquidated, liquidationTick: liquidationTick, survived: !liquidated,
+      entryPrice: entryPrice === null ? null : round2(entryPrice), exitPrice: exitPrice === null ? null : round2(exitPrice),
+      entryPct: noTrade ? null : round2(session.pct[bt]), exitPct: noTrade ? null : round2(session.pct[exitTick]),
+      holdTicks: noTrade ? 0 : exitTick - bt,
+      achievedPct: achievedPct
+    };
+  }
+
+  function computeSessionOptimal(session, direction, leverage) {
+    const dir = normalizeDirection(direction) || 'long';
+    const lev = Number(leverage);
+    const L = session.prices, n = CFG.TICKS;
+    let best = 0, bestBuy = -1, bestSell = -1;
+    for (let i = 0; i < n; i++) {
+      const entry = L[i];
+      let peak = -Infinity, peakJ = i;
+      for (let j = i + 1; j <= n; j++) {
+        const adverse = dir === 'long' ? (entry - L[j]) : (L[j] - entry);
+        if (lev * adverse >= entry) break;
+        const pnl = dir === 'long' ? lev * (L[j] / entry - 1) * 100 : lev * (entry - L[j]) / entry * 100;
+        if (pnl > peak) { peak = pnl; peakJ = j; }
+      }
+      if (peak > best) { best = peak; bestBuy = i; bestSell = peakJ; }
+    }
+    return {
+      direction: dir, leverage: lev,
+      maxReturnPct: round1(best), maxReturnRaw: best === -Infinity ? 0 : best,
+      buyTick: bestBuy, sellTick: bestSell,
+      entryPct: bestBuy >= 0 ? round2(session.pct[bestBuy]) : 0,
+      exitPct: bestSell >= 0 ? round2(session.pct[bestSell]) : 0
+    };
+  }
+  function getSessionOptimal(session, direction, leverage) {
+    const dir = normalizeDirection(direction) || 'long';
+    const lev = Number(leverage);
+    const cache = session._dirOpt || (session._dirOpt = {});
+    if (!cache[dir]) cache[dir] = {};
+    if (!cache[dir][lev]) cache[dir][lev] = computeSessionOptimal(session, dir, lev);
+    return cache[dir][lev];
+  }
+
+  function gradeFromAchievement(achievedPct, maxReturnPct, liquidated) {
+    let grade, ratio, achievementPct;
+    if (liquidated) { grade = 'X'; ratio = 0; achievementPct = 0; }
+    else if (maxReturnPct <= 0.05) {
+      grade = achievedPct >= 0 ? 'S' : 'C';
+      ratio = achievedPct >= 0 ? 1 : 0;
+      achievementPct = achievedPct >= 0 ? 100 : 0;
+    } else {
+      ratio = achievedPct / maxReturnPct;
+      achievementPct = clamp(Math.round(ratio * 100), 0, 100);
+      if (achievedPct <= 0) grade = 'C';
+      else if (ratio >= CFG.GRADE_S) grade = 'S';
+      else if (ratio >= CFG.GRADE_A) grade = 'A';
+      else if (ratio >= CFG.GRADE_B) grade = 'B';
+      else grade = 'C';
+    }
+    return { grade: grade, ratio: ratio, achievementPct: achievementPct };
+  }
+
+  function sessionRegretLine(outcome) {
+    const maxI = Math.round(outcome.maxReturnPct);
+    const achI = Math.round(outcome.basePct);
+    const missed = outcome.missedPct;
+    const fmt = function (v) { return (v > 0 ? '+' + v : String(v)) + '%'; };
+    const dirTxt = directionInfo(outcome.direction).short + ' ' + outcome.leverage + 'x';
+    let action;
+    if (outcome.liquidated) action = '강제 청산 -100%';
+    else if (!outcome.bought) action = '0% 관망';
+    else if (achI > 0) action = fmt(achI) + ' 익절';
+    else if (achI < 0) action = fmt(achI) + ' 손절';
+    else action = '0% 본전';
+    if (missed <= 0) return dirTxt + ' · 이론 최고 ' + fmt(maxI) + ' 달성 · 놓친 수익 0%p';
+    return dirTxt + ' · 이론 최고 ' + fmt(maxI) + ' 중 ' + action + ' · 놓친 수익 ' + missed + '%p';
+  }
+
+  function computeSessionOutcome(sessionOrSeed, direction, leverage, buyTick, sellTick) {
+    const sess = (typeof sessionOrSeed === 'string') ? getSession(sessionOrSeed) : sessionOrSeed;
+    const dir = normalizeDirection(direction) || 'long';
+    const lev = Number(leverage);
+    const trade = computeSessionTrade(sess, dir, lev, buyTick, sellTick);
+    const opt = getSessionOptimal(sess, dir, lev);
+    const maxReturnPct = opt.maxReturnPct;
+    const g = gradeFromAchievement(trade.achievedPct, maxReturnPct, trade.liquidated);
+    const missedPct = Math.max(0, Math.round(maxReturnPct) - Math.round(trade.achievedPct));
+    const canBonus = trade.bought && !trade.liquidated;
+    const directionHit = canBonus && dir === sess.sessionDir;
+    const directionBonusPct = directionHit ? CFG.DIRECTION_BONUS_PCT : 0;
+
+    let frontRunHit = false, frontRunReason = null;
+    if (canBonus) {
+      for (let i = 0; i < sess.reversalNotes.length; i++) {
+        const sg = sess.reversalNotes[i];
+        const wantDir = sg.reactionDir > 0 ? 'long' : 'short';
+        if (dir === wantDir) {
+          frontRunHit = true;
+          frontRunReason = (sg.index === 0 ? '1차 ' : '2차 ') + sg.sign + ' 「' + sg.label + '」 ' + (sg.reactionDir < 0 ? '선반영 매도 출회' : '악재 해소 반등') + ' → ' + (wantDir === 'short' ? '숏' : '롱') + ' 역반응 적중';
+          break;
+        }
+      }
+      if (!frontRunHit && sess.overheat >= CFG.OVERHEAT_HIGH && dir === 'short' && sess.sessionDir === 'short') {
+        frontRunHit = true;
+        frontRunReason = '차트 과열도 ' + sess.overheat + ' — 과열 구간 숏 베팅으로 선반영 하락 적중';
+      }
+    }
+    const frontRunBonusPct = frontRunHit ? CFG.FRONTRUN_BONUS_PCT : 0;
+    const finalScorePct = round1(trade.achievedPct + directionBonusPct + frontRunBonusPct);
+    const outcome = {
+      seed: sess.seed, date: sess.date, isDate: sess.isDate,
+      codeName: sess.codeName, headline: sess.headline,
+      marketLabel: sess.marketLabel, marketNote: sess.marketNote, marketBanner: sess.marketBanner,
+      isWeekend: sess.isWeekend, isSeasonDay: sess.isSeasonDay,
+      postUrl: sess.postUrl,
+      direction: dir, directionLabel: directionInfo(dir).label, directionShort: directionInfo(dir).short,
+      leverage: lev,
+      bought: trade.bought, buyTick: trade.buyTick, sellTick: trade.sellTick, exitTick: trade.exitTick,
+      entryPrice: trade.entryPrice, exitPrice: trade.exitPrice, entryPct: trade.entryPct, exitPct: trade.exitPct,
+      liquidated: trade.liquidated, liquidationTick: trade.liquidationTick, survived: trade.survived, holdTicks: trade.holdTicks,
+      basePct: trade.achievedPct,
+      directionHit: directionHit, directionBonusPct: directionBonusPct, directionBonus: directionBonusPct,
+      frontRunHit: frontRunHit, frontRunReason: frontRunReason, frontRunBonusPct: frontRunBonusPct,
+      finalScorePct: finalScorePct,
+      grade: g.grade, achievementPct: g.achievementPct, maxReturnPct: maxReturnPct, missedPct: missedPct,
+      sessionDir: sess.sessionDir, closePct: sess.closePct,
+      archetype: sess.archetype, archetypeName: sess.archetypeName, archetypeDesc: sess.archetypeDesc,
+      reversalNotes: sess.reversalNotes.slice(),
+      alarmDetail: sess.alarms.map(function (al, i) {
+        return { index: i, tick: al.tick, good: al.good, sign: al.sign, label: al.label || al.text, text: al.text, reversed: !!al.reversed, reactionDir: al.reactionDir, reversalReason: al.reversalReason || null };
+      }),
+      closeCards: sess.closeCards, closingHeadline: sess.closingHeadline, closingLine: sess.closingLine,
+      optimal: { buyTick: opt.buyTick, sellTick: opt.sellTick, direction: dir }
+    };
+    outcome.regretLine = sessionRegretLine(outcome);
+    return outcome;
+  }
+
+  function replaySession(seed, direction, leverage, buyTick, sellTick) {
+    const s = String(seed === undefined || seed === null ? '' : seed).trim();
+    if (!s || s.length > 64) return { valid: false, error: 'invalid_seed' };
+    const dir = normalizeDirection(direction);
+    if (!dir) return { valid: false, error: 'invalid_direction' };
+    const lev = Number(leverage);
+    if (CFG.LEVERAGES.indexOf(lev) === -1) return { valid: false, error: 'invalid_leverage' };
+    const bad = function (v) { return v !== undefined && v !== null && v !== '' && !(Number.isFinite(Number(v)) && Number(v) >= -1); };
+    if (bad(buyTick) || bad(sellTick)) return { valid: false, error: 'invalid_action' };
+    const o = computeSessionOutcome(getSession(s), dir, lev, buyTick, sellTick);
+    o.valid = true;
+    o.replayLog = [s, dir, lev, o.bought ? o.buyTick : -1, o.bought ? o.sellTick : -1];
+    return o;
+  }
+  function verifySessionScore(seed, direction, leverage, buyTick, sellTick, claimedScorePct, tolerancePct) {
+    const res = replaySession(seed, direction, leverage, buyTick, sellTick);
+    if (!res.valid) return { ok: false, error: res.error };
+    const tol = tolerancePct === undefined ? 0.05 : tolerancePct;
+    const diff = Math.abs(res.finalScorePct - Number(claimedScorePct));
+    return { ok: Number.isFinite(diff) && diff <= tol, computed: res.finalScorePct, claimed: Number(claimedScorePct), diff: diff };
+  }
+  function sessionShareLine(outcome) {
+    const dateLabel = outcome.date || '연습';
+    const dirTxt = directionInfo(outcome.direction).short;
+    const gradeLabel = outcome.grade === 'X' ? '청산' : outcome.grade + '등급';
+    return dateLabel + ' · ' + outcome.codeName + ' · ' + dirTxt + ' ' + outcome.leverage + 'x · ' + gradeLabel + ' · 스코어 ' + fmtSignedNum(outcome.finalScorePct, 1) + '%p';
+  }
+
+  /* ---------- 8f. 주간 시즌 (월~금 집계 · 주말 스페셜 매치 제외) ---------- */
+  function streakMultFor(streak) {
+    const st = Math.max(0, Math.floor(Number(streak) || 0));
+    return round2(1 + CFG.STREAK_STEP * Math.min(st, CFG.STREAK_CAP));
+  }
+  function createSeason(weekStartDate) {
+    const ws = mondayOfDateStr(weekStartDate === undefined ? kstDateStr(0) : weekStartDate);
+    return { v: 1, weekStart: ws, startCapital: CFG.SEASON_START_CAPITAL, days: {} };
+  }
+  function normalizeSeason(se) {
+    const validGrades = ['X', 'C', 'B', 'A', 'S'];
+    const ws = se && /^\d{4}-\d{2}-\d{2}$/.test(String(se.weekStart || '')) ? mondayOfDateStr(se.weekStart) : mondayOfDateStr(kstDateStr(0));
+    const out = { v: 1, weekStart: ws, startCapital: Math.max(1, Math.round(Number(se && se.startCapital) || CFG.SEASON_START_CAPITAL)), days: {} };
+    const weekdays = seasonWeekdays(ws);
+    if (se && se.days && typeof se.days === 'object') {
+      Object.keys(se.days).forEach(function (d) {
+        if (weekdays.indexOf(d) === -1) return;
+        const r = se.days[d];
+        if (!r || typeof r !== 'object' || !Number.isFinite(Number(r.s))) return;
+        out.days[d] = {
+          s: round1(Number(r.s)),
+          m: round2(Number(r.m) || 1),
+          a: round1(Number.isFinite(Number(r.a)) ? Number(r.a) : Number(r.s)),
+          g: validGrades.indexOf(r.g) !== -1 ? r.g : 'C',
+          d: r.d === 'short' ? 'short' : 'long',
+          l: CFG.LEVERAGES.indexOf(Number(r.l)) !== -1 ? Number(r.l) : 10
+        };
+      });
+    }
+    return out;
+  }
+  function ensureSeason(season, dateStr) {
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || '')) ? String(dateStr) : kstDateStr(0);
+    const ws = mondayOfDateStr(d);
+    if (!season || typeof season !== 'object' || season.weekStart !== ws) return createSeason(ws);
+    return normalizeSeason(season);
+  }
+  function summarizeSeason(season, todayDateStr) {
+    const today = /^\d{4}-\d{2}-\d{2}$/.test(String(todayDateStr || '')) ? String(todayDateStr) : kstDateStr(0);
+    const s = ensureSeason(season, today);
+    const dates = seasonWeekdays(s.weekStart);
+    let capital = s.startCapital, streak = 0, bestStreak = 0, played = 0, wins = 0, losses = 0, bestDay = null;
+    const missed = [], dayRows = [];
+    for (let i = 0; i < dates.length; i++) {
+      const d = dates[i];
+      const rec = s.days[d];
+      let status;
+      if (rec) {
+        played++;
+        capital = Math.max(0, round1(capital * (1 + rec.a / 100)));
+        if (rec.s > 0) { streak++; wins++; if (streak > bestStreak) bestStreak = streak; }
+        else { streak = 0; if (rec.s < 0) losses++; }
+        if (!bestDay || rec.s > bestDay.s) bestDay = { date: d, s: rec.s, g: rec.g };
+        status = 'played';
+      } else if (d < today) { missed.push(d); status = 'missed'; }
+      else if (d === today) { status = (dateToDow(today) >= 1 && dateToDow(today) <= 5) ? 'today' : 'future'; }
+      else status = 'future';
+      dayRows.push({ date: d, dow: i + 1, status: status, rec: rec || null });
+    }
+    return {
+      weekStart: s.weekStart, weekEnd: dates[4], dates: dates, startCapital: s.startCapital,
+      capital: round1(capital), returnPct: round2((capital / s.startCapital - 1) * 100),
+      played: played, wins: wins, losses: losses, missed: missed, streak: streak, bestStreak: bestStreak,
+      nextStreakMult: streakMultFor(streak), bestDay: bestDay,
+      todayDone: !!s.days[today], todayIsSeasonDay: (dateToDow(today) >= 1 && dateToDow(today) <= 5),
+      isFriday: dateToDow(today) === 5, weekComplete: today >= dates[4],
+      dayRows: dayRows
+    };
+  }
+  function recordSeasonDay(season, dateStr, info) {
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || '')) ? String(dateStr) : '';
+    if (!d) return { season: normalizeSeason(season), recorded: false, reason: 'invalid_date', summary: summarizeSeason(season, kstDateStr(0)) };
+    const s0 = ensureSeason(season, d);
+    if (!isSeasonDay(d)) return { season: s0, recorded: false, reason: 'weekend', summary: summarizeSeason(s0, d) };
+    if (s0.days[d]) return { season: s0, recorded: false, reason: 'already', summary: summarizeSeason(s0, d) };
+    const before = summarizeSeason(s0, d);
+    const priorStreak = before.streak;
+    const mult = streakMultFor(priorStreak);
+    const score = round1(Number(info && info.scorePct) || 0);
+    const applied = round1(score * mult);
+    const grade = String((info && info.grade) || 'C');
+    s0.days[d] = {
+      s: score, m: mult, a: applied,
+      g: ['X', 'C', 'B', 'A', 'S'].indexOf(grade) !== -1 ? grade : 'C',
+      d: normalizeDirection(info && info.direction) || 'long',
+      l: CFG.LEVERAGES.indexOf(Number(info && info.leverage)) !== -1 ? Number(info.leverage) : 10
+    };
+    return { season: s0, recorded: true, reason: null, appliedPct: applied, mult: mult, priorStreak: priorStreak, summary: summarizeSeason(s0, d) };
   }
 
   /* ---------- 9. Export ---------- */
   const API = {
     CFG: CFG, BRAND: BRAND, THEMES: THEMES, GOOD_ALARMS: GOOD_ALARMS, BAD_ALARMS: BAD_ALARMS,
     DAILY_ISSUES: DAILY_ISSUES, issueForDate: issueForDate, issueThemeForDate: issueThemeForDate,
+    MARKET_TYPES: MARKET_TYPES, DIRECTIONS: DIRECTIONS, ARCH_CLOSE_LINES: ARCH_CLOSE_LINES,
     ARCHETYPES: ARCHETYPES, archetypeById: archetypeById,
     PERKS: PERKS, PERK_IDS: PERK_IDS, DOW_TICKERS: DOW_TICKERS,
+    deriveHints: deriveHints, hintsForDate: hintsForDate, hintReadings: hintReadings,
+    codeNameForDate: codeNameForDate, headlineForDate: headlineForDate, themeForRun: themeForRun, themeForSeed: themeForSeed,
+    marketInfoForDate: marketInfoForDate, marketBannerText: marketBannerText,
+    normalizeDirection: normalizeDirection, directionInfo: directionInfo, fmtSignedNum: fmtSignedNum,
+    mondayOfDateStr: mondayOfDateStr, isSeasonDay: isSeasonDay, seasonWeekdays: seasonWeekdays,
+    generateSession: generateSession, getSession: getSession, buildSessionCards: buildSessionCards,
+    computeSessionTrade: computeSessionTrade, computeSessionOptimal: computeSessionOptimal, getSessionOptimal: getSessionOptimal,
+    computeSessionOutcome: computeSessionOutcome, replaySession: replaySession, verifySessionScore: verifySessionScore,
+    sessionShareLine: sessionShareLine, sessionRegretLine: sessionRegretLine, gradeFromAchievement: gradeFromAchievement,
+    streakMultFor: streakMultFor, createSeason: createSeason, normalizeSeason: normalizeSeason, ensureSeason: ensureSeason,
+    summarizeSeason: summarizeSeason, recordSeasonDay: recordSeasonDay,
     hashString: hashString, mulberry32: mulberry32, eventRng: eventRng,
     round1: round1, round2: round2, clamp: clamp,
     kstDateStr: kstDateStr, dateToDow: dateToDow, tickerForDate: tickerForDate, weekDatesOf: weekDatesOf, addDaysStr: addDaysStr,
@@ -1938,8 +2675,7 @@ button{font-family:inherit}
 <!-- ============================================================
      UI CONTROLLER — screens, canvas, audio, particles, input
      ============================================================ -->
-<script id="cvf-ui">
-(function () {
+<script id="cvf-ui">(function () {
   'use strict';
   const E = window.ChartVsFab;
   const CFG = E.CFG, BRAND = E.BRAND, PERKS = E.PERKS, DOW_TICKERS = E.DOW_TICKERS;
@@ -1947,6 +2683,7 @@ button{font-family:inherit}
   const $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   const FONT_STACK = 'system-ui, -apple-system, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif';
   const REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const DOW_KO = ['일', '월', '화', '수', '목', '금', '토'];
 
   /* ---------- SVG icon set (no emoji anywhere) ---------- */
   const ICONS = {
@@ -2012,7 +2749,6 @@ button{font-family:inherit}
     const sign = n > 0 ? '+' : (n < 0 ? '-' : '');
     return sign + Math.abs(n) + (suffix || '');
   }
-  function fmtSigned2(v) { return fmtSigned(v, 2, '%'); }
   function restartAnim(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
   function centerOf(el) {
     const shell = $('#shell').getBoundingClientRect();
@@ -2024,17 +2760,20 @@ button{font-family:inherit}
     d.setUTCDate(d.getUTCDate() + n);
     return d.toISOString().slice(0, 10);
   }
+  function shortDate(d) { return d.slice(5).replace('-', '.'); }
 
   /* ---------- persistence ---------- */
-  const STORE_KEY = 'cvf_thermometer_v2';
+  const STORE_KEY = 'cvf_thermometer_v3';
   const SAVE_BUDGET_BYTES = 10240; // 저장 용량 상한 10KB
   function defaultSave() {
-    return { sound: true, unlocked25: false, runsPlayed: 0, collectedDates: [], lastDailyDate: null, lastDailyRun: null, dailyStreak: 0, records: E.records.create() };
+    return { v: 3, sound: true, runsPlayed: 0, collectedDates: [], lastDailyDate: null, lastDailyRun: null, dailyStreak: 0, records: E.records.create(), season: null };
   }
   const Game = {
-    save: null, mode: 'daily', leverage: CFG.DEFAULT_LEVERAGE, soundOn: true,
-    screen: 'lobby', run: null, active: null, rafId: 0,
-    coTimers: [], lastSummary: null, lastShareText: '', sheetOpen: false, toastTimer: 0
+    save: null, mode: 'official', leverage: CFG.DEFAULT_LEVERAGE, soundOn: true,
+    conf: { direction: 'long', leverage: CFG.DEFAULT_LEVERAGE },
+    screen: 'lobby', run: null, session: null, active: null, prem: null, premRaf: 0, rafId: 0,
+    coTimers: [], lastOutcome: null, lastSummary: null, lastShareText: '', lastShareLabel: '',
+    sheetOpen: false, toastTimer: 0
   };
   function loadSave() {
     try {
@@ -2044,6 +2783,7 @@ button{font-family:inherit}
       const out = Object.assign(defaultSave(), data && typeof data === 'object' ? data : {});
       if (!Array.isArray(out.collectedDates)) out.collectedDates = [];
       out.records = E.records.prune(out.records, E.kstDateStr(0));
+      if (out.season) out.season = E.ensureSeason(out.season, E.kstDateStr(0));
       return out;
     } catch (e) { return defaultSave(); }
   }
@@ -2051,12 +2791,14 @@ button{font-family:inherit}
     try {
       const today = E.kstDateStr(0);
       Game.save.records = E.records.prune(Game.save.records, today);
+      Game.save.season = E.ensureSeason(Game.save.season, today);
       E.records.fitSave(Game.save, SAVE_BUDGET_BYTES);
       localStorage.setItem(STORE_KEY, JSON.stringify(Game.save));
     } catch (e) {}
   }
   Game.save = loadSave();
   Game.soundOn = Game.save.sound !== false;
+  Game.save.season = E.ensureSeason(Game.save.season, E.kstDateStr(0));
   persist();
 
   function collectedSet() { return new Set(Game.save.collectedDates || []); }
@@ -2076,41 +2818,37 @@ button{font-family:inherit}
     const flags = dates.map(function (d) { const ok = set.has(d); if (ok) count++; return ok; });
     return { dates: dates, flags: flags, count: count };
   }
-  function recordDailyFinish(runSeed, summary) {
-    const date = runSeed;
-    const already = Game.save.lastDailyDate === date;
-    const beforeWeek = weekProgress(date);
-    const beforeSet = collectedSet();
-    let newlyCollected = false;
-    if (!already) {
-      Game.save.lastDailyDate = date;
-      if (!beforeSet.has(date)) {
-        Game.save.collectedDates.push(date);
-        Game.save.collectedDates.sort();
-        if (Game.save.collectedDates.length > 400) Game.save.collectedDates = Game.save.collectedDates.slice(-400);
-        newlyCollected = true;
-      }
-      Game.save.lastDailyRun = {
-        seed: runSeed,
-        leverage: summary.leverage,
-        perks: summary.perks.slice(),
-        actions: summary.actions.map(function (a) { return a ? { buyTick: a.buyTick, sellTick: a.sellTick } : null; })
-      };
-      Game.save.dailyStreak = computeStreak(date);
-      if (summary && summary.isDaily) {
-        Game.save.records = E.records.addRun(Game.save.records, { date: date, score: summary.totalScorePct, grade: summary.grade, leverage: summary.leverage });
-      }
-      persist();
+
+  /* ---------- 주간 시즌 패널 ---------- */
+  function seasonPanelHtml(sum, opts) {
+    opts = opts || {};
+    const WD = ['월', '화', '수', '목', '금'];
+    const cap = Math.round(sum.capital).toLocaleString('ko-KR');
+    const startCap = Math.round(sum.startCapital).toLocaleString('ko-KR');
+    const retCls = sum.returnPct > 0 ? 'pos' : (sum.returnPct < 0 ? 'neg' : '');
+    let html = '';
+    html += '<div class="sp-head"><span class="sp-title">' + (opts.title || '주간 시즌') + '</span><span class="sp-week">' + shortDate(sum.weekStart) + '~' + shortDate(sum.weekEnd) + ' (월~금)</span></div>';
+    html += '<div class="sp-main"><div class="sp-cap"><span class="sp-label">가상 시드머니</span><b>' + cap + '원</b><span class="sp-sub">시작 ' + startCap + '원</span></div><div class="sp-ret ' + retCls + '">' + fmtSigned(sum.returnPct, 2, '%') + '</div></div>';
+    html += '<div class="sp-daygrid">';
+    for (let i = 0; i < sum.dayRows.length; i++) {
+      const r = sum.dayRows[i];
+      let cls = 'sp-day ' + r.status;
+      let val = '-';
+      let sub = '';
+      if (r.status === 'played') { val = fmtSigned(r.rec.s, 1, '%p'); sub = '×' + Number(r.rec.m).toFixed(1) + ' · ' + (r.rec.g === 'X' ? '청산' : r.rec.g); cls += (r.rec.s >= 0 ? ' pos' : ' neg'); }
+      else if (r.status === 'missed') { val = '관망'; sub = '페널티 0'; }
+      else if (r.status === 'today') { val = '오늘'; sub = '도전'; }
+      else { val = '예정'; sub = ''; }
+      html += '<div class="' + cls + '"><span class="sp-dow">' + WD[i] + '</span><b>' + val + '</b><span class="sp-daysub">' + sub + '</span></div>';
     }
-    const afterWeek = weekProgress(date);
-    return {
-      recorded: !already,
-      newlyCollected: newlyCollected,
-      ticker: E.tickerForDate(date),
-      weekCount: afterWeek.count,
-      weekCompletedNow: beforeWeek.count < 7 && afterWeek.count === 7,
-      streak: computeStreak(date)
-    };
+    html += '</div>';
+    html += '<div class="sp-meta"><span>참여 <b>' + sum.played + '/5</b>일</span><span>연승 <b>' + sum.streak + '일</b> · 다음 판 <b>×' + Number(sum.nextStreakMult).toFixed(1) + '</b></span><span>관망 <b>' + sum.missed.length + '</b>일</span></div>';
+    if (sum.weekComplete || sum.isFriday) {
+      const best = sum.bestDay ? (DOW_KO[E.dateToDow(sum.bestDay.date)] + '요일 ' + fmtSigned(sum.bestDay.s, 1, '%p')) : '아직 없음';
+      html += '<div class="sp-report"><span class="sp-report-tag">주간 성적표</span><span>최고의 하루 <b>' + best + '</b></span><span>최고 연승 <b>' + sum.bestStreak + '일</b></span></div>';
+    }
+    html += '<div class="sp-note">빠진 평일은 자동 관망(페널티 0) · 연승 배율은 다음 참여일 스코어에 곱해집니다 · 이 기기·브라우저에만 저장</div>';
+    return html;
   }
 
   /* ---------- audio ---------- */
@@ -2228,7 +2966,7 @@ button{font-family:inherit}
         }
       },
       runFanfare: function (grade, busted) {
-        if (busted) { tone(196, 0.4, { type: 'sawtooth', vol: 0.1, freqEnd: 82 }); return; }
+        if (busted || grade === 'X') { tone(196, 0.4, { type: 'sawtooth', vol: 0.1, freqEnd: 82 }); return; }
         if (grade === 'S') arp([523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093], 0.075, 0.22, 'triangle', 0.14);
         else if (grade === 'A') arp([523.25, 659.25, 783.99, 1046.5], 0.07, 0.18, 'triangle', 0.13);
         else if (grade === 'B') arp([440, 554.37, 659.25], 0.07, 0.17, 'triangle', 0.12);
@@ -2360,7 +3098,7 @@ button{font-family:inherit}
     const set = collectedSet();
     el.innerHTML = '';
     dates.forEach(function (date) {
-      const tk = E.tickerForDate(date);   // 당일 스레드 이슈(DAILY_ISSUES) 우선 · 없으면 요일 기본 풀
+      const tk = E.tickerForDate(date);
       const collected = set.has(date);
       const isToday = date === today;
       const isFuture = date > today;
@@ -2368,13 +3106,17 @@ button{font-family:inherit}
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'pf-tile' + (opts.large ? ' lg' : '') + (collected ? ' collected' : '') + (isToday ? ' today' : '') + (isFuture ? ' future' : '') + (isPast && !collected ? ' missed' : '');
-      btn.title = tk.day + '요일 · ' + tk.name + (collected ? ' (수집 완료)' : (isToday ? ' (오늘의 종목)' : ' (미수집)'));
-      btn.innerHTML = '<span class="pf-day">' + tk.day + '</span><span class="pf-icon">' + ICON(tk.icon, opts.large ? 24 : 19) + '</span><span class="pf-name">' + ((collected || isToday) ? tk.name : (isFuture ? '예정' : '미수집')) + '</span>';
+      btn.title = tk.day + '요일 · ' + tk.name + (collected ? ' (수집 완료)' : (isToday ? ' (오늘의 코드네임)' : ' (미수집)'));
+      const nmParts = tk.name.split(' · ');
+      const nmHtml = (collected || isToday)
+        ? '<span class="pf-name"><span class="pf-code">' + nmParts[0] + '</span>' + (nmParts[1] ? '<span class="pf-ctx">' + nmParts[1] + '</span>' : '') + '</span>'
+        : '<span class="pf-name"><span class="pf-code">' + (isFuture ? '예정' : '미수집') + '</span></span>';
+      btn.innerHTML = '<span class="pf-day">' + tk.day + '</span><span class="pf-icon">' + ICON(tk.icon, opts.large ? 24 : 19) + '</span>' + nmHtml;
       btn.addEventListener('click', function () {
         Sound.init(); Sound.ui();
-        if (collected) showToast(tk.day + '요일 종목 「' + tk.name + '」 수집 완료', 1700);
-        else if (isToday) showToast('오늘의 공식 런을 완료하면 「' + tk.name + '」을 수집해요', 2000);
-        else if (isFuture) showToast(tk.day + '요일 종목 「' + tk.name + '」 — 그날 공식 런으로 수집', 1800);
+        if (collected) showToast(tk.day + '요일 코드네임 「' + tk.name + '」 수집 완료', 1700);
+        else if (isToday) showToast('오늘의 공식 1판을 완료하면 「' + tk.name + '」을 수집해요', 2000);
+        else if (isFuture) showToast(tk.day + '요일 코드네임 「' + tk.name + '」 — 그날 공식 1판으로 수집', 1800);
         else showToast(tk.day + '요일 「' + tk.name + '」은 놓쳤어요 · 다음 주에 다시 도전', 1900);
       });
       el.appendChild(btn);
@@ -2398,10 +3140,9 @@ button{font-family:inherit}
     const today = E.kstDateStr(0);
     const s = E.records.summarize(Game.save.records, today);
     const wk = E.weekDatesOf(today);
-    const short = function (d) { return d.slice(5).replace('-', '.'); };
     gridEl.innerHTML =
-      recCellHtml('일간', '오늘 ' + short(today), s.daily, true) +
-      recCellHtml('주간', short(wk[0]) + '~' + short(wk[6]), s.weekly, false) +
+      recCellHtml('일간', '오늘 ' + shortDate(today), s.daily, true) +
+      recCellHtml('주간', shortDate(wk[0]) + '~' + shortDate(wk[6]), s.weekly, false) +
       recCellHtml('월간', today.slice(0, 7), s.monthly, false);
     if (totalEl) {
       const t = s.total;
@@ -2432,7 +3173,9 @@ button{font-family:inherit}
     }
     $('#sheetStats').innerHTML = '<div class="stat-box"><b>' + wp.count + '/7</b><span>이번 주 수집</span></div><div class="stat-box"><b>' + computeStreak(today) + '일</b><span>연속 수집</span></div><div class="stat-box"><b>' + total + '</b><span>누적 수집</span></div>';
     $('#sheetDayGrid').innerHTML = rows;
-    $('#sheetTip').innerHTML = wp.count === 7 ? '이번 주 <b>7/7 주간 풀콜렉션</b> 달성!' : '월~일 7종목을 모두 모으면 <b>주간 풀콜렉션</b> 달성. 수집은 공식 1판 완료 시 반영돼요.';
+    $('#sheetTip').innerHTML = wp.count === 7 ? '이번 주 <b>7/7 주간 풀콜렉션</b> 달성!' : '월~일 7개 코드네임을 모두 모으면 <b>주간 풀콜렉션</b> 달성. 수집은 공식 1판 완료 시 반영돼요.';
+    const sheetSeason = $('#sheetSeason');
+    if (sheetSeason) sheetSeason.innerHTML = seasonPanelHtml(E.summarizeSeason(Game.save.season, today), { title: '주간 시즌' });
     renderRecords($('#sheetRecords'), $('#sheetRecordsTotal'));
     const bd = $('#portfolioSheet');
     bd.hidden = false;
@@ -2446,49 +3189,46 @@ button{font-family:inherit}
     setTimeout(function () { if (!Game.sheetOpen) bd.hidden = true; }, 220);
   }
 
-  /* ---------- lobby (2-click diet) ---------- */
-  const LOBBY_HOOK = '15초, 알람 두 번, 청산되면 끝.';
+  /* ---------- lobby ---------- */
+  const LOBBY_HOOK = '프리장 판단 20초 + 정규장 15초 + 장마감 — 총 45초 단판.';
   function refreshLobby() {
     const today = E.kstDateStr(0);
-    const run = E.getRun(today);
+    const session = E.getSession(today);
     const dailyDone = Game.save.lastDailyDate === today && !!Game.save.lastDailyRun;
-    const tk = E.tickerForDate(today);
-    $('#lobbyKicker').textContent = '오늘의 공식 런 · ' + today + ' KST';
-    $('#lobbyTheme').textContent = run.theme.name;
-    $('#lobbyTicker').innerHTML = ICON(tk.icon, 15) + '<span class="lbl">오늘의 종목</span><span>' + tk.day + '요일 · ' + tk.name + '</span>';
-    $('#lobbyTagline').textContent = run.theme.tagline || LOBBY_HOOK;
+    const dow = DOW_KO[E.dateToDow(today)];
+    $('#lobbyKicker').textContent = '오늘의 공식 1판 · ' + today + ' (' + dow + ') KST';
+    $('#lobbyTheme').textContent = session.codeName;
+    $('#lobbyMarket').textContent = session.marketBanner;
+    $('#lobbyHeadline').textContent = session.headline;
     $('#lobbyHook').textContent = LOBBY_HOOK;
 
     $$('.mode-pill').forEach(function (b) { b.classList.toggle('active', b.dataset.mode === Game.mode); });
-    const dp = $('.mode-pill[data-mode="daily"]');
-    dp.innerHTML = dailyDone ? '오늘의 공식 1판 <span class="pill-check">완료</span>' : '오늘의 공식 1판';
+    const op = $('.mode-pill[data-mode="official"]');
+    if (op) op.innerHTML = dailyDone ? '공식 1판 <span class="pill-check">완료</span>' : '공식 1판';
+    $('#officialPanel').hidden = Game.mode !== 'official';
+    $('#practicePanel').hidden = Game.mode !== 'practice';
 
-    $$('.lev-card').forEach(function (card) {
+    if (dailyDone) {
+      $('#startText').textContent = session.isWeekend ? '오늘의 스페셜 매치 결과 보기' : '오늘의 공식 1판 결과 보기';
+      $('#startBtn').classList.add('done');
+    } else {
+      $('#startText').textContent = session.isWeekend ? '주말 스페셜 1판 시작' : '오늘의 공식 1판 시작';
+      $('#startBtn').classList.remove('done');
+    }
+
+    $$('#practicePanel .lev-card').forEach(function (card) {
       const lev = Number(card.dataset.lev);
-      const locked = lev === CFG.UNLOCK_LEVERAGE && !Game.save.unlocked25;
-      card.classList.toggle('locked', locked);
       card.classList.toggle('active', lev === Game.leverage);
       card.setAttribute('aria-pressed', lev === Game.leverage ? 'true' : 'false');
     });
-    $('#lock25').innerHTML = Game.save.unlocked25 ? ICON('unlock', 12) : ICON('lock', 12);
+
+    Game.save.season = E.ensureSeason(Game.save.season, today);
+    $('#lobbySeason').innerHTML = seasonPanelHtml(E.summarizeSeason(Game.save.season, today), { title: '주간 시즌' });
 
     renderPortfolioStrip($('#lobbyPortfolio'));
     const wp = weekProgress(today);
     const streak = computeStreak(today);
     $('#lobbyPortfolioCaption').innerHTML = '<span>이번 주 <b>' + wp.count + '/7</b> 수집</span><span>' + (wp.count === 7 ? '<b>주간 풀콜렉션 달성</b>' : '연속 ' + streak + '일') + '</span>';
-
-    if (Game.mode === 'daily') {
-      if (dailyDone) {
-        $('#startText').textContent = '오늘의 공식 1판 결과 보기';
-        $('#startBtn').classList.add('done');
-      } else {
-        $('#startText').textContent = '오늘의 공식 1판 시작';
-        $('#startBtn').classList.remove('done');
-      }
-    } else {
-      $('#startText').textContent = '연습 런 시작';
-      $('#startBtn').classList.remove('done');
-    }
     updateTopbar();
   }
 
@@ -2496,68 +3236,336 @@ button{font-family:inherit}
   function setScreen(name) {
     $$('.screen').forEach(function (el) { el.classList.toggle('active', el.id === 'screen-' + name); });
     Game.screen = name;
-    if (name === 'result') { const sc = $('#screen-result'); sc.scrollTop = 0; }
-    if (name === 'draft') { const sc = $('#screen-draft'); sc.scrollTop = 0; }
-    if (name === 'lobby') { const sc = $('#screen-lobby'); sc.scrollTop = 0; }
+    const sc = $('#screen-' + name);
+    if (sc && (name === 'result' || name === 'draft' || name === 'lobby' || name === 'close' || name === 'premkt')) sc.scrollTop = 0;
   }
   function clearCoTimers() {
     Game.coTimers.forEach(function (t) { clearTimeout(t); });
     Game.coTimers = [];
   }
 
-  /* ---------- run / round lifecycle ---------- */
+  /* ============================================================
+     OFFICIAL 1-RUN — 1단계 프리장 → 2단계 정규장(15초) → 3단계 장마감
+     ============================================================ */
+  function startPremarket() {
+    Sound.init();
+    const today = E.kstDateStr(0);
+    Game.session = E.getSession(today);
+    Game.conf = { direction: 'long', leverage: CFG.DEFAULT_LEVERAGE };
+    renderPremarket();
+    setScreen('premkt');
+    cancelAnimationFrame(Game.premRaf);
+    Game.prem = { endsAt: performance.now() + CFG.PRE_DECISION_MS };
+    premTick();
+  }
+  function premTick() {
+    const p = Game.prem;
+    if (!p || Game.screen !== 'premkt') return;
+    const remain = Math.max(0, p.endsAt - performance.now());
+    $('#premTimer').textContent = String(Math.ceil(remain / 1000));
+    $('#premTimerFill').style.width = (remain / CFG.PRE_DECISION_MS * 100).toFixed(1) + '%';
+    $('#premTimerFill').classList.toggle('warn', remain <= 7000 && remain > 3000);
+    $('#premTimerFill').classList.toggle('danger', remain <= 3000);
+    if (remain <= 0) { confirmPremarket(true); return; }
+    Game.premRaf = requestAnimationFrame(premTick);
+  }
+  function renderPremarket() {
+    const s = Game.session;
+    if (!s) return;
+    const dow = DOW_KO[E.dateToDow(s.date)];
+    $('#premCode').textContent = s.codeName;
+    $('#premMeta').textContent = s.date + ' (' + dow + ') KST · ' + s.marketBanner;
+    $('#premHeadline').textContent = s.headline;
+    $('#premNewsSub').textContent = '기사 하나와 게이지 두 개가 전부다. 20초 안에 방향과 확신도를 정하라.';
+    $('#hgOverheatVal').textContent = String(s.overheat);
+    $('#hgUtilVal').textContent = String(s.utilization);
+    $('#hgOverheatFill').style.width = s.overheat + '%';
+    $('#hgUtilFill').style.width = s.utilization + '%';
+    $('#hgOverheatRead').textContent = s.hintReadings.overheat.text;
+    $('#hgUtilRead').textContent = s.hintReadings.utilization.text;
+    $('#hgOverheat').className = 'hg-card lv-' + s.hintReadings.overheat.level;
+    $('#hgUtil').className = 'hg-card lv-' + s.hintReadings.utilization.level;
+    $$('.dir-btn').forEach(function (b) {
+      const on = b.dataset.dir === Game.conf.direction;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $$('#premLevGrid .lev-card').forEach(function (card) {
+      const on = Number(card.dataset.lev) === Game.conf.leverage;
+      card.classList.toggle('active', on);
+      card.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const dInfo = E.directionInfo(Game.conf.direction);
+    $('#premConfirmText').textContent = '프리장 확정 → 정규장 시작 (' + dInfo.short + ' ' + Game.conf.leverage + 'x)';
+    $('#premNote').textContent = '20초가 지나면 현재 선택(' + dInfo.short + ' ' + Game.conf.leverage + 'x)으로 자동 확정됩니다 · 정규장 15초 · 장마감 복기';
+  }
+  function selectDirection(dir) {
+    if (!Game.prem) return;
+    Game.conf.direction = dir === 'short' ? 'short' : 'long';
+    Sound.ui();
+    renderPremarket();
+  }
+  function selectConviction(lev) {
+    if (!Game.prem) return;
+    if (CFG.LEVERAGES.indexOf(lev) === -1) return;
+    Game.conf.leverage = lev;
+    Sound.ui();
+    renderPremarket();
+  }
+  function confirmPremarket(auto) {
+    if (!Game.prem || Game.screen !== 'premkt') return;
+    cancelAnimationFrame(Game.premRaf);
+    const conf = { direction: Game.conf.direction, leverage: Game.conf.leverage };
+    Game.prem = null;
+    if (auto) showToast('시간 종료 — 선택한 ' + (conf.direction === 'long' ? '롱' : '숏') + ' ' + conf.leverage + 'x로 자동 확정', 1900);
+    Sound.ui();
+    beginOfficial(conf);
+  }
+
+  function beginOfficial(conf) {
+    Sound.init();
+    const s = Game.session || E.getSession(E.kstDateStr(0));
+    clearCoTimers();
+    cancelAnimationFrame(Game.rafId);
+    FX.clear();
+    Game.run = null;
+    const a = {
+      mode: 'official', round: s, session: s, direction: conf.direction, leverage: conf.leverage,
+      tick: 0, phase: 'countdown', countdownDuration: 1300,
+      countdownEndsAt: performance.now() + 1300, step: -1,
+      startAt: 0, pausedAt: null, pausedTotal: 0,
+      bought: false, buyTick: -1, entryPrice: null, finished: false,
+      alarmsFired: [false, false], alarmFx: [null, null],
+      hasForesight: false, foresightShown: false, foresightActive: false,
+      nextBeatSoundAt: 0, result: null, scale: null, optMax: 10
+    };
+    Game.active = a;
+    setupGameUI(a);
+    setScreen('game');
+    Game.rafId = requestAnimationFrame(frame);
+  }
+
+  function saveOfficialResult(outcome) {
+    const info = { recorded: false, newlyCollected: false, seasonRes: null, summaryBefore: null, summaryAfter: null };
+    if (!outcome || !outcome.isDate) return info;
+    const already = Game.save.lastDailyDate === outcome.date && !!Game.save.lastDailyRun;
+    if (already) { info.seasonRes = { recorded: false, reason: 'already', summary: E.summarizeSeason(Game.save.season, outcome.date) }; info.summaryAfter = info.seasonRes.summary; return info; }
+    Game.save.lastDailyDate = outcome.date;
+    Game.save.lastDailyRun = { seed: outcome.seed, direction: outcome.direction, leverage: outcome.leverage, buyTick: outcome.bought ? outcome.buyTick : -1, sellTick: outcome.bought ? outcome.sellTick : -1 };
+    if (!collectedSet().has(outcome.date)) {
+      Game.save.collectedDates.push(outcome.date);
+      Game.save.collectedDates.sort();
+      if (Game.save.collectedDates.length > 400) Game.save.collectedDates = Game.save.collectedDates.slice(-400);
+      info.newlyCollected = true;
+    }
+    Game.save.dailyStreak = computeStreak(outcome.date);
+    Game.save.records = E.records.addRun(Game.save.records, { date: outcome.date, score: outcome.finalScorePct, grade: outcome.grade === 'X' ? 'C' : outcome.grade, leverage: outcome.leverage });
+    const se0 = E.ensureSeason(Game.save.season, outcome.date);
+    info.summaryBefore = E.summarizeSeason(se0, outcome.date);
+    const res = E.recordSeasonDay(se0, outcome.date, { scorePct: outcome.finalScorePct, grade: outcome.grade, direction: outcome.direction, leverage: outcome.leverage });
+    Game.save.season = res.season;
+    info.seasonRes = res;
+    info.summaryAfter = res.summary;
+    info.recorded = true;
+    persist();
+    return info;
+  }
+
+  function buildSessionShareText(o) {
+    const lines = ['[차트 vs 팹 — 15초 온도계]'];
+    lines.push(E.sessionShareLine(o));
+    lines.push((o.isWeekend ? '주말 스페셜 매치' : '오늘의 공식 1판 · ' + o.marketLabel) + ' · 타이밍 달성률 ' + o.achievementPct + '% · 놓친 ' + o.missedPct + '%p');
+    lines.push('가상 시뮬레이션 수치 · 투자 권유 아님');
+    lines.push(o.postUrl);
+    return lines.join('\n');
+  }
+
+  function showClose(outcome, opts) {
+    opts = opts || {};
+    if (!outcome || outcome.valid === false) return;
+    const fromSaved = !!opts.fromSaved;
+    let recInfo = opts.recInfo || null;
+    if (!recInfo) recInfo = fromSaved ? { recorded: false, newlyCollected: false, seasonRes: { recorded: false, reason: 'saved', summary: E.summarizeSeason(Game.save.season, outcome.date) }, summaryAfter: E.summarizeSeason(Game.save.season, outcome.date) } : saveOfficialResult(outcome);
+    Game.lastOutcome = outcome;
+    Game.lastShareText = buildSessionShareText(outcome);
+
+    const dow = DOW_KO[E.dateToDow(outcome.date)];
+    const card = $('#closeCard');
+    const cardGrade = outcome.grade === 'X' ? 'X' : outcome.grade;
+    card.className = 'result-card grade-' + cardGrade;
+    card.classList.remove('reveal');
+    void card.offsetWidth;
+    card.classList.add('reveal');
+
+    $('#clMode').textContent = outcome.isWeekend ? '주말 스페셜 매치' : outcome.marketLabel + ' · 공식 1판';
+    $('#clDate').textContent = outcome.date + ' (' + dow + ') KST · ' + outcome.codeName;
+    $('#clGrade').textContent = outcome.grade;
+    const gradeText = outcome.grade === 'X' ? '청산' : outcome.grade + '등급';
+    $('#clGradeLabel').textContent = gradeText + ' · 타이밍 달성률 ' + outcome.achievementPct + '% · ' + outcome.directionShort + ' ' + outcome.leverage + 'x';
+
+    // chips
+    const chips = [];
+    chips.push('<span class="rc-chip tag">' + ICON(outcome.direction === 'short' ? 'arrowDown' : 'arrowUp', 12) + ' ' + outcome.directionLabel + ' ' + outcome.leverage + 'x</span>');
+    if (outcome.liquidated) chips.push('<span class="rc-chip bad">' + ICON('x', 12) + '강제 청산 -100%</span>');
+    else if (!outcome.bought) chips.push('<span class="rc-chip">관망 0%</span>');
+    else if (outcome.directionHit) chips.push('<span class="rc-chip good">' + ICON('check', 12) + '방향 적중 +' + CFG.DIRECTION_BONUS_PCT + '%p</span>');
+    else chips.push('<span class="rc-chip bad">방향 빗나감</span>');
+    if (outcome.frontRunHit) chips.push('<span class="rc-chip legend">' + ICON('eye', 12) + '선반영 적중 +' + CFG.FRONTRUN_BONUS_PCT + '%p</span>');
+    if (outcome.reversalNotes && outcome.reversalNotes.length) chips.push('<span class="rc-chip bad">' + ICON('alert', 12) + '역반응 ' + outcome.reversalNotes.length + '회</span>');
+    if (recInfo.newlyCollected) chips.push('<span class="rc-chip good">' + ICON('check', 12) + '코드네임 수집</span>');
+    if (recInfo.seasonRes && recInfo.seasonRes.recorded) chips.push('<span class="rc-chip">' + ICON('trophy', 12) + '주간 시즌 +' + recInfo.seasonRes.appliedPct + '%p 반영</span>');
+    if (outcome.isWeekend) chips.push('<span class="rc-chip">주간 시즌 집계 제외</span>');
+    $('#clChips').innerHTML = chips.join('');
+
+    // breakdown
+    const canBonus = outcome.bought && !outcome.liquidated;
+    const lines = [];
+    lines.push({
+      label: '기본 수익 (' + outcome.directionShort + ' ' + outcome.leverage + 'x)',
+      value: fmtSigned(outcome.basePct, 1, '%'),
+      cls: outcome.basePct >= 0 ? 'pos' : 'neg',
+      sub: outcome.bought
+        ? (outcome.liquidated ? '강제 청산 -100%' : '진입 ' + fmtSigned(outcome.entryPct, 2, '%') + ' → 청산 ' + fmtSigned(outcome.exitPct, 2, '%'))
+        : '관망 (진입 안 함)'
+    });
+    lines.push({
+      label: '방향 적중 보너스',
+      value: '+' + outcome.directionBonusPct + '%p',
+      cls: outcome.directionBonusPct > 0 ? 'pos' : 'dim',
+      sub: '종가 ' + fmtSigned(outcome.closePct, 2, '%') + ' ' + (outcome.closePct >= 0 ? '상승' : '하락') + ' 마감 · ' + outcome.directionShort + ' 베팅 ' + (outcome.directionHit ? '적중' : (canBonus ? '빗나감' : (outcome.liquidated ? '청산되어 없음' : '미진입')))
+    });
+    lines.push({
+      label: '선반영 판정 보너스',
+      value: '+' + outcome.frontRunBonusPct + '%p',
+      cls: outcome.frontRunBonusPct > 0 ? 'gold' : 'dim',
+      sub: outcome.frontRunHit ? outcome.frontRunReason : (canBonus ? '선반영(역반응)·과열 숏 신호와 내 방향 불일치' : (outcome.liquidated ? '청산되어 없음' : '미진입'))
+    });
+    lines.push({
+      label: '타이밍 달성률',
+      value: outcome.achievementPct + '%',
+      cls: 'cyan',
+      sub: '이론 최고 ' + fmtSigned(outcome.maxReturnPct, 1, '%p') + ' 대비 · ' + (outcome.grade === 'X' ? '청산' : outcome.grade + '등급')
+    });
+    let bdHtml = '';
+    lines.forEach(function (ln) {
+      bdHtml += '<div class="co-line show ' + ln.cls + '"><div class="col-label"><span class="col-main">' + ln.label + '</span><span class="col-sub">' + ln.sub + '</span></div><div class="col-value">' + ln.value + '</div></div>';
+    });
+    bdHtml += '<div class="co-line co-final show"><div class="col-label"><span class="col-main">장마감 스코어</span><span class="col-sub">기본 수익 + 방향 적중 + 선반영</span></div><div class="col-value" id="clFinalVal">' + fmtSigned(outcome.finalScorePct, 1, '%p') + '</div></div>';
+    $('#clBreakdown').innerHTML = bdHtml;
+    $('#clRegret').textContent = outcome.regretLine;
+
+    // 기사 카드 3장 (장마감 해설)
+    const cardsEl = $('#clCards');
+    cardsEl.innerHTML = outcome.closeCards.map(function (c) {
+      const revTag = c.reversed ? '<span class="nc-rev">역반응' + (c.reversalReason ? ' · ' + c.reversalReason : '') + '</span>' : '';
+      return '<article class="news-card cc-' + c.tone + '" data-card="' + c.n + '">' +
+        '<div class="nc-tag"><i class="led ' + (c.tone === 'neutral' ? 'neutral' : c.tone) + '"></i>' + c.tag + '</div>' +
+        '<div class="nc-title">' + c.title + '</div>' +
+        '<div class="nc-meta">' + (c.sign ? '<span class="nc-sign ' + c.tone + '">' + c.sign + '</span>' : '') + (c.sub ? '<span>' + c.sub + '</span>' : '') + revTag + '</div>' +
+        '<div class="nc-react">' + c.reaction + '</div>' +
+        '</article>';
+    }).join('');
+    $('#clClosing').innerHTML = '<div class="cc-head">' + ICON('flag', 14) + '<span>' + outcome.closingHeadline + '</span></div><div class="cc-body">' + outcome.closingLine + '</div>';
+
+    // 주간 시즌
+    const seasonLabel = outcome.isWeekend ? '주간 시즌 (주말 스페셜 매치 — 이번 주 집계)' : '주간 시즌';
+    $('#clSeasonLabel').textContent = seasonLabel;
+    const sum = (recInfo.summaryAfter) || E.summarizeSeason(Game.save.season, E.kstDateStr(0));
+    $('#clSeason').innerHTML = seasonPanelHtml(sum, { title: sum.isFriday && !outcome.isWeekend ? '주간 성적표 · 금요일 결산' : '주간 시즌' });
+
+    // links
+    const postLink = $('#clPostLink');
+    postLink.href = outcome.postUrl || BRAND.profileUrl;
+    $('#clPostText').textContent = '오늘 코드네임의 실제 정체 · 썰전 확인하기';
+    $('#clFootMode').textContent = (outcome.isWeekend ? '주말 스페셜 매치' : '오늘의 공식 1판') + ' · ' + outcome.date + ' KST';
+    $('#clNote').textContent = fromSaved
+      ? (outcome.isWeekend ? '이미 완료한 주말 스페셜 매치 결과입니다. 주간 시즌 집계에는 넣지 않습니다. ' : '이미 완료한 오늘의 공식 1판 결과입니다. ') + '내일 00:00(KST)에 새 코드네임과 새 시드가 열립니다. 가상 시뮬레이션 수치 · 투자 권유 아님.'
+      : (outcome.isWeekend ? '주말 스페셜 매치 — 주간 시즌 집계에는 넣지 않습니다. 코드네임 도감 수집과 공유는 그대로 반영됩니다. ' : '오늘의 공식 기록이 주간 시즌에 저장되었습니다. ') + '내일 00:00(KST)에 새 코드네임과 새 시드가 열립니다. 가상 시뮬레이션 수치 · 투자 권유 아님.';
+
+    const scoreEl = $('#clScore');
+    scoreEl.className = 'rc-score';
+    if (REDUCED_MOTION) {
+      scoreEl.textContent = fmtSigned(outcome.finalScorePct, 1, '%p');
+      scoreEl.classList.add(outcome.finalScorePct >= 0 ? 'pos' : 'neg');
+    } else {
+      scoreEl.textContent = fmtSigned(0, 1, '%p');
+      animateCloseNumber(scoreEl, outcome.finalScorePct, '%p', 820);
+    }
+    updateTopbar();
+    setScreen('close');
+
+    if (!fromSaved) {
+      Sound.runFanfare(outcome.grade, outcome.liquidated);
+      if (!outcome.liquidated && (outcome.grade === 'S' || outcome.grade === 'A')) {
+        setTimeout(function () { if (Game.screen === 'close') { FX.confetti(); const c = centerOf(scoreEl); FX.burst(c.x, c.y, { count: 40, colors: ['#1E8E5A', '#F1F3F5', '#8A93A3'], speed: 10, life: 1000, size: 7, up: true }); } }, 260);
+      }
+      vibrate(outcome.liquidated ? [70, 40, 90] : (outcome.grade === 'S' ? [25, 40, 25, 40, 60] : [20, 30, 20]));
+    }
+  }
+  function animateCloseNumber(el, target, suffix, dur) {
+    const t0 = performance.now();
+    let lastTick = 0;
+    function step(now) {
+      if (Game.screen !== 'close') return;
+      const t = Math.min(1, (now - t0) / dur);
+      const ee = 1 - Math.pow(1 - t, 3);
+      el.textContent = fmtSigned(target * ee, 1, suffix);
+      el.classList.toggle('pos', target > 0 && t > 0.02);
+      el.classList.toggle('neg', target < 0);
+      if (now - lastTick > 55) { lastTick = now; Sound.countTick(0.4 + 0.6 * t); }
+      if (t < 1) requestAnimationFrame(step);
+      else {
+        el.textContent = fmtSigned(target, 1, suffix);
+        el.classList.toggle('pos', target > 0);
+        el.classList.toggle('neg', target < 0);
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function viewSavedDaily() {
+    const saved = Game.save.lastDailyRun;
+    if (!saved) return;
+    const res = E.replaySession(saved.seed, saved.direction, saved.leverage, saved.buyTick, saved.sellTick);
+    if (res.valid) showClose(res, { fromSaved: true });
+    else {
+      Game.save.lastDailyDate = null; Game.save.lastDailyRun = null; persist();
+      startPremarket();
+    }
+  }
+
+  function onStartClick() {
+    Sound.init(); Sound.ui();
+    const today = E.kstDateStr(0);
+    if (Game.save.lastDailyDate === today && Game.save.lastDailyRun) { viewSavedDaily(); return; }
+    startPremarket();
+  }
+
+  /* ============================================================
+     PRACTICE — 3라운드 유물 로그라이크 (무제한 연습)
+     ============================================================ */
   function makePracticeSeed() {
     return 'P-' + Date.now().toString(36) + '-' + Math.floor(Math.random() * 0xFFFFFF).toString(36);
   }
-
   function startRun(mode, leverage, opts) {
     opts = opts || {};
     Sound.init();
     const lev = Number(leverage);
     if (CFG.LEVERAGES.indexOf(lev) === -1) return;
-    if (mode === 'daily' && !opts.forced) {
-      const today = E.kstDateStr(0);
-      if (Game.save.lastDailyDate === today && Game.save.lastDailyRun) { viewSavedDaily(); return; }
-    }
-    let runSeed;
-    if (mode === 'daily') runSeed = E.kstDateStr(0);
-    else runSeed = opts.forcedSeed || makePracticeSeed();
+    let runSeed = opts.forcedSeed || makePracticeSeed();
     const cfg = E.getRun(runSeed);
     clearCoTimers();
     cancelAnimationFrame(Game.rafId);
     FX.clear();
     Game.active = null;
     Game.run = {
-      runSeed: runSeed, mode: mode, leverageStart: lev, roundIndex: 0,
-      stages: cfg.stages, theme: cfg.theme, postUrl: cfg.postUrl, isDaily: mode === 'daily',
+      runSeed: runSeed, mode: 'practice', leverageStart: lev, roundIndex: 0,
+      stages: cfg.stages, theme: cfg.theme, postUrl: cfg.postUrl, isDaily: false,
       perks: [], outcomes: [], actions: [null, null, null],
       shieldCharges: 0, leverageNow: lev,
       unlockedNow: false, picking: false, finalResult: null
     };
     beginRound();
-  }
-
-  function viewSavedDaily() {
-    const saved = Game.save.lastDailyRun;
-    if (!saved) return;
-    const res = E.replayRun(saved.seed, saved.leverage, saved.perks, saved.actions || []);
-    if (res.valid) {
-      showRunSummary(res, { fromSaved: true, unlockedNow: false });
-    } else {
-      Game.save.lastDailyDate = null; Game.save.lastDailyRun = null; persist();
-      startRun('daily', Game.leverage, { forced: true });
-    }
-  }
-
-  function onStartClick() {
-    Sound.init(); Sound.ui();
-    if (Game.mode === 'daily') {
-      const today = E.kstDateStr(0);
-      if (Game.save.lastDailyDate === today && Game.save.lastDailyRun) { viewSavedDaily(); return; }
-      startRun('daily', Game.leverage);
-    } else {
-      startRun('practice', Game.leverage);
-    }
   }
 
   function beginRound() {
@@ -2566,16 +3574,15 @@ button{font-family:inherit}
     clearCoTimers();
     cancelAnimationFrame(Game.rafId);
     const a = {
-      mode: run.mode, runSeed: run.runSeed, roundIndex: run.roundIndex,
+      mode: 'practice', runSeed: run.runSeed, roundIndex: run.roundIndex,
       round: stage, stage: stage, leverage: run.leverageNow,
       tick: 0, phase: 'countdown', countdownDuration: 1500,
-      countdownEndsAt: performance.now() + 1500, step: -1, startStep: 0,
-      startAt: 0, pausedAt: null, pausedTotal: 0, pausedTotalMs: 0,
+      countdownEndsAt: performance.now() + 1500, step: -1,
+      startAt: 0, pausedAt: null, pausedTotal: 0,
       bought: false, buyTick: -1, entryPrice: null, finished: false,
       alarmsFired: [false, false], alarmFx: [null, null],
       hasForesight: run.perks.indexOf('foresight') !== -1, foresightShown: false, foresightActive: false,
-      nextBeatSoundAt: 0, result: null, scale: null, optMax: 10,
-      activePerks: run.perks.slice()
+      nextBeatSoundAt: 0, result: null, scale: null, optMax: 10
     };
     Game.active = a;
     setupGameUI(a);
@@ -2584,38 +3591,67 @@ button{font-family:inherit}
   }
 
   function setupGameUI(a) {
-    const run = Game.run;
-    const st = CFG.STAGES[a.roundIndex];
+    const official = a.mode === 'official';
     const gs = $('#screen-game');
-    gs.classList.toggle('boss', !!st.boss);
-    $('#gKicker').innerHTML = 'ROUND ' + (a.roundIndex + 1) + '/3 · ' + st.name + (st.boss ? ' ' + ICON('crown', 12) + ' BOSS' : '');
-    $('#gTheme').textContent = run.theme.name;
+    gs.classList.toggle('official', official);
+    gs.classList.toggle('boss', !official && !!CFG.STAGES[Game.run.roundIndex].boss);
+    const dirShort = official ? E.directionInfo(a.direction).short : '';
 
-    // run strip chips
+    if (official) {
+      $('#gKicker').innerHTML = '2단계 · 정규장 · ' + dirShort + ' ' + a.leverage + 'x';
+      $('#gTheme').textContent = a.session.codeName;
+    } else {
+      const run = Game.run;
+      const st = CFG.STAGES[a.roundIndex];
+      $('#gKicker').innerHTML = 'ROUND ' + (a.roundIndex + 1) + '/3 · ' + st.name + (st.boss ? ' ' + ICON('crown', 12) + ' BOSS' : '');
+      $('#gTheme').textContent = run.theme.name;
+    }
+
     const parts = [];
-    const prior = run.outcomes.reduce(function (s, o) { return s + o.finalScorePct; }, 0);
-    parts.push('<span class="rs-chip score">' + ICON('trophy', 11) + ' 누적 ' + fmtSigned(E.round1(prior), 1, '%p') + '</span>');
-    run.perks.forEach(function (id) {
-      const p = perkById(id);
-      if (p) parts.push('<span class="rs-chip perk">' + ICON(p.icon, 11) + ' ' + p.name + '</span>');
-    });
-    if (run.shieldCharges > 0) parts.push('<span class="rs-chip shield">' + ICON('shield', 11) + ' 방어 ' + run.shieldCharges + '회</span>');
-    if (st.boss) parts.push('<span class="rs-chip boss">' + ICON('crown', 11) + ' 보스 차트</span>');
+    if (official) {
+      const dInfo = E.directionInfo(a.direction);
+      parts.push('<span class="rs-chip ' + (a.direction === 'short' ? 'bad' : 'good') + '">' + ICON(a.direction === 'short' ? 'arrowDown' : 'arrowUp', 11) + ' ' + dInfo.label + ' ' + a.leverage + 'x</span>');
+      parts.push('<span class="rs-chip">' + ICON('pulse', 11) + ' 과열도 ' + a.session.overheat + '</span>');
+      parts.push('<span class="rs-chip">' + ICON('cpu', 11) + ' 가동률 ' + a.session.utilization + '</span>');
+      parts.push('<span class="rs-chip score">' + ICON('target', 11) + ' 15초 단판</span>');
+    } else {
+      const run = Game.run;
+      const st = CFG.STAGES[a.roundIndex];
+      const prior = run.outcomes.reduce(function (s, o) { return s + o.finalScorePct; }, 0);
+      parts.push('<span class="rs-chip score">' + ICON('trophy', 11) + ' 누적 ' + fmtSigned(E.round1(prior), 1, '%p') + '</span>');
+      run.perks.forEach(function (id) {
+        const p = perkById(id);
+        if (p) parts.push('<span class="rs-chip perk">' + ICON(p.icon, 11) + ' ' + p.name + '</span>');
+      });
+      if (run.shieldCharges > 0) parts.push('<span class="rs-chip shield">' + ICON('shield', 11) + ' 방어 ' + run.shieldCharges + '회</span>');
+      if (st.boss) parts.push('<span class="rs-chip boss">' + ICON('crown', 11) + ' 보스 차트</span>');
+    }
     $('#runStrip').innerHTML = parts.join('');
 
-    // desktop loadout panel
     let build = '';
-    if (run.perks.length === 0) build += '<div class="dp-note">아직 유물 없음 · 이번 라운드 클리어 후 3택 1</div>';
-    run.perks.forEach(function (id) {
-      const p = perkById(id);
-      if (p) build += '<div class="dp-perk rarity-' + p.rarity + '">' + ICON(p.icon, 14) + ' ' + p.name + ' <span style="color:var(--muted);font-weight:800">— ' + p.effectShort + '</span></div>';
-    });
-    build += '<div class="dp-note">레버리지 ' + a.leverage + 'x · 청산 -' + (100 / a.leverage).toFixed(1) + '% 기초자산</div>';
-    build += '<div class="dp-note">알람 콤보 최대 ×1.30 (2/2 적중) · 라운드 ' + (a.roundIndex + 1) + '/3</div>';
+    if (official) {
+      const liqTxt = (official && a.direction === 'short' ? '+' : '-') + (100 / a.leverage).toFixed(1) + '%';
+      build += '<div class="dp-note">방향 ' + E.directionInfo(a.direction).label + ' · 확신도 ' + a.leverage + 'x</div>';
+      build += '<div class="dp-note">청산 기준: 기초자산 ' + liqTxt + ' 변동 시 -100%</div>';
+      build += '<div class="dp-note">' + (a.direction === 'short' ? '가격이 내려가면 수익(+) · 올라가면 청산' : '가격이 올라가면 수익(+) · 내려가면 청산') + '</div>';
+      build += '<div class="dp-note">장중 속보 2회 · 15초 뒤 자동 청산</div>';
+    } else {
+      const run = Game.run;
+      if (run.perks.length === 0) build += '<div class="dp-note">아직 유물 없음 · 이번 라운드 클리어 후 3택 1</div>';
+      run.perks.forEach(function (id) {
+        const p = perkById(id);
+        if (p) build += '<div class="dp-perk rarity-' + p.rarity + '">' + ICON(p.icon, 14) + ' ' + p.name + ' <span style="color:var(--muted);font-weight:800">— ' + p.effectShort + '</span></div>';
+      });
+      build += '<div class="dp-note">레버리지 ' + a.leverage + 'x · 청산 -' + (100 / a.leverage).toFixed(1) + '% 기초자산</div>';
+      build += '<div class="dp-note">알람 콤보 최대 ×1.30 (2/2 적중) · 라운드 ' + (a.roundIndex + 1) + '/3</div>';
+    }
     $('#deskBuild').innerHTML = build;
 
-    $('#quoteLev').textContent = a.leverage + 'x · 청산 -' + (100 / a.leverage).toFixed(1) + '%';
-    a.optMax = Math.max(10, E.getOptimal(a.round, a.leverage).maxReturnPct);
+    const liqPct = (100 / a.leverage).toFixed(1);
+    $('#quoteLev').textContent = a.leverage + 'x · 청산 ' + ((official && a.direction === 'short') ? '+' : '-') + liqPct + '%';
+    a.optMax = official
+      ? Math.max(10, E.getSessionOptimal(a.round, a.direction, a.leverage).maxReturnPct)
+      : Math.max(10, E.getOptimal(a.round, a.leverage).maxReturnPct);
     $('#thermoMax').textContent = '이론 최고 +' + Math.round(a.optMax) + '%';
 
     const badge = $('#pnlBadge');
@@ -2623,7 +3659,7 @@ button{font-family:inherit}
     badge.style.transform = '';
     $('#pnlTop').textContent = '관망 중';
     $('#pnlValue').textContent = '0.0%';
-    $('#pnlSub').textContent = '버튼을 누르면 매수 체결';
+    $('#pnlSub').textContent = official ? '버튼을 누르면 ' + dirShort + ' 포지션 진입' : '버튼을 누르면 매수 체결';
     const q = $('#quotePct');
     q.textContent = '+0.00%'; q.className = 'quote-val';
 
@@ -2636,7 +3672,9 @@ button{font-family:inherit}
 
     const cd = $('#countdown');
     cd.classList.remove('hidden');
-    cd.innerHTML = '<div class="countdown-sub">ROUND ' + (a.roundIndex + 1) + ' · ' + st.name + (st.boss ? ' ' + ICON('crown', 12) + ' BOSS' : '') + '</div><div class="countdown-num" id="cdNum">3</div>';
+    cd.innerHTML = official
+      ? '<div class="countdown-sub">2단계 · 정규장 · ' + dirShort + ' ' + a.leverage + 'x</div><div class="countdown-num" id="cdNum">3</div>'
+      : '<div class="countdown-sub">ROUND ' + (a.roundIndex + 1) + ' · ' + CFG.STAGES[a.roundIndex].name + (CFG.STAGES[a.roundIndex].boss ? ' ' + ICON('crown', 12) + ' BOSS' : '') + '</div><div class="countdown-num" id="cdNum">3</div>';
 
     setActionButton('buy');
     setActionDisabled(true);
@@ -2645,16 +3683,17 @@ button{font-family:inherit}
     hintEl.className = 'action-hint';
 
     a.scale = null;
-    a._tick = 0;
     updateGameHUD(a, 0);
   }
 
   function setActionButton(mode) {
+    const a = Game.active;
+    const official = a && a.mode === 'official';
     const btn = $('#actionBtn');
     btn.classList.toggle('hold', mode === 'hold');
     btn.classList.toggle('buy', mode !== 'hold');
-    $('#actionIcon').innerHTML = ICON(mode === 'hold' ? 'cash' : 'trendUp', 26);
-    $('#actionText').textContent = mode === 'hold' ? '익절 확정' : '매수 진입';
+    $('#actionIcon').innerHTML = ICON(mode === 'hold' ? 'cash' : (official && a.direction === 'short' ? 'arrowDown' : 'trendUp'), 26);
+    $('#actionText').textContent = mode === 'hold' ? '익절 확정' : (official ? '포지션 진입' : '매수 진입');
   }
   function setActionDisabled(d) {
     const btn = $('#actionBtn');
@@ -2674,12 +3713,31 @@ button{font-family:inherit}
     if (targetTick > a.tick) advanceTicks(a, targetTick);
   }
 
+  function isShortOfficial(a) { return a.mode === 'official' && a.direction === 'short'; }
+  function pnlAt(a, price) {
+    if (!a.bought || a.entryPrice === null) return 0;
+    if (isShortOfficial(a)) return a.leverage * (a.entryPrice - price) / a.entryPrice * 100;
+    return a.leverage * (price / a.entryPrice - 1) * 100;
+  }
+  function liquidatedAt(a, price) {
+    if (!a.bought || a.entryPrice === null) return false;
+    const adverse = isShortOfficial(a) ? (price - a.entryPrice) : (a.entryPrice - price);
+    return a.leverage * adverse >= a.entryPrice;
+  }
+  function liqMoveTxt(a) {
+    return (isShortOfficial(a) ? '+' : '-') + (100 / a.leverage).toFixed(1) + '%';
+  }
+
   function advanceTicks(a, targetTick) {
     const L = a.round.prices;
     for (let k = a.tick + 1; k <= targetTick; k++) {
       a.tick = k;
       if (a.bought && k > a.buyTick) {
-        if (a.leverage * (L[k] - a.entryPrice) <= -a.entryPrice) { finishRound(a, { reason: 'liquidated' }); return; }
+        if (liquidatedAt(a, L[k])) {
+          if (a.mode === 'official') finishOfficial(a, { reason: 'liquidated' });
+          else finishRound(a, { reason: 'liquidated' });
+          return;
+        }
       }
       if (a.hasForesight && !a.foresightShown && k === a.round.alarms[0].tick - 30) {
         a.foresightShown = true;
@@ -2691,7 +3749,11 @@ button{font-family:inherit}
           fireAlarmUI(a, ai);
         }
       }
-      if (k >= CFG.TICKS) { finishRound(a, { reason: 'timeout' }); return; }
+      if (k >= CFG.TICKS) {
+        if (a.mode === 'official') finishOfficial(a, { reason: 'timeout' });
+        else finishRound(a, { reason: 'timeout' });
+        return;
+      }
     }
   }
 
@@ -2723,7 +3785,8 @@ button{font-family:inherit}
     if (old && old.parentNode) old.parentNode.removeChild(old);
     const banner = document.createElement('div');
     banner.className = 'alarm-banner ' + (al.good ? 'good' : 'bad');
-    banner.innerHTML = '<div class="ab-pill"><i class="led ' + (al.good ? 'good' : 'bad') + '"></i><span class="ab-txt">' + al.text + '</span></div><div class="ab-sub">' + al.sign + ' · ' + al.sub + ' · ' + (ai === 0 ? '1차 방향 예고' : '2차 결판') + '</div>';
+    const kindTxt = a.mode === 'official' ? (ai === 0 ? '1차 장중 속보' : '2차 장중 속보') : (ai === 0 ? '1차 방향 예고' : '2차 결판');
+    banner.innerHTML = '<div class="ab-pill"><i class="led ' + (al.good ? 'good' : 'bad') + '"></i><span class="ab-txt">' + al.text + '</span></div><div class="ab-sub">' + al.sign + ' · ' + al.sub + ' · ' + kindTxt + '</div>';
     layer.appendChild(banner);
 
     const fl = $('#flashLayer');
@@ -2738,10 +3801,11 @@ button{font-family:inherit}
 
     const hintEl = $('#actionHint');
     if (a.bought) {
-      hintEl.textContent = al.good ? '호재 — 더 들고 갈까? 버튼 = 익절 확정' : '악재 — 즉시 익절 판단! 버튼 = 익절 확정';
+      hintEl.textContent = al.good ? '호재 — 더 들고 갈까? 버튼 = 익절 확정' : '악재 — 지금이 청산 판단! 버튼 = 익절 확정';
       hintEl.className = 'action-hint ' + (al.good ? 'good' : 'bad');
     } else {
-      hintEl.textContent = al.good ? '호재 — 매수 기회다. 버튼 = 매수 진입' : '악재 — 오늘은 관망이 답. 버튼 = 매수 진입';
+      if (a.mode === 'official') hintEl.textContent = al.good ? '호재 — 지금이 진입 타이밍? 버튼 = 포지션 진입' : '악재 — 관망도 답. 버튼 = 포지션 진입';
+      else hintEl.textContent = al.good ? '호재 — 매수 기회다. 버튼 = 매수 진입' : '악재 — 오늘은 관망이 답. 버튼 = 매수 진입';
       hintEl.className = 'action-hint ' + (al.good ? 'good' : 'bad');
     }
     Sound.alarm(al.good);
@@ -2757,7 +3821,7 @@ button{font-family:inherit}
 
   function onPrimaryAction() {
     const a = Game.active;
-    if (!a || a.phase !== 'running' || a.finished || !Game.run) return;
+    if (!a || a.phase !== 'running' || a.finished) return;
     Sound.init();
     syncToNow(a);
     if (Game.active !== a || a.phase !== 'running' || a.finished) return;
@@ -2770,15 +3834,51 @@ button{font-family:inherit}
       vibrate(15);
       setActionButton('hold');
       const hintEl = $('#actionHint');
-      hintEl.textContent = '버튼 = 익절 확정 · 기초자산 -' + (100 / a.leverage).toFixed(1) + '%면 온도계 폭발';
+      hintEl.textContent = a.mode === 'official'
+        ? '버튼 = 익절 확정 · 기초자산 ' + liqMoveTxt(a) + ' 변동 시 청산 -100%'
+        : '버튼 = 익절 확정 · 기초자산 -' + (100 / a.leverage).toFixed(1) + '%면 온도계 폭발';
       hintEl.className = 'action-hint hold';
       const c = centerOf($('#actionBtn'));
       FX.burst(c.x, c.y, { count: 14, colors: ['#1E8E5A', '#F1F3F5'], speed: 6, life: 550, size: 5 });
       updateGameHUD(a, elapsedNow(a));
       a.nextBeatSoundAt = 0;
     } else {
-      finishRound(a, { reason: 'sold' });
+      if (a.mode === 'official') finishOfficial(a, { reason: 'sold' });
+      else finishRound(a, { reason: 'sold' });
     }
+  }
+
+  function finishOfficial(a, opts) {
+    if (a.finished) return;
+    a.finished = true;
+    a.phase = 'over';
+    const buyTick = a.bought ? a.buyTick : -1;
+    let sellTick = -1;
+    if (a.bought) sellTick = opts.reason === 'timeout' ? CFG.TICKS : a.tick;
+    const outcome = E.computeSessionOutcome(a.round, a.direction, a.leverage, buyTick, sellTick);
+    a.result = outcome;
+    const elapsed = Math.min(CFG.DURATION_MS, elapsedNow(a));
+    updateGameHUD(a, elapsed);
+
+    const exploded = outcome.liquidated;
+    if (opts.reason === 'sold') {
+      Sound.sell(outcome.basePct >= 0);
+      vibrate(outcome.basePct >= 0 ? [15, 30, 25] : [35]);
+      showFloatText((outcome.basePct >= 0 ? '익절 ' : '손절 ') + fmtSigned(outcome.basePct, 1, '%'), outcome.basePct >= 0 ? 'good' : 'bad');
+    } else if (opts.reason === 'timeout') {
+      if (outcome.bought) Sound.sell(outcome.basePct >= 0);
+      else Sound.timeout();
+      showFloatText(outcome.bought ? '시간 종료 — 자동 청산 ' + fmtSigned(outcome.basePct, 1, '%') : '시간 종료 — 관망 0%', 'neutral');
+    } else if (exploded) {
+      triggerExplosion(a);
+    }
+    const recInfo = saveOfficialResult(outcome);
+    const delay = exploded ? (REDUCED_MOTION ? 250 : 1350) : (opts.reason === 'sold' ? 420 : 520);
+    setTimeout(function () {
+      if (Game.active !== a) return;
+      Game.active = null;
+      showClose(outcome, { fromSaved: false, recInfo: recInfo });
+    }, delay);
   }
 
   function finishRound(a, opts) {
@@ -2797,14 +3897,6 @@ button{font-family:inherit}
     a.result = outcome;
     const elapsed = Math.min(CFG.DURATION_MS, elapsedNow(a));
     updateGameHUD(a, elapsed);
-
-    let unlockedNow = false;
-    if (run.roundIndex === 0 && outcome.survived && !Game.save.unlocked25) {
-      Game.save.unlocked25 = true;
-      unlockedNow = true;
-      run.unlockedNow = true;
-      persist();
-    }
 
     const exploded = outcome.liquidated && !outcome.shielded;
 
@@ -2827,7 +3919,6 @@ button{font-family:inherit}
     }
 
     if (exploded) {
-      // run ends here → authoritative replay → summary after explosion beat
       const summary = E.replayRun(run.runSeed, run.leverageStart, run.perks, run.actions);
       run.finalResult = summary;
       const delay = REDUCED_MOTION ? 250 : 1350;
@@ -2860,7 +3951,7 @@ button{font-family:inherit}
     ex.classList.remove('show');
     void ex.offsetWidth;
     ex.classList.add('show');
-    $('#exSub').textContent = '-100% · 강제 청산';
+    $('#exSub').textContent = '-100% · ' + (a.mode === 'official' && a.direction === 'short' ? '숏 강제 청산' : '강제 청산');
     const c = centerOf($('#chartWrap'));
     FX.burst(c.x, c.y, { count: 60, colors: ['#C93B42', '#F1F3F5', '#8A93A3'], speed: 14, life: 1100, size: 8 });
     FX.burst(c.x, c.y, { count: 26, colors: ['#5A1B1F', '#C93B42'], speed: 6, life: 900, size: 12, gravity: 0.35 });
@@ -2886,14 +3977,14 @@ button{font-family:inherit}
     const badge = $('#pnlBadge');
     const holding = a.bought && !a.result;
     let pnl = 0;
-    if (holding) pnl = a.leverage * (priceNow / a.entryPrice - 1) * 100;
+    if (holding) pnl = pnlAt(a, priceNow);
     else if (a.result) pnl = a.result.basePct;
     const danger = holding && pnl <= -60;
     badge.classList.toggle('pos', !!(holding || a.result) && pnl > 0);
     badge.classList.toggle('neg', !!(holding || a.result) && pnl < 0);
     badge.classList.toggle('danger', danger);
     if (holding) {
-      $('#pnlTop').textContent = '보유 중 · ' + a.leverage + 'x';
+      $('#pnlTop').textContent = '보유 중 · ' + (a.mode === 'official' ? E.directionInfo(a.direction).short + ' ' : '') + a.leverage + 'x';
       $('#pnlValue').textContent = fmtSigned(pnl, 1, '%');
       const ePct = (a.entryPrice / L[0] - 1) * 100;
       $('#pnlSub').textContent = '진입 ' + fmtSigned(ePct, 2, '%') + ' → 현재 ' + fmtSigned(pctNow, 2, '%');
@@ -2905,10 +3996,10 @@ button{font-family:inherit}
     } else {
       $('#pnlTop').textContent = '관망 중';
       $('#pnlValue').textContent = '0.0%';
-      $('#pnlSub').textContent = '버튼을 누르면 매수 체결';
+      $('#pnlSub').textContent = a.mode === 'official' ? '버튼을 누르면 ' + E.directionInfo(a.direction).short + ' 포지션 진입' : '버튼을 누르면 매수 체결';
     }
 
-    const maxP = a.optMax || Math.max(10, E.getOptimal(a.round, a.leverage).maxReturnPct);
+    const maxP = a.optMax || 10;
     const v = Math.max(-100, Math.min(maxP, (holding || a.result) ? pnl : 0));
     const posFrac = function (x) { return Math.max(0, Math.min(1, (x + 100) / (100 + maxP))); };
     const zeroP = posFrac(0), curP = posFrac(v);
@@ -2933,7 +4024,7 @@ button{font-family:inherit}
     const badge = $('#pnlBadge');
     if (!a.bought || a.result) { badge.style.transform = ''; return; }
     const L = a.round.prices;
-    const pnl = a.leverage * (L[a.tick] / a.entryPrice - 1) * 100;
+    const pnl = pnlAt(a, L[a.tick]);
     const danger = pnl <= -60;
     const maxP = Math.max(1, a.optMax);
     const intensity = Math.max(0, Math.min(1, Math.abs(pnl) / Math.max(40, maxP * 0.6)));
@@ -3012,7 +4103,6 @@ button{font-family:inherit}
     const xOf = function (t) { return padL + (t / n) * plotW; };
     const yOf = function (v) { return padT + (1 - (v - sLo) / (sHi - sLo)) * plotH; };
 
-    // horizontal grid + right axis labels
     ctx.lineWidth = 1;
     for (let g = 0; g <= 4; g++) {
       const yv = sLo + (sHi - sLo) * (g / 4);
@@ -3024,14 +4114,12 @@ button{font-family:inherit}
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       ctx.fillText(fmtSigned(yv, 1, '%'), padL + plotW + 8, y);
     }
-    // vertical time grid
     [0, 100, 200, 300].forEach(function (tv) {
       const x = xOf(tv);
       ctx.strokeStyle = 'rgba(255,255,255,0.045)';
       ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH); ctx.stroke();
     });
 
-    // foresight column before alarm 1 fires — flat band + crisp 3px marker (no gradient)
     if (a.hasForesight && !a.alarmsFired[0] && a.tick >= a.round.alarms[0].tick - 30) {
       const al0 = a.round.alarms[0];
       const x = xOf(al0.tick);
@@ -3043,7 +4131,6 @@ button{font-family:inherit}
       ctx.fillRect(x - 1.5, padT, 3, plotH);
     }
 
-    // alarm vertical markers + bottom labels
     for (let i = 0; i < 2; i++) {
       const al = a.round.alarms[i];
       const x = xOf(al.tick);
@@ -3074,7 +4161,6 @@ button{font-family:inherit}
       }
     }
 
-    // zero line
     if (sLo < 0 && sHi > 0) {
       const y0 = yOf(0);
       ctx.strokeStyle = 'rgba(255,255,255,0.16)';
@@ -3082,11 +4168,11 @@ button{font-family:inherit}
       ctx.beginPath(); ctx.moveTo(padL, y0); ctx.lineTo(padL + plotW, y0); ctx.stroke();
     }
 
-    // line color
     let lineColor = '#1E8E5A';
     if (a.result && a.result.liquidated) lineColor = '#C93B42';
     else if (a.bought) {
-      const pv = a.result ? a.result.basePct : (a.leverage * ((k >= n ? L[n] : L[k]) / a.entryPrice - 1) * 100);
+      const px = (k >= n ? L[n] : L[k]);
+      const pv = a.result ? a.result.basePct : pnlAt(a, px);
       lineColor = pv >= 0 ? '#1E8E5A' : '#C93B42';
     } else {
       lineColor = tipPct >= 0 ? '#1E8E5A' : '#C93B42';
@@ -3100,7 +4186,6 @@ button{font-family:inherit}
       if (k < n) ctx.lineTo(tipX, tipY);
     };
 
-    // flat area fill — single solid low-alpha tone, no gradient
     buildPath();
     ctx.lineTo(tipX, padT + plotH);
     ctx.lineTo(xOf(0), padT + plotH);
@@ -3108,7 +4193,6 @@ button{font-family:inherit}
     ctx.fillStyle = hexA(lineColor, 0.09);
     ctx.fill();
 
-    // entry dashed line + tag
     if (entryPct !== null) {
       const ye = yOf(entryPct);
       ctx.save();
@@ -3129,7 +4213,6 @@ button{font-family:inherit}
       ctx.fillText(tag, tx + tw / 2, ty + 9.5);
     }
 
-    // crisp terminal price line — flat low-alpha band under a 2.5px solid stroke (no blur)
     ctx.save();
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     buildPath();
@@ -3141,7 +4224,6 @@ button{font-family:inherit}
     ctx.stroke();
     ctx.restore();
 
-    // live tip dot — crisp ring + solid core
     if (ft > 0 || a.phase !== 'countdown') {
       const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 160);
       ctx.save();
@@ -3156,7 +4238,6 @@ button{font-family:inherit}
       ctx.restore();
     }
 
-    // liquidation cross marker
     if (a.result && a.result.liquidated) {
       const lx = xOf(a.result.liquidationTick);
       const ly = yOf(pct[a.result.liquidationTick]);
@@ -3188,7 +4269,7 @@ button{font-family:inherit}
         Sound.go();
         setActionDisabled(false);
         const hintEl = $('#actionHint');
-        hintEl.textContent = '지금 눌러 매수 진입 — 버튼 또는 Space';
+        hintEl.textContent = a.mode === 'official' ? '지금 눌러 포지션 진입 — 버튼 또는 Space' : '지금 눌러 매수 진입 — 버튼 또는 Space';
         hintEl.className = 'action-hint';
         setTimeout(function () { if (Game.active === a) $('#countdown').classList.add('hidden'); }, 420);
       } else {
@@ -3219,9 +4300,9 @@ button{font-family:inherit}
     drawChart(a, a.tick);
   }
 
-  /* ---------- cashout ---------- */
-  function coinHtml(extra) { return ICON('cash', 15) + (extra ? ' ' + extra : ''); }
-
+  /* ============================================================
+     PRACTICE — cashout / draft / run summary
+     ============================================================ */
   function showCashout(outcome, roundIndex) {
     clearCoTimers();
     const run = Game.run;
@@ -3242,10 +4323,7 @@ button{font-family:inherit}
     } else sb.hidden = true;
 
     const cu = $('#coUnlock');
-    if (run && run.unlockedNow && roundIndex === 0) {
-      cu.hidden = false;
-      cu.innerHTML = ICON('unlock', 14) + '<span>NEW · 야수 25x 해금</span>';
-    } else cu.hidden = true;
+    cu.hidden = true;
 
     const lines = [];
     lines.push({
@@ -3401,7 +4479,6 @@ button{font-family:inherit}
     else finalizeRun();
   }
 
-  /* R1 종료 직후 — 여기서 정산을 끝내는 단판 완료 */
   function settleRunEarly() {
     const run = Game.run;
     if (!run) return;
@@ -3417,7 +4494,7 @@ button{font-family:inherit}
       return;
     }
     run.finalResult = summary;
-    showRunSummary(summary, { fromSaved: false, unlockedNow: !!run.unlockedNow });
+    showRunSummary(summary, { fromSaved: false, unlockedNow: false });
   }
   function tryEndRunHere() {
     if (Game.screen === 'cashout' && $('#coEndBtn').disabled) return;
@@ -3428,7 +4505,6 @@ button{font-family:inherit}
     settleRunEarly();
   }
 
-  /* ---------- draft ---------- */
   function renderOwnedPerks(el, ids, noneText) {
     if (!ids.length) { el.innerHTML = '<span class="owned-chip">' + (noneText || '보유 유물 없음') + '</span>'; return; }
     el.innerHTML = ids.map(function (id) {
@@ -3441,7 +4517,7 @@ button{font-family:inherit}
     const run = Game.run;
     const options = E.getDraftOptions(run.runSeed, afterRound);
     const nextStage = CFG.STAGES[afterRound + 1];
-    $('#draftKicker').innerHTML = 'ROUND ' + (afterRound + 1) + ' CLEAR · ' + run.theme.name + (run.unlockedNow ? ' <span class="dk-unlock">' + ICON('unlock', 12) + '야수 25x 해금</span>' : '');
+    $('#draftKicker').innerHTML = 'ROUND ' + (afterRound + 1) + ' CLEAR · ' + run.theme.name;
     $('#draftSub').textContent = '다음 라운드(' + nextStage.short + ' ' + nextStage.name + ')에 곱연산으로 적용된다 · 1개를 선택하세요';
     renderOwnedPerks($('#draftOwned'), run.perks, '보유 유물 없음 · 첫 유물을 고르세요');
 
@@ -3493,7 +4569,6 @@ button{font-family:inherit}
     }, 620);
   }
 
-  /* ---------- run summary ---------- */
   function roundFormula(o) {
     let s = '기본 ' + fmtSigned(o.basePct, 1, '%');
     if (o.bonusTriggered) s += ' + 잭팟 ' + o.bonusPct + '%p';
@@ -3502,19 +4577,12 @@ button{font-family:inherit}
     return s;
   }
 
-  // Threads 댓글 랭킹 비교용 고정 한 줄: 날짜 · 종목명 · 등급 · 런 스코어 · 놓친 %p (스포일러 없음)
-  function shareRankLine(summary) {
-    const dateLabel = summary.isDaily ? summary.date : '연습';
-    const stockName = summary.ticker ? summary.ticker.name : summary.theme.name;
-    const missed = summary.totalMissedPct !== undefined ? summary.totalMissedPct : summary.rounds.reduce(function (s, o) { return s + (o.missedPct || 0); }, 0);
-    return dateLabel + ' · ' + stockName + ' · ' + summary.grade + '등급 · 런 스코어 ' + fmtSigned(summary.totalScorePct, 1, '%p') + ' · 놓친 ' + Math.round(missed) + '%p';
-  }
   function buildShareText(summary) {
-    const isDaily = summary.isDaily;
     const lines = ['[차트 vs 팹 — 15초 온도계]'];
-    lines.push(shareRankLine(summary));
+    const missed = summary.totalMissedPct !== undefined ? summary.totalMissedPct : summary.rounds.reduce(function (s, o) { return s + (o.missedPct || 0); }, 0);
+    lines.push('연습 런 · ' + summary.theme.name + ' · ' + summary.grade + '등급 · 스코어 ' + fmtSigned(summary.totalScorePct, 1, '%p') + ' · 놓친 ' + Math.round(missed) + '%p');
     const status = summary.settledEarly ? '1라운드 단판 완료' : (summary.allRoundsCleared ? '3라운드 완주' : 'R' + (summary.bustedRound + 1) + ' 폭발');
-    lines.push((isDaily ? '오늘의 공식 런 · ' : '연습 런 · ') + summary.theme.name + ' · ' + status + ' · ' + summary.tag);
+    lines.push('연습 · 3라운드 유물 로그라이크 · ' + status + ' · ' + summary.tag);
     const perkNames = summary.perks.map(function (id) { const p = perkById(id); return p ? p.name : id; });
     const bits = [];
     for (let i = 0; i < summary.rounds.length; i++) {
@@ -3527,7 +4595,7 @@ button{font-family:inherit}
     }
     lines.push(bits.join(' | '));
     lines.push('레버리지 ' + summary.leverage + 'x' + (perkNames.length ? ' · 유물: ' + perkNames.join(', ') : '') + ' · 성향: ' + summary.tag);
-    lines.push(summary.postUrl);
+    lines.push(BRAND.postUrl);
     return lines.join('\n');
   }
 
@@ -3556,11 +4624,6 @@ button{font-family:inherit}
     opts = opts || {};
     if (!summary || summary.valid === false) return;
     const fromSaved = !!opts.fromSaved;
-    let dailyInfo = null;
-    if (summary.isDaily) {
-      if (!fromSaved) dailyInfo = recordDailyFinish(summary.seed, summary);
-      else dailyInfo = { recorded: false, newlyCollected: false, ticker: summary.ticker, weekCount: weekProgress(summary.date).count, weekCompletedNow: false, streak: computeStreak(E.kstDateStr(0)) };
-    }
     if (!fromSaved) { Game.save.runsPlayed = (Game.save.runsPlayed || 0) + 1; persist(); }
     Game.lastSummary = summary;
     Game.lastShareText = buildShareText(summary);
@@ -3571,8 +4634,8 @@ button{font-family:inherit}
     void card.offsetWidth;
     card.classList.add('reveal');
 
-    $('#rcMode').textContent = summary.isDaily ? '오늘의 공식 런' : '연습 런';
-    $('#rcDate').textContent = (summary.isDaily ? summary.date + ' KST' : '연습 모드') + ' · ' + summary.theme.name;
+    $('#rcMode').textContent = '연습 런 · 무제한';
+    $('#rcDate').textContent = '연습 모드 · ' + summary.theme.name;
     $('#rcGrade').textContent = summary.grade;
     const scoreEl = $('#rcScore');
     scoreEl.className = 'rc-score';
@@ -3581,20 +4644,14 @@ button{font-family:inherit}
       : (summary.allRoundsCleared ? '3/3 완주' : 'R' + (summary.bustedRound + 1) + ' 버스트 · ' + summary.roundsCleared + '/3 클리어');
     $('#rcGradeLabel').textContent = summary.grade + '등급 · ' + statusLabel;
 
-    // chips
     const chips = [];
     chips.push('<span class="rc-chip tag">' + summary.tag + '</span>');
     if (summary.settledEarly) chips.push('<span class="rc-chip good">' + ICON('check', 12) + '단판 완료</span>');
     else chips.push('<span class="rc-chip ' + (summary.busted ? 'bad' : 'good') + '">' + (summary.allRoundsCleared ? '3/3 완주' : 'R' + (summary.bustedRound + 1) + ' 온도계 폭발') + '</span>');
-    if (opts.unlockedNow) chips.push('<span class="rc-chip unlock">' + ICON('unlock', 12) + '야수 25x 해금</span>');
-    if (dailyInfo && summary.isDaily) {
-      if (dailyInfo.newlyCollected && dailyInfo.ticker) chips.push('<span class="rc-chip good">' + ICON('check', 12) + '오늘의 종목 수집</span>');
-      if (dailyInfo.weekCompletedNow) chips.push('<span class="rc-chip legend">' + ICON('trophy', 12) + '주간 7/7 풀콜렉션</span>');
-    }
+    chips.push('<span class="rc-chip">연습 기록은 저장되지 않음</span>');
     $('#rcChips').innerHTML = chips.join('');
     $('#rcTagDesc').textContent = summary.tagDesc;
 
-    // round rows
     let rowsHtml = '';
     summary.rounds.forEach(function (o) {
       const rowCls = o.liquidated && !o.shielded ? ' bust' : (o.shielded ? ' shield' : '');
@@ -3615,9 +4672,8 @@ button{font-family:inherit}
     });
     $('#rcRounds').innerHTML = rowsHtml;
 
-    // perks
     const perksEl = $('#rcPerks');
-    if (summary.perks.length === 0) perksEl.innerHTML = '<span class="rc-perk none">' + (summary.roundsPlayed <= 1 ? '획득 유물 없음' : '획득 유물 없음 — 유물 없이 완주') + '</span>';
+    if (summary.perks.length === 0) perksEl.innerHTML = '<span class="rc-perk none">획득 유물 없음</span>';
     else {
       perksEl.innerHTML = summary.perks.map(function (id) {
         const p = perkById(id);
@@ -3625,38 +4681,22 @@ button{font-family:inherit}
       }).join('');
     }
 
-    // ticker + portfolio strip
     const tickEl = $('#rcTicker');
-    if (summary.isDaily && summary.ticker) {
-      const tk = summary.ticker;
-      tickEl.className = 'rc-ticker';
-      tickEl.innerHTML = ICON(tk.icon, 17) + '<span>오늘의 종목 — ' + tk.day + '요일 · ' + tk.name + (dailyInfo && dailyInfo.newlyCollected ? ' 수집 완료' : ' 수집됨') + '</span>';
-    } else if (summary.isDaily) {
-      tickEl.className = 'rc-ticker';
-      tickEl.innerHTML = ICON('box', 17) + '<span>오늘의 종목이 도감에 반영되었습니다</span>';
-    } else {
-      tickEl.className = 'rc-ticker muted';
-      tickEl.innerHTML = ICON('box', 17) + '<span>오늘의 공식 런을 완료하면 그 요일의 종목이 도감에 수집됩니다</span>';
-    }
+    tickEl.className = 'rc-ticker muted';
+    tickEl.innerHTML = ICON('box', 17) + '<span>연습 런은 주간 시즌·도감·기록에 반영되지 않습니다</span>';
     renderPortfolioStrip($('#rcStrip'));
 
-    // terminal-style grade bar
     const bar = $('#rcBar');
     const kk = summary.grade === 'S' ? 10 : summary.grade === 'A' ? 8 : summary.grade === 'B' ? 6 : 3;
     if (summary.busted) { bar.textContent = '░'.repeat(10); bar.classList.add('bad'); }
     else { bar.textContent = '█'.repeat(kk) + '░'.repeat(10 - kk); bar.classList.remove('bad'); }
 
-    $('#rcFootMode').textContent = summary.isDaily ? ('오늘의 공식 런 · ' + summary.date + ' KST') : '연습 런 · 무제한';
+    $('#rcFootMode').textContent = '무제한 연습 · 3라운드 유물 로그라이크';
     const link = $('#postLink');
-    link.href = summary.postUrl;
+    link.href = BRAND.postUrl;
+    $('#postText').textContent = '스레드 @chart_vs_fab 가기';
     $('#againText').textContent = '새 연습 런 한 판 더';
-    $('#resultNote').textContent = fromSaved
-      ? (summary.settledEarly ? '오늘 이미 완료한 공식 런 결과입니다(1라운드 단판 정산). 내일 00:00(KST)에 새 시드와 새 종목이 열립니다. 가상 시뮬레이션 수치 · 투자 권유 아님.' : '오늘 이미 완료한 공식 런 결과입니다. 내일 00:00(KST)에 새 시드와 새 종목이 열립니다. 가상 시뮬레이션 수치 · 투자 권유 아님. 키보드 R: 빠른 재도전.')
-      : (summary.settledEarly
-        ? (summary.isDaily ? '1라운드에서 단판 정산으로 마감했습니다. 오늘의 공식 기록으로 저장되었습니다. 내일 00:00(KST)에 새 시드가 열립니다. 가상 시뮬레이션 수치 · 투자 권유 아님.' : '1라운드에서 단판 정산으로 마감했습니다. 연습 런 기록은 저장되지 않습니다. 가상 시뮬레이션 수치 · 투자 권유 아님. 키보드 R: 빠른 재도전.')
-        : (summary.isDaily
-          ? '오늘의 공식 기록이 저장되었습니다. 내일 00:00(KST)에 새 시드와 새 종목이 열립니다. 가상 시뮬레이션 수치 · 투자 권유 아님. 키보드 R: 빠른 재도전.'
-          : '연습 런 기록은 저장되지 않습니다. 가상 시뮬레이션 수치 · 투자 권유 아님. 키보드 R: 빠른 재도전.'));
+    $('#resultNote').textContent = '연습 런 기록은 저장되지 않습니다. 가상 시뮬레이션 수치 · 투자 권유 아님. 키보드 R: 빠른 재도전.';
 
     renderRecords($('#resultRecordsGrid'), $('#resultRecordsTotal'));
     updateTopbar();
@@ -3685,7 +4725,7 @@ button{font-family:inherit}
     if (!run) return;
     const summary = E.replayRun(run.runSeed, run.leverageStart, run.perks, run.actions);
     run.finalResult = summary;
-    showRunSummary(summary, { fromSaved: false, unlockedNow: !!run.unlockedNow });
+    showRunSummary(summary, { fromSaved: false, unlockedNow: false });
   }
 
   /* ---------- clipboard / copy ---------- */
@@ -3708,41 +4748,44 @@ button{font-family:inherit}
       return ok;
     } catch (e) { return false; }
   }
-  function onCopyClick() {
-    if (!Game.lastSummary) return;
-    const text = Game.lastShareText || buildShareText(Game.lastSummary);
+  function copyShare(text, labelEl) {
     copyText(text).then(function (ok) {
       if (ok) {
         showToast('복사 완료 — 스레드에 그대로 붙여넣어 공유해 보세요', 2300);
         Sound.ui(); vibrate(12);
-        const ct = $('#copyText');
-        ct.textContent = '복사됨';
-        setTimeout(function () { ct.textContent = '결과 복사'; }, 1600);
+        if (labelEl) {
+          labelEl.textContent = '복사됨';
+          setTimeout(function () { labelEl.textContent = '결과 복사'; }, 1600);
+        }
       } else {
         showToast('복사에 실패했습니다. 길게 눌러 직접 복사해 주세요', 2200);
       }
     });
+  }
+  function onCopyClick() {
+    if (!Game.lastShareText) return;
+    copyShare(Game.lastShareText, $('#copyText'));
+  }
+  function onCloseCopyClick() {
+    if (!Game.lastShareText) return;
+    copyShare(Game.lastShareText, $('#clCopyText'));
   }
 
   /* ---------- navigation & input ---------- */
   function goLobby() {
     clearCoTimers();
     cancelAnimationFrame(Game.rafId);
+    cancelAnimationFrame(Game.premRaf);
     Game.active = null;
     Game.run = null;
+    Game.prem = null;
     FX.clear();
     refreshLobby();
     setScreen('lobby');
   }
 
   function selectLeverage(lev, silent) {
-    if (lev === CFG.UNLOCK_LEVERAGE && !Game.save.unlocked25) {
-      const card = $('.lev-card[data-lev="25"]');
-      if (card) restartAnim(card, 'shake');
-      Sound.error();
-      showToast('야수 25x는 첫 라운드를 완료하면 해금됩니다', 1900);
-      return;
-    }
+    if (CFG.LEVERAGES.indexOf(lev) === -1) return;
     Game.leverage = lev;
     if (!silent) Sound.ui();
     refreshLobby();
@@ -3776,12 +4819,21 @@ button{font-family:inherit}
     $('#soundBtn').addEventListener('click', toggleSound);
 
     $$('.mode-pill').forEach(function (b) {
-      b.addEventListener('click', function () { Sound.init(); Sound.ui(); Game.mode = b.dataset.mode; refreshLobby(); });
+      b.addEventListener('click', function () { Sound.init(); Sound.ui(); Game.mode = b.dataset.mode === 'practice' ? 'practice' : 'official'; refreshLobby(); });
     });
-    $$('.lev-card').forEach(function (card) {
+    $$('#practicePanel .lev-card').forEach(function (card) {
       card.addEventListener('click', function () { Sound.init(); selectLeverage(Number(card.dataset.lev)); });
     });
     $('#startBtn').addEventListener('click', onStartClick);
+    $('#practiceStartBtn').addEventListener('click', function () { Sound.init(); Sound.ui(); startRun('practice', Game.leverage); });
+
+    $$('.dir-btn').forEach(function (b) {
+      b.addEventListener('click', function () { Sound.init(); selectDirection(b.dataset.dir); });
+    });
+    $$('#premLevGrid .lev-card').forEach(function (card) {
+      card.addEventListener('click', function () { Sound.init(); selectConviction(Number(card.dataset.lev)); });
+    });
+    $('#premConfirm').addEventListener('click', function () { Sound.init(); confirmPremarket(false); });
 
     const actionBtn = $('#actionBtn');
     let lastPointer = 0;
@@ -3800,8 +4852,10 @@ button{font-family:inherit}
     $('#coEndBtn').addEventListener('click', tryEndRunHere);
     $('#draftEndBtn').addEventListener('click', tryEndRunHere);
     $('#copyBtn').addEventListener('click', onCopyClick);
+    $('#clCopyBtn').addEventListener('click', onCloseCopyClick);
     $('#againBtn').addEventListener('click', function () { Sound.init(); Sound.ui(); startRun('practice', Game.leverage); });
     $('#lobbyBtn').addEventListener('click', goLobby);
+    $('#clLobbyBtn').addEventListener('click', goLobby);
     $('#portfolioBtn').addEventListener('click', openSheet);
     $('#sheetClose').addEventListener('click', closeSheet);
     $('#portfolioSheet').addEventListener('click', function (e) { if (e.target === $('#portfolioSheet')) closeSheet(); });
@@ -3811,15 +4865,26 @@ button{font-family:inherit}
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const code = e.code;
       const key = e.key;
-      // M — mute toggle (any screen)
       if (code === 'KeyM') { toggleSound(); return; }
       if (Game.sheetOpen) { if (key === 'Escape') closeSheet(); return; }
-      // R — quick retry from result screen
+
+      if (Game.screen === 'premkt') {
+        if (code === 'ArrowUp' || code === 'KeyW') { e.preventDefault(); selectDirection('long'); return; }
+        if (code === 'ArrowDown' || code === 'KeyS') { e.preventDefault(); selectDirection('short'); return; }
+        if (key === '1' || key === '2' || key === '3' || code === 'Digit1' || code === 'Digit2' || code === 'Digit3') {
+          const idx = Number(key) - 1;
+          if (idx >= 0 && idx < CFG.LEVERAGES.length) { e.preventDefault(); selectConviction(CFG.LEVERAGES[idx]); }
+          return;
+        }
+        if (code === 'Space' || code === 'Enter') { e.preventDefault(); if (!e.repeat) { Sound.init(); confirmPremarket(false); } return; }
+        return;
+      }
+
       if (code === 'KeyR' && Game.screen === 'result') { e.preventDefault(); Sound.init(); Sound.ui(); startRun('practice', Game.leverage); return; }
-      // 1 / 2 / 3 — leverage on lobby, relic on draft
+
       if (key === '1' || key === '2' || key === '3' || code === 'Digit1' || code === 'Digit2' || code === 'Digit3') {
         const idx = Number(key) - 1;
-        if (Game.screen === 'lobby') { e.preventDefault(); selectLeverage(CFG.LEVERAGES[idx]); return; }
+        if (Game.screen === 'lobby' && Game.mode === 'practice') { e.preventDefault(); selectLeverage(CFG.LEVERAGES[idx]); return; }
         if (Game.screen === 'draft') {
           e.preventDefault();
           const cards = $$('.perk-card');
@@ -3828,7 +4893,6 @@ button{font-family:inherit}
         }
         return;
       }
-      // Space / Enter — primary action
       if (code === 'Space' || code === 'Enter') {
         if (Game.screen === 'game' && Game.active) {
           e.preventDefault();
@@ -3838,7 +4902,7 @@ button{font-family:inherit}
           if (btn && !btn.disabled) { e.preventDefault(); tryCashoutNext(); }
         } else if (Game.screen === 'lobby' && code === 'Enter' && document.activeElement === document.body) {
           e.preventDefault();
-          onStartClick();
+          if (Game.mode === 'official') onStartClick(); else startRun('practice', Game.leverage);
         }
       }
     });
@@ -3856,12 +4920,17 @@ button{font-family:inherit}
 
   /* test / verification hooks */
   E.ui = {
-    Game: Game, startRun: startRun, beginRound: beginRound, refreshLobby: refreshLobby, updateTopbar: updateTopbar,
-    onPrimaryAction: onPrimaryAction, finishRound: finishRound, showCashout: showCashout, showDraft: showDraft,
-    pickPerk: pickPerk, goAfterCashout: goAfterCashout, finalizeRun: finalizeRun, showRunSummary: showRunSummary,
-    buildShareText: buildShareText, shareRankLine: shareRankLine, openSheet: openSheet, closeSheet: closeSheet, toggleSound: toggleSound,
-    selectLeverage: selectLeverage, goLobby: goLobby, viewSavedDaily: viewSavedDaily,
-    settleRunEarly: settleRunEarly, tryEndRunHere: tryEndRunHere, renderRecords: renderRecords
+    Game: Game, startPremarket: startPremarket, renderPremarket: renderPremarket, selectDirection: selectDirection,
+    selectConviction: selectConviction, confirmPremarket: confirmPremarket, beginOfficial: beginOfficial,
+    finishOfficial: finishOfficial, showClose: showClose, viewSavedDaily: viewSavedDaily, saveOfficialResult: saveOfficialResult,
+    onStartClick: onStartClick, refreshLobby: refreshLobby, updateTopbar: updateTopbar,
+    startRun: startRun, beginRound: beginRound, setupGameUI: setupGameUI, onPrimaryAction: onPrimaryAction,
+    finishRound: finishRound, showCashout: showCashout, showDraft: showDraft, pickPerk: pickPerk,
+    goAfterCashout: goAfterCashout, finalizeRun: finalizeRun, showRunSummary: showRunSummary,
+    buildSessionShareText: buildSessionShareText, buildShareText: buildShareText,
+    openSheet: openSheet, closeSheet: closeSheet, toggleSound: toggleSound, selectLeverage: selectLeverage,
+    goLobby: goLobby, settleRunEarly: settleRunEarly, tryEndRunHere: tryEndRunHere, renderRecords: renderRecords,
+    seasonPanelHtml: seasonPanelHtml
   };
 })();
 </script>
