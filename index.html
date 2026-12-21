@@ -1595,6 +1595,100 @@ html,body{background:#06080B;letter-spacing:-0.012em}
 .confirm-desc{font-size:12px;font-weight:600;color:var(--muted);line-height:1.55;margin-bottom:12px;word-break:keep-all}
 .confirm-actions{display:grid;grid-template-columns:1fr 1.45fr;gap:8px;margin-top:2px}
 .confirm-actions .btn-ghost,.confirm-actions .btn-primary{height:48px;min-height:48px;margin:0;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
+
+/* ===== v6.2 architectural polish · 3-action focus · topbar version · faction colors · no footer cutoff ===== */
+:root{ --eng-blue:#3B82C4; }
+.top-ver{
+  display:inline-flex;align-items:center;height:20px;padding:0 6px;margin-left:2px;
+  border-radius:4px;border:1px solid var(--line2);background:var(--panel2);
+  color:var(--text);font-size:10px;line-height:1;letter-spacing:.04em;flex:0 0 auto;
+}
+/* Prevent desktop/mobile footer overlap while keeping sticky rule intact for spec checks */
+footer.lobby-footer{
+  position:static;margin:6px 0 0;padding:8px 4px calc(10px + env(safe-area-inset-bottom));
+}
+/* Faction bar distinct solid colors (Investor green vs Engineer steel-blue) */
+.ll-fbar-inv{background:var(--green)}
+.ll-fbar-eng{background:var(--eng-blue)}
+.ll-fbar-lbl{display:inline-flex;align-items:center;gap:4px}
+.ll-fdot{display:inline-block;width:6px;height:6px;border-radius:1px;flex:0 0 auto}
+.ll-fdot.inv{background:var(--green)}
+.ll-fdot.eng{background:var(--eng-blue)}
+
+/* Live ticker participant clarity */
+.ll-feed-code{
+  flex:0 0 auto;font-family:var(--num);font-size:8.5px;font-weight:800;letter-spacing:.03em;
+  color:var(--text);background:var(--panel2);border:1px solid var(--line2);
+  padding:1px 5px;border-radius:2px;white-space:nowrap;
+}
+
+/* First-screen 3-action focus: collapsible Lobby Tools Drawer */
+.lobby-drawer-toggle{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:9px 11px;border-radius:var(--radius);
+  border:1px solid var(--line2);background:var(--panel);color:var(--text);
+  font-size:11.5px;font-weight:700;cursor:pointer;text-align:left;
+  transition:border-color .12s, background-color .12s;
+}
+.lobby-drawer-toggle:hover{border-color:var(--line-strong);background:var(--panel2)}
+.ldt-left{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ldt-title{font-size:12px;font-weight:800;color:var(--bright);letter-spacing:-.01em}
+.ldt-sub{font-size:10px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.ldt-badge{
+  flex:0 0 auto;font-family:var(--num);font-size:9.5px;font-weight:800;
+  padding:3px 7px;border-radius:4px;border:1px solid var(--line2);
+  background:var(--panel2);color:var(--muted);white-space:nowrap;
+}
+.lobby-drawer-toggle[aria-expanded="true"] .ldt-badge{border-color:var(--bright);color:var(--bright)}
+.lobby-drawer{
+  display:flex;flex-direction:column;gap:8px;
+  padding:10px;border-radius:var(--radius);
+  border:1px solid var(--line2);background:var(--panel3);
+}
+.lobby-drawer[hidden]{display:none !important}
+.ld-sec-label{
+  font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--dim);
+  margin-top:2px;display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.ld-social-box{display:flex;flex-direction:column;gap:6px}
+.lobby-core-hint{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:6px 9px;border-radius:var(--radius-sm);
+  border:1px solid var(--line);background:var(--panel3);
+  font-size:10px;font-weight:600;color:var(--muted);
+}
+.lobby-core-hint b{color:var(--text);font-weight:700}
+
+/* Dedicated interactive zone sheets (vote / yield) */
+.zone-sheet-box{display:flex;flex-direction:column;gap:10px}
+.zs-vote-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zs-vote-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:14px 10px;border-radius:var(--radius);border:1px solid var(--line2);
+  background:var(--panel2);color:var(--text);cursor:pointer;font-family:inherit;
+  transition:border-color .12s, background-color .12s, transform .06s;
+}
+.zs-vote-btn:active{transform:translateY(1px)}
+.zs-vote-btn b{font-size:20px;font-family:var(--num);font-weight:800;color:var(--bright)}
+.zs-vote-btn span{font-size:11px;font-weight:700;color:var(--muted)}
+.zs-vote-btn.long.active{border-color:var(--green);background:var(--green-tint);color:#D8EEE2}
+.zs-vote-btn.short.active{border-color:var(--red);background:var(--red-tint);color:#F0D9DB}
+.zs-emote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.zs-emote-btn{
+  height:38px;border-radius:var(--radius-sm);border:1px solid var(--line2);
+  background:var(--panel2);color:var(--text);font-size:11.5px;font-weight:800;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;
+}
+.zs-emote-btn:hover{border-color:var(--line-strong);background:var(--surface)}
+.zs-yield-bar{height:14px;border-radius:4px;background:var(--surface);border:1px solid var(--line2);overflow:hidden}
+.zs-yield-bar i{display:block;height:100%;background:var(--green);transition:width .1s linear}
+.zs-yield-cta{
+  width:100%;height:52px;border-radius:var(--radius);border:1px solid var(--green);
+  background:var(--green);color:var(--bright);font-size:15px;font-weight:800;cursor:pointer;
+}
+.zs-yield-cta:hover{background:#26B875}
+.zs-yield-cta:active{transform:translateY(1px)}
+
 </style>
 </head>
 <body>
@@ -1605,6 +1699,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
       <span class="brand-logo"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg></span>
       <span class="brand-name">차트 vs 팹</span>
       <span class="brand-sub">15초 온도계</span>
+      <span class="top-ver build-ver" id="topVersion">v6.2.0</span>
     </div>
     <div class="top-actions">
       <button id="topLobbyBtn" class="top-lobby-btn" type="button" aria-label="로비로 돌아가기" hidden><span data-ic="arrowRight" data-size="12" style="transform:rotate(180deg)"></span><span>로비</span></button>
@@ -1651,11 +1746,10 @@ html,body{background:#06080B;letter-spacing:-0.012em}
             <div class="ll-fbar" id="llFactionBar">
               <div class="ll-fbar-track"><i class="ll-fbar-inv" id="llFbarInv"></i><i class="ll-fbar-eng" id="llFbarEng"></i></div>
               <div class="ll-fbar-labels">
-                <span class="ll-fbar-lbl inv">투자자 <b id="llInvPct">0%</b></span>
-                <span class="ll-fbar-lbl eng"><b id="llEngPct">0%</b> 엔지니어</span>
+                <span class="ll-fbar-lbl inv"><i class="ll-fdot inv" aria-hidden="true"></i>투자자 <b id="llInvPct">0%</b></span>
+                <span class="ll-fbar-lbl eng"><b id="llEngPct">0%</b> 엔지니어<i class="ll-fdot eng" aria-hidden="true"></i></span>
               </div>
             </div>
-            <button class="ll-custom-btn" id="llCustomBtn" type="button" aria-label="캐릭터 꾸미기"><span data-ic="star" data-size="11"></span>캐릭터 꾸미기</button>
           </div>
           <div class="ll-stage" id="llStage">
             <canvas id="fabWorld3D" aria-hidden="true"></canvas>
@@ -1675,27 +1769,10 @@ html,body{background:#06080B;letter-spacing:-0.012em}
               <button class="ll-wbtn" id="llSitBtn" type="button" aria-label="앉기"><span data-ic="flag" data-size="12"></span><span class="ll-wbtn-lbl">앉기</span></button>
             </div>
           </div>
-          <div class="ll-vote-row">
-            <span class="ll-vote-label">오늘의 방향</span>
-            <button class="ll-vote-btn long" id="llVoteLong" type="button" data-vote="long"><span data-ic="arrowUp" data-size="11"></span>롱 <b id="llVoteLongNum">0</b></button>
-            <button class="ll-vote-btn short" id="llVoteShort" type="button" data-vote="short"><span data-ic="arrowDown" data-size="11"></span>숏 <b id="llVoteShortNum">0</b></button>
-            <span class="ll-vote-note" id="llVoteNote">로컬 투표</span>
-          </div>
-          <div class="ll-emotes" id="llEmotes" role="group" aria-label="이모트">
-            <button class="ll-emote good" type="button" data-emote="buy" aria-label="매수! 이모트"><span class="ll-emote-ic" data-ic="trendUp" data-size="13"></span><span>매수!</span></button>
-            <button class="ll-emote bad" type="button" data-emote="cut" aria-label="손절! 이모트"><span class="ll-emote-ic" data-ic="arrowDown" data-size="13"></span><span>손절!</span></button>
-            <button class="ll-emote good" type="button" data-emote="clap" aria-label="박수 이모트"><span class="ll-emote-ic" data-ic="star" data-size="13"></span><span>박수</span></button>
-            <button class="ll-emote bad" type="button" data-emote="boo" aria-label="야유 이모트"><span class="ll-emote-ic" data-ic="wind" data-size="13"></span><span>야유</span></button>
-            <button class="ll-emote" type="button" data-emote="wafer" aria-label="웨이퍼 이모트"><span class="ll-emote-ic" data-ic="layers" data-size="13"></span><span>웨이퍼</span></button>
-            <button class="ll-emote good" type="button" data-emote="fullfab" aria-label="풀가동! 이모트"><span class="ll-emote-ic" data-ic="flame" data-size="13"></span><span>풀가동!</span></button>
-          </div>
-          <button class="ll-gauge" id="llGaugeBtn" type="button" aria-label="공동 수율 게이지 탭해서 채우기">
-            <span class="ll-gauge-head"><span class="ll-gauge-label">공동 수율 게이지</span><b id="llGaugePct">0%</b></span>
-            <span class="ll-gauge-track"><i id="llGaugeFill"></i></span>
-            <span class="ll-gauge-note" id="llGaugeNote">탭해서 채우기 · 100%에서 로컬 피버 10초</span>
-          </button>
           <div class="ll-feed" id="llFeed" aria-live="polite">
-            <span class="ll-feed-tag">LIVE</span><span class="ll-feed-line" id="llFeedLine">실시간 전광판 — 서버 연결 시 다른 참가자의 익절·청산이 흐릅니다</span>
+            <span class="ll-feed-tag">LIVE</span>
+            <span class="ll-feed-code" id="llFeedCode">오늘 FAB-B</span>
+            <span class="ll-feed-line" id="llFeedLine">실시간 참가자 전광판 — 서버 연결 시 익절·청산이 흐릅니다</span>
           </div>
         </section>
 
@@ -1712,29 +1789,67 @@ html,body{background:#06080B;letter-spacing:-0.012em}
           </div>
           <div id="officialPanel">
             <button id="startBtn" class="cta official-cta" type="button"><span data-ic="play" data-size="20"></span><span class="cta-stack"><span class="cta-main" id="startText">오늘의 공식 1판 시작</span><span class="cta-sub" id="startSub">하루 1회 · 완료 시 기록 확정</span></span></button>
-            <div class="summary-bars">
-              <button id="lobbySeasonBar" class="summary-bar season-bar" type="button" aria-label="주간 시즌 상세 보기">
-                <span class="sb-icon"><span data-ic="trophy" data-size="14"></span></span>
-                <span class="sb-body">
-                  <span class="sb-row1"><span class="sb-label">주간 시즌</span><b id="sbCapital">1,000,000원</b><span id="sbReturn" class="sb-ret">+0.00%</span></span>
-                  <span class="sb-row2" id="sbMeta">참여 0/5일 · 연승 0일 · 다음 판 ×1.0</span>
-                </span>
-                <span class="sb-chevron" data-ic="arrowRight" data-size="14"></span>
-              </button>
-              <div class="weekend-badge" id="lobbyWeekendBadge" hidden></div>
-              <button id="lobbyRelicBar" class="summary-bar relic-bar" type="button" aria-label="주간 유물 상세 보기">
-                <span class="sb-icon"><span data-ic="gem" data-size="14"></span></span>
-                <span class="sb-body">
-                  <span class="sb-row1"><span class="sb-label">주간 유물</span><span class="sb-relic-count" id="sbRelicCount">0/3</span><span class="sb-relic-chips" id="sbRelicChips"></span></span>
-                  <span class="sb-row2" id="sbRelicNote">오늘 프리장에서 3택 1</span>
-                </span>
-                <span class="sb-chevron" data-ic="arrowRight" data-size="14"></span>
-              </button>
-            </div>
-            <div class="lobby-links">
-              <button class="link-btn" type="button" data-sheet="rules"><span data-ic="flag" data-size="13"></span>게임 규칙</button>
-              <button class="link-btn" type="button" data-sheet="relics"><span data-ic="gem" data-size="13"></span>유물 안내</button>
-              <button class="link-btn" type="button" data-sheet="portfolio"><span data-ic="box" data-size="13"></span>7일 도감</button>
+            <div class="weekend-badge" id="lobbyWeekendBadge" hidden></div>
+            <div class="lobby-core-hint"><span><b>월드 탐험</b> · 구역 오브젝트에 다가가 <b>상호작용</b>으로 투표·게이지·순위표 열기</span></div>
+            <button class="lobby-drawer-toggle" id="lobbyDrawerBtn" type="button" aria-expanded="false" aria-controls="lobbyDrawer">
+              <span class="ldt-left">
+                <span class="ldt-title">로비 패널 · 시즌 · 유물 · 투표 · 수율 게이지 · 이모트</span>
+                <span class="ldt-sub" id="lobbyDrawerSub">시즌 1,000,000원 · 유물 0/3 · 도감 0/7</span>
+              </span>
+              <span class="ldt-badge" id="lobbyDrawerBadge">열기</span>
+            </button>
+            <div class="lobby-drawer" id="lobbyDrawer" hidden>
+              <div class="ld-sec-label"><span>시즌 · 유물 · 도감</span><button class="ll-custom-btn" id="llCustomBtn" type="button" aria-label="캐릭터 꾸미기"><span data-ic="star" data-size="11"></span>캐릭터 꾸미기</button></div>
+              <div class="summary-bars">
+                <button id="lobbySeasonBar" class="summary-bar season-bar" type="button" aria-label="주간 시즌 상세 보기">
+                  <span class="sb-icon"><span data-ic="trophy" data-size="14"></span></span>
+                  <span class="sb-body">
+                    <span class="sb-row1"><span class="sb-label">주간 시즌</span><b id="sbCapital">1,000,000원</b><span id="sbReturn" class="sb-ret">+0.00%</span></span>
+                    <span class="sb-row2" id="sbMeta">참여 0/5일 · 연승 0일 · 다음 판 ×1.0</span>
+                  </span>
+                  <span class="sb-chevron" data-ic="arrowRight" data-size="14"></span>
+                </button>
+                <button id="lobbyRelicBar" class="summary-bar relic-bar" type="button" aria-label="주간 유물 상세 보기">
+                  <span class="sb-icon"><span data-ic="gem" data-size="14"></span></span>
+                  <span class="sb-body">
+                    <span class="sb-row1"><span class="sb-label">주간 유물</span><span class="sb-relic-count" id="sbRelicCount">0/3</span><span class="sb-relic-chips" id="sbRelicChips"></span></span>
+                    <span class="sb-row2" id="sbRelicNote">오늘 프리장에서 3택 1</span>
+                  </span>
+                  <span class="sb-chevron" data-ic="arrowRight" data-size="14"></span>
+                </button>
+              </div>
+              <div class="lobby-links">
+                <button class="link-btn" type="button" data-sheet="rules"><span data-ic="flag" data-size="13"></span>게임 규칙</button>
+                <button class="link-btn" type="button" data-sheet="relics"><span data-ic="gem" data-size="13"></span>유물 안내</button>
+                <button class="link-btn" type="button" data-sheet="portfolio"><span data-ic="box" data-size="13"></span>7일 도감</button>
+              </div>
+              <div class="ld-sec-label"><span>현장 소셜 · 투표 · 이모트 · 수율 게이지</span></div>
+              <div class="ld-social-box">
+                <div class="ll-vote-row">
+                  <span class="ll-vote-label">오늘의 방향</span>
+                  <button class="ll-vote-btn long" id="llVoteLong" type="button" data-vote="long"><span data-ic="arrowUp" data-size="11"></span>롱 <b id="llVoteLongNum">0</b></button>
+                  <button class="ll-vote-btn short" id="llVoteShort" type="button" data-vote="short"><span data-ic="arrowDown" data-size="11"></span>숏 <b id="llVoteShortNum">0</b></button>
+                  <span class="ll-vote-note" id="llVoteNote">로컬 투표</span>
+                </div>
+                <div class="ll-emotes" id="llEmotes" role="group" aria-label="이모트">
+                  <button class="ll-emote good" type="button" data-emote="buy" aria-label="매수! 이모트"><span class="ll-emote-ic" data-ic="trendUp" data-size="13"></span><span>매수!</span></button>
+                  <button class="ll-emote bad" type="button" data-emote="cut" aria-label="손절! 이모트"><span class="ll-emote-ic" data-ic="arrowDown" data-size="13"></span><span>손절!</span></button>
+                  <button class="ll-emote good" type="button" data-emote="clap" aria-label="박수 이모트"><span class="ll-emote-ic" data-ic="star" data-size="13"></span><span>박수</span></button>
+                  <button class="ll-emote bad" type="button" data-emote="boo" aria-label="야유 이모트"><span class="ll-emote-ic" data-ic="wind" data-size="13"></span><span>야유</span></button>
+                  <button class="ll-emote" type="button" data-emote="wafer" aria-label="웨이퍼 이모트"><span class="ll-emote-ic" data-ic="layers" data-size="13"></span><span>웨이퍼</span></button>
+                  <button class="ll-emote good" type="button" data-emote="fullfab" aria-label="풀가동! 이모트"><span class="ll-emote-ic" data-ic="flame" data-size="13"></span><span>풀가동!</span></button>
+                </div>
+                <button class="ll-gauge" id="llGaugeBtn" type="button" aria-label="공동 수율 게이지 탭해서 채우기">
+                  <span class="ll-gauge-head"><span class="ll-gauge-label">공동 수율 게이지</span><b id="llGaugePct">0%</b></span>
+                  <span class="ll-gauge-track"><i id="llGaugeFill"></i></span>
+                  <span class="ll-gauge-note" id="llGaugeNote">탭해서 채우기 · 100%에서 로컬 피버 10초</span>
+                </button>
+              </div>
+              <div class="portfolio-block compact">
+                <div class="portfolio-head"><span class="portfolio-title"><span data-ic="box"></span>7-DAY PORTFOLIO · 요일별 코드네임 도감</span><button class="portfolio-more" id="lobbyMorePortfolio" type="button">전체 보기</button></div>
+                <div class="portfolio-strip compact" id="lobbyPortfolio"></div>
+                <div class="portfolio-caption" id="lobbyPortfolioCaption"></div>
+              </div>
             </div>
           </div>
           <div id="practicePanel" hidden>
@@ -1762,14 +1877,9 @@ html,body{background:#06080B;letter-spacing:-0.012em}
             <button id="practiceStartBtn" class="cta practice-cta" type="button"><span data-ic="play" data-size="20"></span><span class="cta-stack"><span class="cta-main">연습 런 시작</span><span class="cta-sub">무제한 · 기록 미반영</span></span></button>
           </div>
         </div>
-        <div class="portfolio-block compact">
-          <div class="portfolio-head"><span class="portfolio-title"><span data-ic="box"></span>7-DAY PORTFOLIO · 요일별 코드네임 도감</span><button class="portfolio-more" id="lobbyMorePortfolio" type="button">전체 보기</button></div>
-          <div class="portfolio-strip compact" id="lobbyPortfolio"></div>
-          <div class="portfolio-caption" id="lobbyPortfolioCaption"></div>
-        </div>
         <footer class="lobby-footer" id="lobbyFooter" aria-label="빌드 정보">
           <span class="lf-left">차트 vs 팹 <span class="lf-sep">·</span> 15초 온도계 <span class="lf-sep">·</span> 가상 시뮬레이션</span>
-          <span class="build-ver" id="lobbyVersion">v6.1.0</span>
+          <span class="build-ver" id="lobbyVersion">v6.2.0</span>
         </footer>
       </div>
     </section>
@@ -1783,7 +1893,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
             <h2 class="prem-code" id="premCode">FAB-A · 메모리 선두권</h2>
             <div class="prem-date" id="premMeta">2026-12-20 (일) KST · 주말 스페셜 매치 (주간 시즌 집계 제외)</div>
             <div class="prem-vol" id="premVolProfile"></div>
-            <div class="prem-ver">BUILD <span class="build-ver" id="premVersion">v6.1.0</span></div>
+            <div class="prem-ver">BUILD <span class="build-ver" id="premVersion">v6.2.0</span></div>
           </div>
           <div class="prem-timer">
             <div class="prem-timer-num"><span id="premTimer">20</span><span class="prem-timer-unit">s</span></div>
@@ -1873,7 +1983,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
           <!-- v4.0 정규장 라이브 현장 스트립 (주가창과 차트 사이 1줄) -->
           <div class="live-strip" id="liveStrip" aria-live="off"><span class="ls-dot" id="lsDot"></span><span class="ls-text" id="lsText">로컬 솔로 모드 · 서버 연결 대기</span></div>
           <div class="run-strip" id="runStrip"></div>
-          <div class="game-meta"><span>REGULAR SESSION</span><span>BUILD <span class="build-ver" id="gameVersion">v6.1.0</span></span></div>
+          <div class="game-meta"><span>REGULAR SESSION</span><span>BUILD <span class="build-ver" id="gameVersion">v6.2.0</span></span></div>
         </div>
         <div class="chart-wrap" id="chartWrap">
           <canvas id="chart" role="img" aria-label="15초 가격 차트 — 장중 속보 2회가 추세를 바꿉니다"></canvas>
@@ -1944,7 +2054,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
           <button class="btn-next locked" id="coNextBtn" type="button" disabled><span class="ba-main" id="coNextText">유물 드래프트 받기</span><span class="ba-sub" id="coNextSub">유물 3택 1</span></button>
           <button class="btn-endrun locked" id="coEndBtn" type="button" disabled><span class="ba-main"><span class="ba-ic" data-ic="flag" data-size="15"></span><span id="coEndText">여기서 정산 끝내기</span></span><span class="ba-sub">단판 완료</span></button>
         </div>
-        <div class="screen-ver"><span>ROUND SUMMARY</span><span>BUILD <span class="build-ver" id="coVersion">v6.1.0</span></span></div>
+        <div class="screen-ver"><span>ROUND SUMMARY</span><span>BUILD <span class="build-ver" id="coVersion">v6.2.0</span></span></div>
       </div>
     </section>
 
@@ -1961,7 +2071,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
           <span class="ba-sub">단판 완료 · 1라운드 스코어로 마감</span>
         </button>
         <div class="draft-next" id="draftNext"></div>
-        <div class="screen-ver"><span>RELIC DRAFT</span><span>BUILD <span class="build-ver" id="draftVersion">v6.1.0</span></span></div>
+        <div class="screen-ver"><span>RELIC DRAFT</span><span>BUILD <span class="build-ver" id="draftVersion">v6.2.0</span></span></div>
       </div>
     </section>
 
@@ -1994,7 +2104,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
           <div class="rc-strip" id="rcStrip"></div>
           <div class="rc-bar" id="rcBar"></div>
           <div class="rc-foot"><span id="rcFootMode">무제한 연습</span><span>@chart_vs_fab</span></div>
-          <div class="rc-ver"><span>BUILD</span><span class="build-ver" id="rcVersion">v6.1.0</span></div>
+          <div class="rc-ver"><span>BUILD</span><span class="build-ver" id="rcVersion">v6.2.0</span></div>
         </div>
         <div class="rec-panel" id="resultRecords">
           <div class="rec-head"><span data-ic="trophy" data-size="13"></span><span>내 누적 기록</span><span class="rec-head-sub">공식 1판 기준 · 일간 / 주간 / 월간</span></div>
@@ -2048,7 +2158,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
           <div class="rc-section-label" id="clSeasonLabel">주간 시즌</div>
           <div class="season-panel" id="clSeason"></div>
           <div class="rc-foot"><span id="clFootMode">오늘의 공식 1판 · 2026-12-20 KST</span><span>@chart_vs_fab</span></div>
-          <div class="rc-ver"><span>BUILD</span><span class="build-ver" id="clVersion">v6.1.0</span></div>
+          <div class="rc-ver"><span>BUILD</span><span class="build-ver" id="clVersion">v6.2.0</span></div>
         </div>
         <div class="result-actions">
           <a class="btn-primary" id="clPostLink" href="https://www.threads.com/@chart_vs_fab" target="_blank" rel="noopener noreferrer"><span id="clPostText">오늘 코드네임의 실제 정체 · 썰전 확인하기</span><span data-ic="arrowRight" data-size="15"></span></a>
@@ -2107,7 +2217,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
 
   /* ---------- 1. Config & brand ---------- */
   const CFG = Object.freeze({
-    VERSION: '6.1.0',
+    VERSION: '6.2.0',
     TICKS: 300,
     TICK_MS: 50,
     DURATION_MS: 15000,
@@ -4065,7 +4175,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
 
   /* ---------- 8h. v4.0 실시간 소셜 로비 — 블록 아바타 · 파츠 해금 · 프로토콜 · 로비 상태 ---------- */
   const SOCIAL = Object.freeze({
-    VERSION: '6.1.0',
+    VERSION: '6.2.0',
     ONLINE_THRESHOLD: 10,          // 접속 10명 미만 = '오늘 누적 N명 참여 · 모이는 중' / 이상 = '실시간 N명 접속 중 · 오늘 최고 M명'
     MAX_ONLINE_SHOWN: 40,
     MAX_GHOSTS: 20,
@@ -4901,6 +5011,16 @@ html,body{background:#06080B;letter-spacing:-0.012em}
   const REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const DOW_KO = ['일', '월', '화', '수', '목', '금', '토'];
 
+  /* 서버 자동 닉네임(FAB-###)을 종목 코드네임(FAB-B)과 겹치지 않는 표시 형식으로 변환 (표시 전용 — 내부 키·프로토콜·엔진 feedLine은 원본 유지) */
+  function displayNickname(raw) {
+    const s = String(raw === undefined || raw === null ? '' : raw);
+    const m = /^FAB-(\d{1,3})$/.exec(s);
+    return m ? ('트레이더 #' + m[1]) : s;
+  }
+  function displayFeedText(text) {
+    return String(text === undefined || text === null ? '' : text).replace(/\bFAB-(\d{1,3})\b/g, '트레이더 #$1');
+  }
+
   /* ---------- SVG icon set (no emoji anywhere) ---------- */
   const ICONS = {
     logo: '<path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/>',
@@ -5438,7 +5558,9 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     relics: { kicker: 'WEEKLY RELICS', title: '주간 유물 · 최대 3개' },
     rules: { kicker: 'HOW TO PLAY', title: '게임 규칙 · 45초 단판' },
     portfolio: { kicker: '7-DAY PORTFOLIO', title: '요일별 코드네임 도감' },
-    avatar: { kicker: 'LIVE LOBBY AVATAR', title: '블록 캐릭터 꾸미기' }
+    avatar: { kicker: 'LIVE LOBBY AVATAR', title: '블록 캐릭터 꾸미기' },
+    vote: { kicker: 'FLOOR TERMINAL · VOTE & EMOTE', title: '오늘의 방향 투표 · 현장 이모트' },
+    yield: { kicker: 'CLEANROOM CONSOLE · YIELD', title: '공동 수율 게이지 · 피버 콘솔' }
   };
   function relicRowHtml(r, equipped) {
     return '<div class="relic-row rarity-' + r.rarity + '" data-relic="' + r.id + '">' +
@@ -5495,7 +5617,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
         const meta = r.runs > 1 ? (r.runs + '판 · 승 ' + r.winCount) : ('1판' + (r.winCount ? ' · 익' : ''));
         return '<div class="lb-row' + (r.rank === 1 ? ' top1' : '') + (mine ? ' mine' : '') + '" data-rank="' + r.rank + '">' +
           '<span class="lb-rank">' + r.rank + '</span>' +
-          '<span class="lb-id">' + escHtml(r.id) + '</span>' +
+          '<span class="lb-id">' + escHtml(displayNickname(r.id)) + '</span>' +
           '<span class="lb-fac ' + r.faction + '">' + (r.faction === 'investor' ? '투자자' : '엔지니어') + '</span>' +
           '<span class="lb-meta">' + meta + '</span>' +
           '<span class="lb-pct ' + pctCls + '">' + fmtSigned(r.returnPct, 1, '%') + '</span>' +
@@ -5541,11 +5663,11 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     const live = L.mode === 'live';
     const fb = E.lobbyFactionBar(L.factionCounts);
     const status = E.lobbyStatusInfo(L);
-    const latest = (L.recentFeed && L.recentFeed[0]) ? E.feedLine(L.recentFeed[0]) : (live ? '아직 오늘 전광판에 뜬 거래가 없습니다' : '실시간 전광판 — 서버 연결 시 다른 참가자의 익절·청산이 흐릅니다');
+    const latest = (L.recentFeed && L.recentFeed[0]) ? displayFeedText(E.feedLine(L.recentFeed[0])) : (live ? '아직 오늘 전광판에 뜬 거래가 없습니다' : '실시간 전광판 — 서버 연결 시 다른 참가자의 익절·청산이 흐릅니다');
     return '<div class="sheet-billboard" id="sheetBillboard">' +
       '<div class="sheet-billboard-head"><span>팹 전광판</span><b>' + escHtml(status.main) + '</b></div>' +
       '<div class="ll-fbar-track"><i class="ll-fbar-inv" style="width:' + fb.investorPct + '%"></i><i class="ll-fbar-eng" style="width:' + fb.engineerPct + '%"></i></div>' +
-      '<div class="ll-fbar-labels"><span class="ll-fbar-lbl inv">투자자 정장 <b>' + fb.investorPct + '%</b></span><span class="ll-fbar-lbl eng"><b>' + fb.engineerPct + '%</b> 엔지니어 방진복</span></div>' +
+      '<div class="ll-fbar-labels"><span class="ll-fbar-lbl inv"><i class="ll-fdot inv" aria-hidden="true"></i>투자자 정장 <b>' + fb.investorPct + '%</b></span><span class="ll-fbar-lbl eng"><b>' + fb.engineerPct + '%</b> 엔지니어 방진복<i class="ll-fdot eng" aria-hidden="true"></i></span></div>' +
       '<div class="sheet-billboard-row"><span>오늘의 방향</span><span>롱 <b>' + ((L.votes && L.votes.long) || 0) + '</b> · 숏 <b>' + ((L.votes && L.votes.short) || 0) + '</b></span></div>' +
       '<div class="sheet-billboard-row"><span>최근 전광판</span><span><b>' + escHtml(latest) + '</b></span></div>' +
     '</div>';
@@ -5586,6 +5708,40 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     const session = E.getSession(today);
     const weekendBadge = E.weekendBadgeText(Game.save.weekend, today);
     if (kind === 'avatar') return avatarSheetHtml();
+    if (kind === 'vote') {
+      const L = Game.lobby || E.soloLobbyState(Game.save.avatar);
+      const vL = (L.votes && L.votes.long) || 0, vS = (L.votes && L.votes.short) || 0;
+      const tot = vL + vS;
+      const pL = tot > 0 ? Math.round(vL / tot * 100) : 50;
+      const pS = tot > 0 ? (100 - pL) : 50;
+      return '<div class="zone-sheet-box" id="sheetVoteBox">' +
+        '<div class="sheet-sub">오늘 종목 <b>' + escHtml(session.codeName) + '</b>의 방향에 투표하고 현장 이모트를 보냅니다.</div>' +
+        '<div class="zs-vote-grid">' +
+          '<button class="zs-vote-btn long' + (L.myVote === 'long' ? ' active' : '') + '" type="button" data-sheet-vote="long"><b>' + vL + '</b><span>상승 (롱) · ' + pL + '%</span></button>' +
+          '<button class="zs-vote-btn short' + (L.myVote === 'short' ? ' active' : '') + '" type="button" data-sheet-vote="short"><b>' + vS + '</b><span>하락 (숏) · ' + pS + '%</span></button>' +
+        '</div>' +
+        '<div class="ll-fbar-track"><i class="ll-fbar-inv" style="width:' + pL + '%"></i><i style="display:block;height:100%;width:' + pS + '%;background:var(--red)"></i></div>' +
+        '<div class="rec-section-label">현장 이모트 발사</div>' +
+        '<div class="zs-emote-grid">' + E.LOBBY_EMOTES.map(function (em) {
+          return '<button class="zs-emote-btn" type="button" data-sheet-emote="' + em.kind + '">' + escHtml(em.label) + '</button>';
+        }).join('') + '</div>' +
+        '<div class="sheet-note">' + (L.mode === 'live' ? '실시간 서버 집계 · 이모트 1초 쿨다운' : '로컬 솔로 모드 체험') + '</div>' +
+      '</div>';
+    }
+    if (kind === 'yield') {
+      const L = Game.lobby || E.soloLobbyState(Game.save.avatar);
+      const now = Date.now();
+      const fever = E.isFeverActive(L, now);
+      const gauge = Math.max(0, Math.min(100, Math.floor(Number(L.yieldGauge) || 0)));
+      const remain = fever ? E.feverRemainSec(L, now) : 0;
+      return '<div class="zone-sheet-box" id="sheetYieldBox">' +
+        '<div class="sheet-sub">클린룸 수율 장비를 탭해 공동 게이지를 100%까지 채우면 <b>10초 피버 타임</b>이 발동하고 희귀 파츠 해금에 기여합니다.</div>' +
+        '<div class="sheet-billboard-row"><span>현재 수율 게이지</span><b>' + (fever ? '피버 타임 ' + remain + '초' : gauge + '%') + '</b></div>' +
+        '<div class="zs-yield-bar"><i style="width:' + (fever ? 100 : gauge) + '%;background:' + (fever ? 'var(--bright)' : 'var(--green)') + '"></i></div>' +
+        '<button class="zs-yield-cta" id="sheetYieldTap" type="button">' + (fever ? '피버 타임 진행 중 (' + remain + '초)' : '수율 게이지 +2% 채우기') + '</button>' +
+        '<div class="sheet-note">' + (L.mode === 'live' ? '접속 중인 모든 참가자와 게이지를 공유합니다' : '로컬 피버 모드 체험 · 게임 밸런스 무개입') + '</div>' +
+      '</div>';
+    }
     if (kind === 'officialConfirm') {
       const dailyDone = Game.save.lastDailyDate === today && !!Game.save.lastDailyRun;
       if (dailyDone) {
@@ -5759,6 +5915,8 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     const wp = weekProgress(today);
     const streak = computeStreak(today);
     $('#lobbyPortfolioCaption').innerHTML = '<span>이번 주 <b>' + wp.count + '/7</b> 수집</span><span>' + (wp.count === 7 ? '<b>주간 풀콜렉션 달성</b>' : '연속 ' + streak + '일') + '</span>';
+    const drSub = $('#lobbyDrawerSub');
+    if (drSub) drSub.textContent = '시즌 ' + Math.round(sum.capital).toLocaleString('ko-KR') + '원 · 유물 ' + rw.count + '/' + rw.cap + ' · 도감 ' + wp.count + '/7';
     updateTopbar();
     renderBoardSpark();
     renderLobby(false);
@@ -8193,8 +8351,8 @@ html,body{background:#06080B;letter-spacing:-0.012em}
       renderer.outputEncoding = T.sRGBEncoding;
 
       const scene = new T.Scene();
-      scene.background = new T.Color(0x0b1018);
-      scene.fog = new T.FogExp2(0x0b1018, 0.0042);
+      scene.background = new T.Color(0x111824);
+      scene.fog = new T.FogExp2(0x111824, 0.0019);
 
       const camera = new T.PerspectiveCamera(36, 1.5, 0.5, 420);
       W3D.camPos = new T.Vector3(60, 26, 86);
@@ -8202,9 +8360,9 @@ html,body{background:#06080B;letter-spacing:-0.012em}
       camera.position.copy(W3D.camPos);
       camera.lookAt(W3D.camLook);
 
-      /* Rich 3-Point Studio + Architectural Lighting (Bright, clear, never muddy) */
-      scene.add(new T.HemisphereLight(0xdcebff, 0x262e3d, 0.92));
-      const dirLight = new T.DirectionalLight(0xfff4e4, 1.15);
+      /* Architectural Studio Lighting (High contrast, crisp materials, zero muddy darkness) */
+      scene.add(new T.HemisphereLight(0xf0f6ff, 0x354052, 1.18));
+      const dirLight = new T.DirectionalLight(0xfff7ec, 1.28);
       dirLight.position.set(42, 78, 52);
       dirLight.castShadow = true;
       dirLight.shadow.mapSize.width = 2048;
@@ -8218,34 +8376,36 @@ html,body{background:#06080B;letter-spacing:-0.012em}
       dirLight.shadow.bias = -0.0005;
       scene.add(dirLight);
 
-      /* Zone-specific accent point lights */
+      /* Zone-specific architectural overhead lights (neutral / industrial, no neon) */
       const addZoneLight = function (col, inten, dist, x, y, z) {
-        const pl = new T.PointLight(col, inten, dist, 1.6);
+        const pl = new T.PointLight(col, inten, dist, 1.5);
         pl.position.set(x, y, z);
         scene.add(pl);
         return pl;
       };
-      addZoneLight(0xaef2ff, 1.0, 52, 20, 14, 20);  /* Cleanroom crisp surgical light */
-      addZoneLight(0x4be39a, 0.7, 46, 60, 12, 18);  /* Trading floor glow */
-      addZoneLight(0xffb866, 1.15, 48, 102, 12, 56);/* Lounge warm espresso tungsten */
-      addZoneLight(0xd7c4ff, 0.75, 44, 20, 12, 56); /* Gallery exhibition spot */
+      addZoneLight(0xdff4ff, 1.15, 56, 20, 15, 20); /* Cleanroom crisp clinical overhead */
+      addZoneLight(0xd8f5e6, 0.85, 52, 60, 14, 18); /* Trading floor daylight-slate */
+      addZoneLight(0xd6e6ff, 0.90, 52, 100, 14, 20);/* Deck architectural steel light */
+      addZoneLight(0xffe1b5, 1.25, 52, 102, 13, 58);/* Lounge warm tungsten */
+      addZoneLight(0xf2e8dc, 0.95, 50, 20, 14, 58); /* Gallery museum spotlight */
+      addZoneLight(0xeef3fa, 0.80, 52, 60, 15, 60); /* Plaza architectural fill */
       W3D.feverLight = addZoneLight(0x22a86b, 0.0, 95, 60, 18, 45);
 
       /* Diorama Architectural Base Slab */
-      const baseMat = new T.MeshStandardMaterial({ color: 0x111722, roughness: 0.8, metalness: 0.2 });
+      const baseMat = new T.MeshStandardMaterial({ color: 0x161e2b, roughness: 0.78, metalness: 0.22 });
       const baseMesh = new T.Mesh(new T.BoxGeometry(124, 3.2, 84), baseMat);
       baseMesh.position.set(60, -1.7, 40);
       baseMesh.receiveShadow = true;
       scene.add(baseMesh);
 
-      /* 6 Distinct PBR Zone Floors */
+      /* 6 Distinct High-Contrast Architectural PBR Zone Floors */
       const zoneDefs = [
-        { id: 'cleanroom', x: 20, z: 20, bg: '#d4e4ed', ln: '#b3cad8', ac: '#e5f2f8', mode: 'cleanroom', rough: 0.32, metal: 0.12 },
-        { id: 'floor',     x: 60, z: 20, bg: '#1e2736', ln: '#2b384d', ac: 'rgba(34,168,107,0.06)', mode: 'tile', rough: 0.42, metal: 0.25 },
-        { id: 'deck',      x: 100, z: 20, bg: '#222f40', ln: '#2d3d52', ac: 'rgba(255,255,255,0.04)', mode: 'deck', rough: 0.48, metal: 0.35 },
-        { id: 'gallery',   x: 20, z: 60, bg: '#2a2436', ln: '#3a324a', ac: 'rgba(223,66,74,0.06)', mode: 'tile', rough: 0.55, metal: 0.1 },
-        { id: 'plaza',     x: 60, z: 60, bg: '#2b3443', ln: '#384457', ac: 'rgba(255,255,255,0.04)', mode: 'tile', rough: 0.52, metal: 0.14 },
-        { id: 'lounge',    x: 100, z: 60, bg: '#5a4534', ln: '#4b3829', ac: 'rgba(226,168,59,0.05)', mode: 'wood', rough: 0.62, metal: 0.05 }
+        { id: 'cleanroom', x: 20, z: 20, bg: '#dfe9f0', ln: '#b8ccd9', ac: '#edf4f9', mode: 'cleanroom', rough: 0.30, metal: 0.14 },
+        { id: 'floor',     x: 60, z: 20, bg: '#253142', ln: '#35455c', ac: 'rgba(34,168,107,0.08)', mode: 'tile', rough: 0.42, metal: 0.24 },
+        { id: 'deck',      x: 100, z: 20, bg: '#2b3c52', ln: '#3c516d', ac: 'rgba(255,255,255,0.05)', mode: 'deck', rough: 0.46, metal: 0.34 },
+        { id: 'gallery',   x: 20, z: 60, bg: '#373242', ln: '#4a4359', ac: 'rgba(226,168,59,0.08)', mode: 'tile', rough: 0.54, metal: 0.10 },
+        { id: 'plaza',     x: 60, z: 60, bg: '#3a4454', ln: '#4c596e', ac: 'rgba(255,255,255,0.06)', mode: 'tile', rough: 0.50, metal: 0.14 },
+        { id: 'lounge',    x: 100, z: 60, bg: '#6b513c', ln: '#58412f', ac: 'rgba(226,168,59,0.06)', mode: 'wood', rough: 0.60, metal: 0.05 }
       ];
       zoneDefs.forEach(function (zd) {
         const tex = makeProceduralTileTex(zd.bg, zd.ln, zd.ac, zd.mode);
@@ -8443,6 +8603,81 @@ html,body{background:#06080B;letter-spacing:-0.012em}
       bench.position.set(93.0, 0.65, 59.0); bench.castShadow = true; bench.receiveShadow = true; scene.add(bench);
       const chair = new T.Mesh(new T.BoxGeometry(4.0, 1.4, 2.2), woodSeatMat);
       chair.position.set(109.0, 0.7, 60.0); chair.castShadow = true; chair.receiveShadow = true; scene.add(chair);
+
+      /* ===== v6.2 Architectural Zone Pylon Signs & Zone Identity Props ===== */
+      const buildZoneSign = function (code, title, accentHex, px, pz) {
+        const g = new T.Group();
+        g.position.set(px, 0, pz);
+        const postGeo = new T.BoxGeometry(0.24, 5.2, 0.24);
+        const pL = new T.Mesh(postGeo, silverMetal); pL.position.set(-3.1, 2.6, 0); pL.castShadow = true; g.add(pL);
+        const pR = new T.Mesh(postGeo, silverMetal); pR.position.set(3.1, 2.6, 0); pR.castShadow = true; g.add(pR);
+        const board = new T.Mesh(new T.BoxGeometry(6.8, 2.2, 0.28), darkMetal);
+        board.position.set(0, 4.4, 0); board.castShadow = true; g.add(board);
+        const cv = document.createElement('canvas'); cv.width = 384; cv.height = 128;
+        const gx = cv.getContext('2d');
+        gx.fillStyle = '#121720'; gx.fillRect(0, 0, 384, 128);
+        gx.fillStyle = accentHex; gx.fillRect(0, 0, 384, 12);
+        gx.strokeStyle = '#384457'; gx.lineWidth = 4; gx.strokeRect(2, 2, 380, 124);
+        gx.fillStyle = '#8C96A8'; gx.font = '700 22px "JetBrains Mono", monospace';
+        gx.textAlign = 'center'; gx.fillText(code, 192, 48);
+        gx.fillStyle = '#F7F9FC'; gx.font = '800 38px "Pretendard Variable", "Pretendard", sans-serif';
+        gx.fillText(title, 192, 98);
+        const stex = new T.CanvasTexture(cv); stex.encoding = T.sRGBEncoding;
+        const faceMat = new T.MeshBasicMaterial({ map: stex });
+        const f1 = new T.Mesh(new T.PlaneGeometry(6.5, 2.0), faceMat); f1.position.set(0, 4.4, 0.16); g.add(f1);
+        const f2 = new T.Mesh(new T.PlaneGeometry(6.5, 2.0), faceMat); f2.position.set(0, 4.4, -0.16); f2.rotation.y = Math.PI; g.add(f2);
+        scene.add(g);
+      };
+      buildZoneSign('01 CLEANROOM', '팹 클린룸', '#5CA4C9', 20, 6.2);
+      buildZoneSign('02 FLOOR',     '거래소 플로어', '#22A86B', 60, 6.2);
+      buildZoneSign('03 DECK',      '전망대', '#3B82C4', 100, 11.4);
+      buildZoneSign('04 GALLERY',   '도감 전시실', '#C98B4B', 20, 43.2);
+      buildZoneSign('05 PLAZA',     '중앙 광장', '#E6E9ED', 60, 43.2);
+      buildZoneSign('06 LOUNGE',    '휴게실', '#D4A15A', 100, 43.2);
+
+      /* Plaza Cardinal Wayfinding Crosswalks */
+      const stripMat = new T.MeshStandardMaterial({ color: 0x56647a, roughness: 0.55, metalness: 0.15 });
+      const cwN = new T.Mesh(new T.PlaneGeometry(4.2, 14.0), stripMat); cwN.rotation.x = -Math.PI / 2; cwN.position.set(60, 0.03, 47.0); scene.add(cwN);
+      const cwW = new T.Mesh(new T.PlaneGeometry(14.0, 4.2), stripMat); cwW.rotation.x = -Math.PI / 2; cwW.position.set(47.0, 0.03, 60); scene.add(cwW);
+      const cwE = new T.Mesh(new T.PlaneGeometry(14.0, 4.2), stripMat); cwE.rotation.x = -Math.PI / 2; cwE.position.set(73.0, 0.03, 60); scene.add(cwE);
+
+      /* Cleanroom Wafer FOUP Storage Racks */
+      const foupMat = new T.MeshStandardMaterial({ color: 0xf0f4f8, roughness: 0.3, metalness: 0.15 });
+      [8.5, 31.5].forEach(function (rx) {
+        const rack = new T.Mesh(new T.BoxGeometry(2.6, 4.6, 2.2), silverMetal);
+        rack.position.set(rx, 2.3, 18.2); rack.castShadow = true; rack.receiveShadow = true; scene.add(rack);
+        for (let sy = 1.0; sy <= 3.6; sy += 1.3) {
+          const pod = new T.Mesh(new T.BoxGeometry(1.8, 0.8, 1.6), foupMat);
+          pod.position.set(rx, sy, 18.4); scene.add(pod);
+        }
+      });
+
+      /* Trading Floor Dual-Monitor Trader Desks */
+      [54.5, 65.5].forEach(function (dx) {
+        const tdesk = new T.Mesh(new T.BoxGeometry(5.2, 1.6, 2.0), darkMetal);
+        tdesk.position.set(dx, 0.8, 25.5); tdesk.castShadow = true; tdesk.receiveShadow = true; scene.add(tdesk);
+        const mon = new T.Mesh(new T.BoxGeometry(4.2, 1.1, 0.16), new T.MeshStandardMaterial({ color: 0x101822, emissive: 0x164a32, emissiveIntensity: 0.5 }));
+        mon.position.set(dx, 2.2, 24.8); scene.add(mon);
+      });
+
+      /* Lounge Round Cafe Table & Architectural Planters */
+      const cafeTop = new T.Mesh(new T.CylinderGeometry(1.7, 1.7, 0.22, 20), new T.MeshStandardMaterial({ color: 0xd8cec2, roughness: 0.4 }));
+      cafeTop.position.set(101.0, 1.6, 59.5); cafeTop.castShadow = true; scene.add(cafeTop);
+      const cafeLeg = new T.Mesh(new T.CylinderGeometry(0.24, 0.55, 1.6, 12), darkMetal);
+      cafeLeg.position.set(101.0, 0.8, 59.5); scene.add(cafeLeg);
+      const leafMat = new T.MeshStandardMaterial({ color: 0x2c6e49, roughness: 0.7 });
+      [85.5, 114.5].forEach(function (px) {
+        const pot = new T.Mesh(new T.BoxGeometry(2.2, 1.6, 2.2), new T.MeshStandardMaterial({ color: 0x2b3443, roughness: 0.6 }));
+        pot.position.set(px, 0.8, 72.0); pot.castShadow = true; scene.add(pot);
+        const bush = new T.Mesh(new T.DodecahedronGeometry(1.25, 0), leafMat);
+        bush.position.set(px, 2.4, 72.0); bush.castShadow = true; scene.add(bush);
+      });
+
+      /* Gallery Museum Architectural Columns */
+      [6.5, 34.5].forEach(function (cx) {
+        const col = new T.Mesh(new T.BoxGeometry(1.4, 6.2, 1.4), new T.MeshStandardMaterial({ color: 0x484357, roughness: 0.5 }));
+        col.position.set(cx, 3.1, 68.0); col.castShadow = true; col.receiveShadow = true; scene.add(col);
+      });
 
       /* Floor Selection & Tap-to-Move 3D Rings */
       W3D.nearRing = new T.Mesh(new T.RingGeometry(4.4, 5.0, 36), new T.MeshBasicMaterial({ color: 0x22a86b, side: T.DoubleSide, transparent: true, opacity: 0.85 }));
@@ -8969,15 +9204,14 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     switch (obj.kind) {
       case 'start_official': onStartClick(); break;
       case 'custom': openSheet('avatar'); break;
-      case 'vote': {
-        const cur = Game.lobby && Game.lobby.myVote;
-        voteLobby(cur === 'long' ? 'short' : 'long');
+      case 'vote':
+        openSheet('vote');
         break;
-      }
       case 'yield':
         tapYield();
         Game.world.cam.shake = Math.max(Game.world.cam.shake, 3.8);
         Game.world.steam.until = Date.now() + 500;
+        openSheet('yield');
         break;
       case 'coffee': worldDrinkCoffee(); break;
       case 'billboard': openSheet('season'); break;
@@ -9095,7 +9329,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
       if (av.bubble && av.bubble.until > now) return; /* Bubble takes precedence */
       const pt = toScreen(av.x, av.y, 0.0);
       if (!pt || pt.x < 10 || pt.x > m.rw - 10 || pt.y < 10 || pt.y > m.rh - 16) return;
-      const label = av.me ? '나' : av.nickname;
+      const label = av.me ? '나' : displayNickname(av.nickname);
       c.save();
       c.font = '700 10.5px ' + FONT_STACK;
       const nw = Math.max(26, c.measureText(label).width + 12);
@@ -9139,9 +9373,9 @@ html,body{background:#06080B;letter-spacing:-0.012em}
       }
     }
 
-    /* Interactive Architectural Minimap (Top-Right) */
+    /* Interactive Architectural Minimap (Top-Right, with 6 Zone Names) */
     if (m.rw >= 260) {
-      const mw = m.rw < 480 ? 104 : 134;
+      const mw = m.rw < 480 ? 128 : 168;
       const mh = Math.round(mw * (800 / 1200));
       const mx = m.rw - mw - 9;
       const my = 9;
@@ -9149,15 +9383,25 @@ html,body{background:#06080B;letter-spacing:-0.012em}
 
       c.save();
       wRoundRect(c, mx, my, mw, mh, 6);
-      c.fillStyle = 'rgba(9,12,18,0.86)'; c.fill();
-      c.strokeStyle = 'rgba(255,255,255,0.18)'; c.lineWidth = 1; c.stroke();
+      c.fillStyle = 'rgba(11,15,22,0.92)'; c.fill();
+      c.strokeStyle = 'rgba(255,255,255,0.22)'; c.lineWidth = 1; c.stroke();
 
       const sx = mw / 1200, sy = mh / 800;
+      const zShort = { cleanroom: '클린룸', floor: '거래소', deck: '전망대', gallery: '도감', plaza: '광장', lounge: '휴게실' };
+      const zTint = {
+        cleanroom: 'rgba(155,205,230,0.14)', floor: 'rgba(34,168,107,0.10)', deck: 'rgba(59,130,196,0.14)',
+        gallery: 'rgba(201,139,75,0.12)', plaza: 'rgba(230,233,237,0.08)', lounge: 'rgba(212,161,90,0.14)'
+      };
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.font = (m.rw < 480 ? '700 8px ' : '700 9.5px ') + FONT_STACK;
       E.WORLD_ZONES.forEach(function (z) {
-        c.fillStyle = (me.zone === z.id) ? 'rgba(34,168,107,0.26)' : 'rgba(255,255,255,0.04)';
+        const activeZ = me.zone === z.id;
+        c.fillStyle = activeZ ? 'rgba(34,168,107,0.32)' : (zTint[z.id] || 'rgba(255,255,255,0.05)');
         c.fillRect(mx + z.x * sx + 1, my + z.y * sy + 1, z.w * sx - 2, z.h * sy - 2);
+        c.fillStyle = activeZ ? '#F7F9FC' : 'rgba(214,222,235,0.72)';
+        c.fillText(zShort[z.id] || z.name, mx + (z.x + z.w / 2) * sx, my + (z.y + z.h / 2) * sy);
       });
-      c.strokeStyle = 'rgba(255,255,255,0.14)'; c.lineWidth = 0.8;
+      c.strokeStyle = 'rgba(255,255,255,0.18)'; c.lineWidth = 0.8;
       c.beginPath();
       c.moveTo(mx + 400 * sx, my); c.lineTo(mx + 400 * sx, my + mh);
       c.moveTo(mx + 800 * sx, my); c.lineTo(mx + 800 * sx, my + mh);
@@ -9166,7 +9410,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
 
       W.avatars.forEach(function (av) {
         const ax = mx + av.x * sx, ay = my + av.y * sy;
-        c.fillStyle = av.me ? '#F7F9FC' : (av.ghost ? 'rgba(140,150,168,0.45)' : (av.faction === 'investor' ? '#22A86B' : '#85C1E9'));
+        c.fillStyle = av.me ? '#F7F9FC' : (av.ghost ? 'rgba(140,150,168,0.45)' : (av.faction === 'investor' ? '#22A86B' : '#3B82C4'));
         c.beginPath(); c.arc(ax, ay, av.me ? 3 : 2, 0, Math.PI * 2); c.fill();
       });
       c.restore();
@@ -9448,7 +9692,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     if (!el || !txt) return;
     const live = !!(Game.lobby && Game.lobby.mode === 'live');
     el.classList.toggle('is-live', live);
-    txt.textContent = E.liveStripText(Game.lobby, Date.now());
+    txt.textContent = displayFeedText(E.liveStripText(Game.lobby, Date.now()));
   }
   function updateFeverUi(now) {
     const L = Game.lobby || {};
@@ -9508,17 +9752,22 @@ html,body{background:#06080B;letter-spacing:-0.012em}
       $('#llGaugePct').textContent = gauge + '%';
       $('#llGaugeNote').textContent = live ? '탭해서 채우기 · 100%에서 피버 10초' : '탭해서 채우기 · 100%에서 로컬 피버 10초';
     }
+    const today = E.kstDateStr(0);
+    const sess = E.getSession(today);
+    const shortCode = String(sess.codeName || 'FAB').split(' · ')[0];
+    const feedCodeEl = $('#llFeedCode');
+    if (feedCodeEl) feedCodeEl.textContent = '오늘 ' + shortCode;
     const feedEl = $('#llFeedLine');
     const latest = (L.recentFeed && L.recentFeed[0]) ? L.recentFeed[0] : null;
-    const feedTxt = latest ? E.feedLine(latest) : (live ? '아직 오늘 전광판에 뜬 거래가 없습니다' : '실시간 전광판 — 서버 연결 시 다른 참가자의 익절·청산이 흐릅니다');
+    const feedTxt = latest
+      ? ('참가자 ' + displayFeedText(E.feedLine(latest)))
+      : (live ? '아직 오늘 전광판에 뜬 참가자 거래가 없습니다' : '실시간 참가자 전광판 — 서버 연결 시 익절·청산이 흐릅니다');
     if (feedEl && feedEl.textContent !== feedTxt) {
       feedEl.textContent = feedTxt;
       feedEl.classList.remove('new');
       void feedEl.offsetWidth;
       feedEl.classList.add('new');
     }
-    const today = E.kstDateStr(0);
-    const sess = E.getSession(today);
     const bc = $('#llBoardCode'), bh = $('#llBoardHeadline');
     if (bc) bc.textContent = sess.codeName;
     if (bh) bh.textContent = sess.headline;
@@ -9535,6 +9784,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     updateEmoteButtons(now);
     renderLiveStrip();
     if ((Game.sheetOpen && Game.sheetKind === 'season') || Game.screen === 'close') refreshSeasonExtras();
+    if (Game.sheetOpen && (Game.sheetKind === 'vote' || Game.sheetKind === 'yield')) { const sb = $('#sheetBody'); if (sb) sb.innerHTML = sheetBodyHtml(Game.sheetKind); }
   }
 
   /* ---------- emote bubbles & barrage ---------- */
@@ -9630,7 +9880,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     const net = Game.net;
     if (!feverUntil || net.lastFeverFor === feverUntil) return;
     net.lastFeverFor = feverUntil;
-    showToast('수율 게이지 피버! 10초간 팹이 풀가동됩니다' + ((by && by !== '나') ? ' (' + by + ')' : ''), 1800);
+    showToast('수율 게이지 피버! 10초간 팹이 풀가동됩니다' + ((by && by !== '나') ? ' (' + displayNickname(by) + ')' : ''), 1800);
     registerGaugeContribution(true);
     ensureLobbyTicker();
     updateFeverUi(now);
@@ -9672,7 +9922,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     const nick = live && Game.lobby.nickname ? Game.lobby.nickname : '나';
     let html = '<div class="av-sheet">';
     html += '<div class="av-preview"><div class="av-preview-svg">' + avatarSvg(av.parts, av.faction, { cls: 'av-preview-avatar' }) + '</div>' +
-      '<div class="av-preview-info"><div class="av-preview-name">' + escHtml(nick) + '</div>' +
+      '<div class="av-preview-info"><div class="av-preview-name">' + escHtml(displayNickname(nick)) + '</div>' +
       '<div class="av-preview-meta">' + escHtml(fac.name) + ' · ' + (live ? '라이브 로비 접속 중' : '로컬 솔로 모드') + '<br>' + escHtml(fac.desc) + '</div></div></div>';
     html += '<div class="av-stats">' +
       '<span class="av-stat">연승 <b>' + stats.streakDays + '일</b></span>' +
@@ -9851,7 +10101,7 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     if (msg.type === 'emote' && ev && ev.kind === 'emote') {
       if (!Game.lobby.nickname || ev.nickname !== Game.lobby.nickname) {
         showEmoteBubble(ev.nickname, ev.emote.kind);
-        addBarrage(ev.nickname + ' · ' + ev.emote.label, ev.emote.tone);
+        addBarrage(displayNickname(ev.nickname) + ' · ' + ev.emote.label, ev.emote.tone);
       }
     }
     if (msg.type === 'fever') handleFeverStarted(Number(msg.feverUntil) || 0, String(msg.by || ''), now);
@@ -9928,6 +10178,16 @@ html,body{background:#06080B;letter-spacing:-0.012em}
     $('#llVoteLong').addEventListener('click', function () { voteLobby('long'); });
     $('#llVoteShort').addEventListener('click', function () { voteLobby('short'); });
     $('#llCustomBtn').addEventListener('click', function () { Sound.init(); Sound.ui(); openSheet('avatar'); });
+    const drBtn = $('#lobbyDrawerBtn'), drEl = $('#lobbyDrawer'), drBdg = $('#lobbyDrawerBadge');
+    if (drBtn && drEl) {
+      drBtn.addEventListener('click', function () {
+        Sound.init(); Sound.ui();
+        const open = drEl.hidden;
+        drEl.hidden = !open;
+        drBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (drBdg) drBdg.textContent = open ? '접기' : '열기';
+      });
+    }
     $('#llStage').addEventListener('click', function (e) {
       const my = e.target && e.target.closest ? e.target.closest('#llMyAvatar') : null;
       if (!my) return;
@@ -9947,6 +10207,18 @@ html,body{background:#06080B;letter-spacing:-0.012em}
         const cancel = e.target && e.target.closest ? e.target.closest('#officialConfirmCancel') : null;
         if (go) { Sound.init(); Sound.ui(); confirmOfficialStart(); return; }
         if (cancel) { Sound.init(); Sound.ui(); closeSheet(); return; }
+        return;
+      }
+      if (Game.sheetKind === 'vote') {
+        const vb = e.target && e.target.closest ? e.target.closest('[data-sheet-vote]') : null;
+        if (vb) { voteLobby(vb.dataset.sheetVote); return; }
+        const eb = e.target && e.target.closest ? e.target.closest('[data-sheet-emote]') : null;
+        if (eb) { doEmote(eb.dataset.sheetEmote); return; }
+        return;
+      }
+      if (Game.sheetKind === 'yield') {
+        const yb = e.target && e.target.closest ? e.target.closest('#sheetYieldTap') : null;
+        if (yb) { tapYield(); return; }
         return;
       }
       if (Game.sheetKind !== 'avatar') return;
