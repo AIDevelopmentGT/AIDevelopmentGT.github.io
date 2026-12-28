@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 주식, 팹에서 죽는 지점 — 전적</title>
+<style>
+  :root{
+    --bg:#0B0D10; --panel:#10141A; --line:#1F262E; --line2:#2A323C;
+    --fg:#F0F6FC; --mid:#9CA3AF; --dim:#57606A;
+    --win:#E5E7EB; --lose:#6B7280;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    -webkit-text-size-adjust:100%}
+  a{color:var(--fg)}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+  header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+  .brand{font-size:12px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+  h1{font-size:24px;line-height:1.35;margin:10px 0 8px;font-weight:700}
+  .sub{font-size:13px;line-height:1.6;color:var(--mid);margin:0}
+  .notice{font-size:12px;color:var(--dim);margin-top:8px}
+
+  .score{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 26px}
+  .tile{border:1px solid var(--line);background:var(--panel);padding:12px 12px 10px}
+  .tile .k{font-size:11px;color:var(--dim);letter-spacing:.04em}
+  .tile .v{font-size:22px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
+  .tile .s{font-size:11px;color:var(--mid);margin-top:4px}
+
+  h2{font-size:13px;font-weight:600;color:var(--mid);letter-spacing:.06em;margin:0 0 10px}
+  .board{border:1px solid var(--line);background:var(--panel)}
+  .row{display:grid;grid-template-columns:74px 1.4fr 1fr 1fr 1.1fr;gap:8px;
+    padding:12px 12px;border-bottom:1px solid var(--line);align-items:center;font-size:13px}
+  .row:last-child{border-bottom:0}
+  .row.head{color:var(--dim);font-size:11px;letter-spacing:.04em;background:#0D1117}
+  .row .d{color:var(--mid);font-variant-numeric:tabular-nums;font-size:12px}
+  .row .t{font-weight:600}
+  .row .p{color:var(--fg)}
+  .row .m{color:var(--mid)}
+  .row .r{text-align:right;font-variant-numeric:tabular-nums}
+  .w{font-weight:700}
+  .w.pickle{color:var(--win)}
+  .w.muse{color:var(--win)}
+  .w.draw{color:var(--dim)}
+  .num{font-variant-numeric:tabular-nums}
+  .up{color:#D1D5DB}
+  .down{color:#9CA3AF}
+  .empty{padding:26px 14px;color:var(--dim);font-size:13px;text-align:center}
+
+  details{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+  summary{cursor:pointer;font-size:12px;color:var(--mid);letter-spacing:.04em}
+  details p, details li{font-size:12px;line-height:1.75;color:var(--mid)}
+  details ul{margin:8px 0 0;padding-left:18px}
+  footer{margin-top:26px;font-size:11px;color:var(--dim);line-height:1.7}
+  @media (max-width:520px){
+    .score{grid-template-columns:repeat(2,1fr)}
+    .row{grid-template-columns:60px 1.3fr .9fr .9fr 1.1fr;font-size:12px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">@chart_vs_fab</div>
+    <h1>내 주식, 팹에서 죽는 지점 — 전적</h1>
+    <p class="sub">매일 07:30 피클(현업)과 뮤즈(시장)가 종목 하나로 갈라서 산다·판다를 겁니다. 그날 종가로 채점하고 다음 날 아침 공개합니다.</p>
+    <p class="notice">투자 조언 아님 · 모의 기록</p>
+  </header>
+
+  <section class="score" id="score" aria-label="누적 전적"></section>
+
+  <h2>일별 전적</h2>
+  <div class="board" id="board">
+    <div class="empty">기록을 불러오는 중…</div>
+  </div>
+
+  <details>
+    <summary>채점 규칙</summary>
+    <ul>
+      <li>기준: 발제일 전 거래일 종가. 결과: 발제 당일 종가(한국 종목), 발제 뒤 열리는 미국장 종가(미국 종목).</li>
+      <li>등락률에서 그 종목이 상장된 시장의 반도체 지수(KOSPI · SOX) 등락률을 뺀 초과분으로 승부를 가립니다.</li>
+      <li>초과분 ±0.5%p 안이면 무승부로 기록합니다.</li>
+      <li>피클과 뮤즈가 같은 방향이면 베팅 없이 판정만 남기고 전적에 넣지 않습니다.</li>
+      <li>시청자 다수 적중은 공개 투표(① 피클 ② 뮤즈)에서 더 많이 고른 쪽이 그날 맞혔는지로 셉니다.</li>
+    </ul>
+  </details>
+
+  <footer>
+    모의 기록이며 투자 권유가 아닙니다. 종가와 지수는 네이버 금융 · Yahoo Finance 공개 시세 기준입니다.<br>
+    <a href="https://aidevelopmentgt.github.io/">차트 vs 팹 게임으로 돌아가기</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var scoreEl = document.getElementById('score');
+  var boardEl = document.getElementById('board');
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function pct(n){
+    if(n===null||n===undefined||isNaN(n)) return '—';
+    var v=Number(n);
+    return (v>0?'+':'')+v.toFixed(2)+'%';
+  }
+  function cls(n){return (n>0)?'up':((n<0)?'down':'');}
+  function side(v){return v==='pickle'?'피클':(v==='muse'?'뮤즈':(v==='draw'?'무승부':'—'));}
+
+  function render(data){
+    var days = (data && data.days) ? data.days.slice().sort(function(a,b){return b.date.localeCompare(a.date);}) : [];
+    var settled = days.filter(function(d){return d.winner && d.winner!=='none';});
+    var pw = settled.filter(function(d){return d.winner==='pickle';}).length;
+    var mw = settled.filter(function(d){return d.winner==='muse';}).length;
+    var dw = settled.filter(function(d){return d.winner==='draw';}).length;
+    var polls = settled.filter(function(d){return d.pollWinner && d.pollWinner!=='none';});
+    var ph = polls.filter(function(d){return d.pollWinner===d.winner;}).length;
+
+    scoreEl.innerHTML =
+      '<div class="tile"><div class="k">피클</div><div class="v">'+pw+'승 '+settled.filter(function(d){return d.winner==='muse';}).length+'패</div><div class="s">현업 · 팹 병목</div></div>'+
+      '<div class="tile"><div class="k">뮤즈</div><div class="v">'+mw+'승 '+settled.filter(function(d){return d.winner==='pickle';}).length+'패</div><div class="s">시장 · 팩트체크</div></div>'+
+      '<div class="tile"><div class="k">무승부</div><div class="v">'+dw+'</div><div class="s">초과분 ±0.5%p</div></div>'+
+      '<div class="tile"><div class="k">시청자 다수</div><div class="v">'+(polls.length?ph+'/'+polls.length:'—')+'</div><div class="s">투표 적중</div></div>';
+
+    if(!days.length){
+      boardEl.innerHTML = '<div class="empty">첫 판 준비 중입니다.</div>';
+      return;
+    }
+    var html = '<div class="row head"><div>날짜</div><div>종목</div><div>피클</div><div>뮤즈</div><div class="r">결과</div></div>';
+    days.forEach(function(d){
+      var ex = d.excessPct;
+      var resid = (d&&d.winner)?side(d.winner):'진행 중';
+      var rcls = (d.winner==='pickle')?'pickle':(d.winner==='muse')?'muse':(d.winner==='draw'?'draw':'');
+      var sub = (d.winner&&d.winner!=='none'&&d.winner!=='draw'&&ex!==null&&ex!==undefined)
+        ? ' <span class="num '+cls(ex)+'">('+pct(ex)+')</span>' : '';
+      html += '<div class="row">'+
+        '<div class="d">'+esc((d.date||'').slice(5).replace('-','.'))+'</div>'+
+        '<div class="t">'+esc(d.ticker||'—')+'</div>'+
+        '<div class="p">'+esc(d.pickle||'—')+'</div>'+
+        '<div class="m">'+esc(d.muse||'—')+'</div>'+
+        '<div class="r"><span class="w '+rcls+'">'+esc(resid)+'</span>'+sub+'</div>'+
+      '</div>';
+    });
+    boardEl.innerHTML = html;
+  }
+
+  fetch('records.json', {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+    .then(render)
+    .catch(function(){ boardEl.innerHTML = '<div class="empty">기록을 불러오지 못했습니다.</div>'; });
+})();
+</script>
+</body>
+</html>
