@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "rules": {
     "base": "발제일 전 거래일 종가",
     "result": "발제 당일 종가(한국) · 발제 뒤 열리는 미국장 종가(미국)",
@@ -15,6 +15,33 @@
       "code": "035720",
       "benchmark": "KOSPI",
       "benchCode": "KOSPI",
+      "pickle": "판다",
+      "muse": "산다",
+      "status": "settled",
+      "winner": "draw",
+      "poll": {
+        "pickle": null,
+        "muse": null
+      },
+      "pollWinner": null,
+      "note": "",
+      "baseDate": "2026-12-28",
+      "baseClose": 30650.0,
+      "baseBench": 5139.09,
+      "closeDate": "2026-12-29",
+      "close": 31150.0,
+      "benchClose": 5238.44,
+      "changePct": 1.63,
+      "benchPct": 1.93,
+      "excessPct": -0.3
+    },
+    {
+      "date": "2026-12-30",
+      "ticker": "NVIDIA",
+      "market": "US",
+      "code": "NVDA",
+      "benchmark": "^SOX",
+      "benchCode": "^SOX",
       "pickle": "판다",
       "muse": "산다",
       "status": "open",
