@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "rules": {
     "base": "발제일 전 거래일 종가",
     "result": "발제 당일 종가(한국) · 발제 뒤 열리는 미국장 종가(미국)",
-    "benchmark": "KOSPI / SOX 등락률 차감",
+    "benchmark": "KOSPI / SOX / NDX 등락률 차감",
     "draw": "초과분 ±0.5%p",
     "disclaimer": "투자 조언 아님 · 모의 기록"
   },
@@ -44,6 +44,33 @@
       "benchCode": "^SOX",
       "pickle": "판다",
       "muse": "산다",
+      "status": "settled",
+      "winner": "pickle",
+      "poll": {
+        "pickle": null,
+        "muse": null
+      },
+      "pollWinner": null,
+      "note": "",
+      "baseDate": "2026-12-29",
+      "baseClose": 140.11,
+      "baseBench": 9634.8,
+      "closeDate": "2026-12-30",
+      "close": 136.67,
+      "benchClose": 9491.35,
+      "changePct": -2.46,
+      "benchPct": -1.49,
+      "excessPct": -0.97
+    },
+    {
+      "date": "2026-12-31",
+      "ticker": "Alphabet",
+      "market": "US",
+      "code": "GOOGL",
+      "benchmark": "^NDX",
+      "benchCode": "^NDX",
+      "pickle": "산다",
+      "muse": "판다",
       "status": "open",
       "winner": null,
       "poll": {
