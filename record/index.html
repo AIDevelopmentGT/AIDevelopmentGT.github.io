@@ -64,7 +64,7 @@
   <header>
     <div class="brand">@chart_vs_fab</div>
     <h1>내 주식, 팹에서 죽는 지점 — 전적</h1>
-    <p class="sub">매일 07:30 피클(현업)과 뮤즈(시장)가 종목 하나로 갈라서 산다·판다를 겁니다. 그날 종가로 채점하고 다음 날 아침 공개합니다.</p>
+    <p class="sub">매일 07:30 차트 쪽(현업)과 팹 쪽(시장)이 종목 하나로 갈라서 산다·판다를 겁니다. 그날 종가로 채점하고 다음 날 아침 공개합니다.</p>
     <p class="notice">투자 조언 아님 · 모의 기록</p>
   </header>
 
@@ -81,8 +81,8 @@
       <li>기준: 발제일 전 거래일 종가. 결과: 발제 당일 종가(한국 종목), 발제 뒤 열리는 미국장 종가(미국 종목).</li>
       <li>등락률에서 그 종목이 상장된 시장의 반도체 지수(KOSPI · SOX) 등락률을 뺀 초과분으로 승부를 가립니다.</li>
       <li>초과분 ±0.5%p 안이면 무승부로 기록합니다.</li>
-      <li>피클과 뮤즈가 같은 방향이면 베팅 없이 판정만 남기고 전적에 넣지 않습니다.</li>
-      <li>시청자 다수 적중은 공개 투표(① 피클 ② 뮤즈)에서 더 많이 고른 쪽이 그날 맞혔는지로 셉니다.</li>
+      <li>차트 쪽과 팹 쪽이 같은 방향이면 베팅 없이 판정만 남기고 전적에 넣지 않습니다.</li>
+      <li>시청자 다수 적중은 공개 투표(① 차트 ② 팹)에서 더 많이 고른 쪽이 그날 맞혔는지로 셉니다.</li>
     </ul>
   </details>
 
@@ -104,7 +104,7 @@
     return (v>0?'+':'')+v.toFixed(2)+'%';
   }
   function cls(n){return (n>0)?'up':((n<0)?'down':'');}
-  function side(v){return v==='pickle'?'피클':(v==='muse'?'뮤즈':(v==='draw'?'무승부':'—'));}
+  function side(v){return v==='pickle'?'차트 쪽':(v==='muse'?'팹 쪽':(v==='draw'?'무승부':'—'));}
 
   function render(data){
     var days = (data && data.days) ? data.days.slice().sort(function(a,b){return b.date.localeCompare(a.date);}) : [];
@@ -116,8 +116,8 @@
     var ph = polls.filter(function(d){return d.pollWinner===d.winner;}).length;
 
     scoreEl.innerHTML =
-      '<div class="tile"><div class="k">피클</div><div class="v">'+pw+'승 '+settled.filter(function(d){return d.winner==='muse';}).length+'패</div><div class="s">현업 · 팹 병목</div></div>'+
-      '<div class="tile"><div class="k">뮤즈</div><div class="v">'+mw+'승 '+settled.filter(function(d){return d.winner==='pickle';}).length+'패</div><div class="s">시장 · 팩트체크</div></div>'+
+      '<div class="tile"><div class="k">차트 쪽</div><div class="v">'+pw+'승 '+settled.filter(function(d){return d.winner==='muse';}).length+'패</div><div class="s">현업 · 팹 병목</div></div>'+
+      '<div class="tile"><div class="k">팹 쪽</div><div class="v">'+mw+'승 '+settled.filter(function(d){return d.winner==='pickle';}).length+'패</div><div class="s">시장 · 팩트체크</div></div>'+
       '<div class="tile"><div class="k">무승부</div><div class="v">'+dw+'</div><div class="s">초과분 ±0.5%p</div></div>'+
       '<div class="tile"><div class="k">시청자 다수</div><div class="v">'+(polls.length?ph+'/'+polls.length:'—')+'</div><div class="s">투표 적중</div></div>';
 
@@ -125,7 +125,7 @@
       boardEl.innerHTML = '<div class="empty">첫 판 준비 중입니다.</div>';
       return;
     }
-    var html = '<div class="row head"><div>날짜</div><div>종목</div><div>피클</div><div>뮤즈</div><div class="r">결과</div></div>';
+    var html = '<div class="row head"><div>날짜</div><div>종목</div><div>차트 쪽</div><div>팹 쪽</div><div class="r">결과</div></div>';
     days.forEach(function(d){
       var ex = d.excessPct;
       var resid = (d&&d.winner)?side(d.winner):'진행 중';
